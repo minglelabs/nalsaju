@@ -1,0 +1,719 @@
+{
+ "saju": {
+  "input": {
+   "year": 1994,
+   "month": 3,
+   "day": 15,
+   "hour": 8,
+   "minute": 30,
+   "gender": "F",
+   "calendar": "solar",
+   "name": "지안",
+   "concern": "올해 이직을 해도 될지 고민이에요",
+   "solar": {
+    "year": 1994,
+    "month": 3,
+    "day": 15
+   },
+   "timeKnown": true,
+   "solarCorrection": true
+  },
+  "pillars": {
+   "year": {
+    "hanja": "甲戌",
+    "ko": "갑술",
+    "stemElement": "목",
+    "branchElement": "토",
+    "stemTenGod": "편재",
+    "branchTenGod": "편인"
+   },
+   "month": {
+    "hanja": "丁卯",
+    "ko": "정묘",
+    "stemElement": "화",
+    "branchElement": "목",
+    "stemTenGod": "정관",
+    "branchTenGod": "정재"
+   },
+   "day": {
+    "hanja": "庚子",
+    "ko": "경자",
+    "stemElement": "금",
+    "branchElement": "수",
+    "stemTenGod": "일간(나)",
+    "branchTenGod": "상관"
+   },
+   "hour": {
+    "hanja": "庚辰",
+    "ko": "경진",
+    "stemElement": "금",
+    "branchElement": "토",
+    "stemTenGod": "비견",
+    "branchTenGod": "편인"
+   }
+  },
+  "dayMaster": {
+   "hanja": "庚",
+   "ko": "경",
+   "element": "금",
+   "yinYang": "양",
+   "image": "단단한 바위와 무쇠"
+  },
+  "zodiac": {
+   "animal": "개",
+   "label": "개띠",
+   "basis": "입춘 기준"
+  },
+  "elements": {
+   "목": 2,
+   "화": 1,
+   "토": 2,
+   "금": 2,
+   "수": 1
+  },
+  "missingElements": [],
+  "dominantElements": [],
+  "tenGodGroups": {
+   "비겁": 1,
+   "식상": 1,
+   "재성": 2,
+   "관성": 1,
+   "인성": 2
+  },
+  "strength": {
+   "label": "신약",
+   "supportRatio": 0.38
+  },
+  "favorable": {
+   "elements": [
+    "토",
+    "금"
+   ],
+   "color": [
+    "노랑·베이지",
+    "흰색·은색"
+   ],
+   "direction": [
+    "중앙",
+    "서쪽"
+   ],
+   "numbers": [
+    [
+     5,
+     10
+    ],
+    [
+     4,
+     9
+    ]
+   ]
+  },
+  "daeun": {
+   "current": {
+    "hanja": "癸亥",
+    "ko": "계해",
+    "startAge": 34,
+    "endAge": 43,
+    "startYear": 2027,
+    "endYear": 2036,
+    "stemTenGod": "상관",
+    "branchTenGod": "식신"
+   },
+   "list": [
+    {
+     "hanja": "丙寅",
+     "ko": "병인",
+     "startAge": 4,
+     "endAge": 13,
+     "startYear": 1997,
+     "endYear": 2006,
+     "stemTenGod": "편관",
+     "branchTenGod": "편재"
+    },
+    {
+     "hanja": "乙丑",
+     "ko": "을축",
+     "startAge": 14,
+     "endAge": 23,
+     "startYear": 2007,
+     "endYear": 2016,
+     "stemTenGod": "정재",
+     "branchTenGod": "정인"
+    },
+    {
+     "hanja": "甲子",
+     "ko": "갑자",
+     "startAge": 24,
+     "endAge": 33,
+     "startYear": 2017,
+     "endYear": 2026,
+     "stemTenGod": "편재",
+     "branchTenGod": "상관"
+    },
+    {
+     "hanja": "癸亥",
+     "ko": "계해",
+     "startAge": 34,
+     "endAge": 43,
+     "startYear": 2027,
+     "endYear": 2036,
+     "stemTenGod": "상관",
+     "branchTenGod": "식신"
+    },
+    {
+     "hanja": "壬戌",
+     "ko": "임술",
+     "startAge": 44,
+     "endAge": 53,
+     "startYear": 2037,
+     "endYear": 2046,
+     "stemTenGod": "식신",
+     "branchTenGod": "편인"
+    },
+    {
+     "hanja": "辛酉",
+     "ko": "신유",
+     "startAge": 54,
+     "endAge": 63,
+     "startYear": 2047,
+     "endYear": 2056,
+     "stemTenGod": "겁재",
+     "branchTenGod": "겁재"
+    },
+    {
+     "hanja": "庚申",
+     "ko": "경신",
+     "startAge": 64,
+     "endAge": 73,
+     "startYear": 2057,
+     "endYear": 2066,
+     "stemTenGod": "비견",
+     "branchTenGod": "비견"
+    },
+    {
+     "hanja": "己未",
+     "ko": "기미",
+     "startAge": 74,
+     "endAge": 83,
+     "startYear": 2067,
+     "endYear": 2076,
+     "stemTenGod": "정인",
+     "branchTenGod": "정인"
+    }
+   ]
+  },
+  "year2027": {
+   "hanja": "丁未",
+   "ko": "정미",
+   "nickname": "붉은 양의 해",
+   "stemTenGod": "정관",
+   "branchTenGod": "정인",
+   "relations": [
+    {
+     "type": "형",
+     "with": "연지 술",
+     "pos": "year",
+     "good": false
+    },
+    {
+     "type": "삼합(목)",
+     "with": "월지 묘",
+     "pos": "month",
+     "good": true
+    },
+    {
+     "type": "해",
+     "with": "일지 자",
+     "pos": "day",
+     "good": false
+    }
+   ],
+   "samjae": null
+  },
+  "months2027": [
+   {
+    "index": 1,
+    "solarTerm": "입춘",
+    "period": "2/4~3/5",
+    "mainMonth": "2월",
+    "year": 2027,
+    "hanja": "壬寅",
+    "ko": "임인",
+    "stemTenGod": "식신",
+    "branchTenGod": "편재",
+    "relations": [
+     {
+      "type": "삼합(화)",
+      "with": "연지 술",
+      "good": true
+     },
+     {
+      "type": "천간합",
+      "with": "월간 정",
+      "good": true
+     }
+    ],
+    "score": 2.5,
+    "tone": "기회"
+   },
+   {
+    "index": 2,
+    "solarTerm": "경칩",
+    "period": "3/6~4/4",
+    "mainMonth": "3월",
+    "year": 2027,
+    "hanja": "癸卯",
+    "ko": "계묘",
+    "stemTenGod": "상관",
+    "branchTenGod": "정재",
+    "relations": [
+     {
+      "type": "육합",
+      "with": "연지 술",
+      "good": true
+     },
+     {
+      "type": "천간충",
+      "with": "월간 정",
+      "good": false
+     },
+     {
+      "type": "형",
+      "with": "일지 자",
+      "good": false
+     },
+     {
+      "type": "해",
+      "with": "시지 진",
+      "good": false
+     }
+    ],
+    "score": -3.5,
+    "tone": "주의"
+   },
+   {
+    "index": 3,
+    "solarTerm": "청명",
+    "period": "4/5~5/5",
+    "mainMonth": "4월",
+    "year": 2027,
+    "hanja": "甲辰",
+    "ko": "갑진",
+    "stemTenGod": "편재",
+    "branchTenGod": "편인",
+    "relations": [
+     {
+      "type": "충",
+      "with": "연지 술",
+      "good": false
+     },
+     {
+      "type": "해",
+      "with": "월지 묘",
+      "good": false
+     },
+     {
+      "type": "천간충",
+      "with": "일간 경",
+      "good": false
+     },
+     {
+      "type": "삼합(수)",
+      "with": "일지 자",
+      "good": true
+     },
+     {
+      "type": "천간충",
+      "with": "시간 경",
+      "good": false
+     }
+    ],
+    "score": -2.5,
+    "tone": "주의"
+   },
+   {
+    "index": 4,
+    "solarTerm": "입하",
+    "period": "5/6~6/5",
+    "mainMonth": "5월",
+    "year": 2027,
+    "hanja": "乙巳",
+    "ko": "을사",
+    "stemTenGod": "정재",
+    "branchTenGod": "편관",
+    "relations": [
+     {
+      "type": "천간합",
+      "with": "일간 경",
+      "good": true
+     },
+     {
+      "type": "천간합",
+      "with": "시간 경",
+      "good": true
+     }
+    ],
+    "score": 3,
+    "tone": "기회"
+   },
+   {
+    "index": 5,
+    "solarTerm": "망종",
+    "period": "6/6~7/6",
+    "mainMonth": "6월",
+    "year": 2027,
+    "hanja": "丙午",
+    "ko": "병오",
+    "stemTenGod": "편관",
+    "branchTenGod": "정관",
+    "relations": [
+     {
+      "type": "삼합(화)",
+      "with": "연지 술",
+      "good": true
+     },
+     {
+      "type": "충",
+      "with": "일지 자",
+      "good": false
+     }
+    ],
+    "score": -1,
+    "tone": "평온"
+   },
+   {
+    "index": 6,
+    "solarTerm": "소서",
+    "period": "7/7~8/7",
+    "mainMonth": "7월",
+    "year": 2027,
+    "hanja": "丁未",
+    "ko": "정미",
+    "stemTenGod": "정관",
+    "branchTenGod": "정인",
+    "relations": [
+     {
+      "type": "형",
+      "with": "연지 술",
+      "good": false
+     },
+     {
+      "type": "삼합(목)",
+      "with": "월지 묘",
+      "good": true
+     },
+     {
+      "type": "해",
+      "with": "일지 자",
+      "good": false
+     }
+    ],
+    "score": -0.5,
+    "tone": "평온"
+   },
+   {
+    "index": 7,
+    "solarTerm": "입추",
+    "period": "8/8~9/7",
+    "mainMonth": "8월",
+    "year": 2027,
+    "hanja": "戊申",
+    "ko": "무신",
+    "stemTenGod": "편인",
+    "branchTenGod": "비견",
+    "relations": [
+     {
+      "type": "삼합(수)",
+      "with": "일지 자",
+      "good": true
+     },
+     {
+      "type": "삼합(수)",
+      "with": "시지 진",
+      "good": true
+     }
+    ],
+    "score": 5,
+    "tone": "기회"
+   },
+   {
+    "index": 8,
+    "solarTerm": "백로",
+    "period": "9/8~10/7",
+    "mainMonth": "9월",
+    "year": 2027,
+    "hanja": "己酉",
+    "ko": "기유",
+    "stemTenGod": "정인",
+    "branchTenGod": "겁재",
+    "relations": [
+     {
+      "type": "천간합",
+      "with": "연간 갑",
+      "good": true
+     },
+     {
+      "type": "해",
+      "with": "연지 술",
+      "good": false
+     },
+     {
+      "type": "충",
+      "with": "월지 묘",
+      "good": false
+     },
+     {
+      "type": "육합",
+      "with": "시지 진",
+      "good": true
+     }
+    ],
+    "score": 1.5,
+    "tone": "평온"
+   },
+   {
+    "index": 9,
+    "solarTerm": "한로",
+    "period": "10/8~11/7",
+    "mainMonth": "10월",
+    "year": 2027,
+    "hanja": "庚戌",
+    "ko": "경술",
+    "stemTenGod": "비견",
+    "branchTenGod": "편인",
+    "relations": [
+     {
+      "type": "천간충",
+      "with": "연간 갑",
+      "good": false
+     },
+     {
+      "type": "육합",
+      "with": "월지 묘",
+      "good": true
+     },
+     {
+      "type": "충",
+      "with": "시지 진",
+      "good": false
+     }
+    ],
+    "score": 1.5,
+    "tone": "평온"
+   },
+   {
+    "index": 10,
+    "solarTerm": "입동",
+    "period": "11/8~12/6",
+    "mainMonth": "11월",
+    "year": 2027,
+    "hanja": "辛亥",
+    "ko": "신해",
+    "stemTenGod": "겁재",
+    "branchTenGod": "식신",
+    "relations": [
+     {
+      "type": "삼합(목)",
+      "with": "월지 묘",
+      "good": true
+     }
+    ],
+    "score": 2.5,
+    "tone": "기회"
+   },
+   {
+    "index": 11,
+    "solarTerm": "대설",
+    "period": "12/7~1/5",
+    "mainMonth": "12월",
+    "year": 2027,
+    "hanja": "壬子",
+    "ko": "임자",
+    "stemTenGod": "식신",
+    "branchTenGod": "상관",
+    "relations": [
+     {
+      "type": "천간합",
+      "with": "월간 정",
+      "good": true
+     },
+     {
+      "type": "형",
+      "with": "월지 묘",
+      "good": false
+     },
+     {
+      "type": "삼합(수)",
+      "with": "시지 진",
+      "good": true
+     }
+    ],
+    "score": 1,
+    "tone": "평온"
+   },
+   {
+    "index": 12,
+    "solarTerm": "소한",
+    "period": "1/6~2/3",
+    "mainMonth": "1월",
+    "year": 2028,
+    "hanja": "癸丑",
+    "ko": "계축",
+    "stemTenGod": "상관",
+    "branchTenGod": "정인",
+    "relations": [
+     {
+      "type": "형",
+      "with": "연지 술",
+      "good": false
+     },
+     {
+      "type": "천간충",
+      "with": "월간 정",
+      "good": false
+     },
+     {
+      "type": "육합",
+      "with": "일지 자",
+      "good": true
+     }
+    ],
+    "score": 0.5,
+    "tone": "평온"
+   }
+  ]
+ },
+ "report": {
+  "headline": "준비한 사람에게 문이 열리는 해",
+  "keywords": [
+   "이직 타이밍",
+   "자격과 문서",
+   "말의 절제"
+  ],
+  "summary": [
+   "지안님, 2027년 정미년은 천간에 정관(나를 다듬어 주는 규율과 직장의 기운)이, 지지에 정인(나를 받쳐 주는 문서와 배움의 기운)이 함께 들어오는 해입니다. 일간 경금이 신약(나를 돕는 힘이 조금 약한 상태)한 사주라서, 토의 기운인 미토가 들어오는 것은 반가운 일입니다. 자리와 인정이 함께 따라오기 좋은 흐름입니다.",
+   "고민하신 이직은 해도 괜찮은 해입니다. 다만 시기를 고르는 것이 중요합니다. 3월과 4월은 상관과 편재가 일간을 흔드는 달이라 충동적으로 사표를 내기 쉽습니다. 이 두 달은 준비에 쓰시고, 천간합이 드는 5월에 면접과 제안을 받아 보세요. 결정과 이동은 토금 기운이 가장 강한 8월이 가장 좋습니다.",
+   "올해부터 계해 대운(10년 단위의 큰 흐름)이 시작됩니다. 상관과 식신, 곧 표현하고 바꾸고 싶은 마음이 커지는 10년의 문턱입니다. 한편 미토는 연지 술과 형, 일지 자와 해를 이룹니다. 가까운 사람과 말이 엇갈리기 쉬우니, 옮기더라도 지금 회사와는 좋게 마무리하는 것이 올해의 숙제입니다."
+  ],
+  "nature": [
+   "지안님의 일간은 경금, 단단한 바위와 무쇠입니다. 한 번 정한 일은 끝까지 밀고 가는 뚝심이 있습니다. 옳고 그름이 분명하고, 겉으로는 담담해도 속으로는 책임감이 큽니다. 일지에 상관인 자수가 있어 생각을 말과 결과물로 꺼내는 재주도 함께 지녔습니다.",
+   "오행은 목 2, 화 1, 토 2, 금 2, 수 1로 빠진 기운 없이 고르게 퍼져 있습니다. 덕분에 여러 일을 두루 해내는 균형감이 있습니다. 다만 재성(재물과 결과를 쫓는 기운)과 인성이 각 2로 나를 받치는 힘보다 할 일이 많은 편이라 쉽게 지칠 수 있습니다. 도움이 되는 토와 금, 곧 안정과 휴식을 챙길수록 힘이 납니다."
+  ],
+  "wealth": {
+   "score": 3,
+   "title": "새는 돈 막고 기반 다지기",
+   "text": "원국에 재성이 2개라 돈을 벌 기회 자체는 꾸준한 편입니다. 다만 올해는 재성보다 정관과 정인이 강한 해라, 큰 수익보다 안정된 수입 구조를 만드는 데 유리합니다. 편재가 드는 4월에는 일간과 충이 겹쳐 충동 지출이 생기기 쉬우니 큰 결제는 미루세요. 이직으로 연봉이 바뀐다면 그 차이를 저축 습관으로 먼저 묶어 두시는 것이 좋습니다."
+  },
+  "career": {
+   "score": 4,
+   "title": "옮겨도 좋은 해, 때를 골라",
+   "text": "정관이 들어오는 해는 새 자리와 직함이 생기기 쉬운 해입니다. 정인까지 함께 와서 경력증명, 자격증, 계약서 같은 문서 일이 잘 풀립니다. 그래서 이직 자체는 긍정적으로 보셔도 됩니다. 다만 3~4월에는 결정을 미루고 이력서와 포트폴리오를 다듬으세요. 5월에 제안을 받아 보고, 8월 무신월에 최종 결정과 이동을 하시면 흐름을 가장 잘 탑니다."
+  },
+  "love": {
+   "score": 3,
+   "title": "말 한마디를 고르는 해",
+   "text": "올해 미토가 일지 자수와 해(서로 은근히 상하게 하는 관계)를 이룹니다. 일지는 배우자와 가까운 사람의 자리라, 사소한 말이 오해로 번지기 쉽습니다. 상관 기운이 커지는 대운이 겹치니 바른 말이라도 부드럽게 꺼내 주세요. 반면 정인의 해라 마음을 알아주고 챙겨 주는 사람을 만나기도 좋습니다. 기회의 달인 5월과 8월에 만남을 넓혀 보세요."
+  },
+  "health": {
+   "score": 3,
+   "title": "쉼을 일정에 넣기",
+   "text": "신약한 경금 일간은 일이 몰리면 체력이 먼저 바닥나는 편입니다. 올해는 이직 준비로 신경 쓸 일이 많아 피로가 쌓이기 쉽습니다. 특히 충과 형이 겹치는 3~4월에는 수면 시간을 먼저 지켜 주세요. 가벼운 걷기와 규칙적인 식사처럼 토의 안정감을 주는 생활 리듬이 가장 좋은 보약입니다."
+  },
+  "months": [
+   {
+    "index": 1,
+    "title": "계획을 세우는 봄",
+    "text": "임인월은 식신과 편재가 들어와 아이디어가 잘 떠오르는 달입니다. 원국 월간 정화와 천간합을 이뤄 윗사람과의 대화도 부드럽습니다.",
+    "advice": "옮기고 싶은 회사와 직무를 세 곳 정도 적어 두세요."
+   },
+   {
+    "index": 2,
+    "title": "사표는 잠시 서랍에",
+    "text": "계묘월은 상관이 정관을 치는 천간충이 들고, 일지 자수와 형도 겹칩니다. 불만이 말로 튀어나오기 쉬운 달입니다. 감정이 앞설 때 내린 결정은 후회가 남기 쉽습니다.",
+    "advice": "회사에 대한 불만은 말하기 전에 하루 묵혀 적어만 두세요."
+   },
+   {
+    "index": 3,
+    "title": "흔들려도 준비는 계속",
+    "text": "갑진월은 편재가 일간 경금과 천간충을 이뤄 마음이 바빠지는 달입니다. 연지 술과도 충이 있어 주변 상황이 갑자기 바뀔 수 있습니다. 큰 결정보다 서류와 이력 정리에 힘을 쓰세요.",
+    "advice": "이력서와 포트폴리오를 이번 달 안에 최신으로 고쳐 두세요."
+   },
+   {
+    "index": 4,
+    "title": "제안이 들어오는 달",
+    "text": "을사월은 정재가 일간과 천간합을 이루는 달입니다. 나에게 맞는 조건과 사람이 다가오기 쉽습니다. 면접이나 연봉 협상을 해 보기 좋습니다.",
+    "advice": "관심 있던 곳에 지원서를 내거나 지인에게 소개를 부탁해 보세요."
+   },
+   {
+    "index": 5,
+    "title": "조건을 차분히 비교",
+    "text": "병오월은 편관과 정관이 함께 들어 책임이 늘어나는 달입니다. 일지 자수와 충이 있어 피로가 쌓일 수 있지만 큰 흐름은 무난합니다.",
+    "advice": "받은 제안을 연봉, 업무, 출퇴근으로 나눠 표로 비교해 보세요."
+   },
+   {
+    "index": 6,
+    "title": "올해의 기운을 확인",
+    "text": "정미월은 올해의 간지와 같은 달이라 한 해의 흐름이 또렷해집니다. 월지 묘목과 삼합으로 협력자가 생기지만, 술과의 형이 있어 말은 아끼는 편이 좋습니다.",
+    "advice": "인수인계 자료를 미리 정리해 두세요."
+   },
+   {
+    "index": 7,
+    "title": "결정하기 좋은 때",
+    "text": "무신월은 편인과 비견, 곧 지안님에게 힘이 되는 토와 금이 함께 드는 달입니다. 일지와 시지가 모두 삼합을 이뤄 올해 가장 든든한 시기입니다. 미뤄 둔 결정을 내리기에 좋습니다.",
+    "advice": "이직을 결심했다면 이번 달에 확정하고 일정을 정하세요."
+   },
+   {
+    "index": 8,
+    "title": "새 자리에 적응하기",
+    "text": "기유월은 정인이 연간 갑목과 천간합을 이뤄 문서와 계약이 잘 마무리됩니다. 월지 묘목과 충이 있어 일정이 엇갈릴 수 있으니 여유를 두세요.",
+    "advice": "새 동료들의 이름과 역할을 한 장에 정리해 두세요."
+   },
+   {
+    "index": 9,
+    "title": "내 속도 지키기",
+    "text": "경술월은 비견이 들어 자신감이 붙는 달입니다. 다만 시지 진토와 충이 있어 고집이 세게 보일 수 있습니다. 월지 묘목과 육합이 있으니 협력하면 일이 풀립니다.",
+    "advice": "회의에서 내 의견을 말한 뒤에는 상대 의견을 한 번 더 물어보세요."
+   },
+   {
+    "index": 10,
+    "title": "실력이 드러나는 달",
+    "text": "신해월은 식신이 들어 일한 만큼 결과가 보이는 달입니다. 월지 묘목과 삼합으로 주변의 도움도 따릅니다.",
+    "advice": "새 자리에서 맡은 일의 성과를 짧게 정리해 공유해 보세요."
+   },
+   {
+    "index": 11,
+    "title": "한 해를 정리하며",
+    "text": "임자월은 식신과 상관이 함께 들어 말과 아이디어가 많아지는 달입니다. 월간 정화와 천간합이 있어 윗사람과 관계는 좋지만, 묘목과 형이 있어 말실수는 조심하세요.",
+    "advice": "올해 배운 것과 내년 목표를 한 장으로 적어 두세요."
+   },
+   {
+    "index": 12,
+    "title": "조용히 기반 다지기",
+    "text": "계축월은 정인이 일지 자수와 육합을 이뤄 마음이 차분해지는 달입니다. 술과의 형, 정화와의 천간충이 있어 새 일을 벌이기보다 마무리가 어울립니다.",
+    "advice": "자격증이나 공부 계획을 하나 정해 첫걸음을 떼어 보세요."
+   }
+  ],
+  "lucky": {
+   "color": "노랑·베이지, 흰색·은색",
+   "direction": "중앙, 서쪽",
+   "number": "5, 10, 4, 9",
+   "item": "은색 금속 펜",
+   "habit": "잠들기 전 10분 그날 일을 짧게 적기"
+  },
+  "doList": [
+   "3~4월에 이력서와 포트폴리오를 정리해 두기",
+   "5월에 제안을 받아 보고 8월에 최종 결정하기",
+   "지금 회사와 인수인계를 깔끔하게 마무리하기"
+  ],
+  "dontList": [
+   "감정이 올라온 날 바로 사표 내기",
+   "4월 편재 기운에 기대 큰 지출 하기",
+   "가까운 사람에게 날 선 말로 바른 소리 하기"
+  ],
+  "closing": "지안님의 경금은 다듬을수록 빛나는 무쇠입니다. 정관과 정인이 함께 오는 올해는 그 쇠가 제자리를 찾는 해입니다. 서두르지 않고 때를 고르시면, 원하는 자리에 단단히 서실 수 있을 거예요."
+ },
+ "meta": {
+  "name": "지안",
+  "backend": "session-sample"
+ }
+}

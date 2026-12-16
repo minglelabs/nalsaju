@@ -1,0 +1,122 @@
+{
+ "page": "/couple",
+ "tag": "날사주 · 우리 둘의 2027",
+ "title": {
+  "text": "연인과 나의\n*2027 궁합*\n살펴보기",
+  "sub": "생년월일 두 개 · 무료"
+ },
+ "theme": {
+  "bg": "radial-gradient(120% 80% at 50% 40%,#4F1F44 0%,#2A1636 55%,#130C1F 100%)",
+  "tag": "#FFB8B0"
+ },
+ "setup": [
+  {
+   "type": "#a-name",
+   "text": "지안"
+  },
+  {
+   "type": "#a-birth",
+   "text": "19940315"
+  },
+  {
+   "type": "#b-name",
+   "text": "도윤"
+  },
+  {
+   "type": "#b-birth",
+   "text": "19931102"
+  },
+  {
+   "click": "#form button[type=submit]"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "연인과 나의 2027년 궁합, 몇 도인지 살펴볼게요.",
+   "show": "연인과 나의\n*2027 궁합*\n살펴보기",
+   "do": [
+    {
+     "scroll": "#r-title",
+     "offset": 12,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "생년월일 두 개만 넣으면 돼요. 상대 생일만 알면 10초.",
+   "show": "생년월일 *두 개*면 끝\n상대 생일만 알면 10초",
+   "do": [
+    {
+     "scroll": "#form",
+     "offset": 14,
+     "from": 0,
+     "to": 0.22
+    },
+    {
+     "scroll": "#b-name",
+     "offset": 120,
+     "from": 0.45,
+     "to": 0.7
+    },
+    {
+     "scroll": "#form button[type=submit]",
+     "offset": 420,
+     "from": 0.7,
+     "to": 0.85
+    },
+    {
+     "click": "#form button[type=submit]",
+     "at": 0.92
+    }
+   ]
+  },
+  {
+   "say": "예시로 넣은 이 커플은 칠십육 도. 서로를 다듬어 주는 해래요.",
+   "show": "*76℃*\n서로를 다듬어 주는 해",
+   "do": [
+    {
+     "scroll": "#r-title",
+     "offset": 12,
+     "from": 0,
+     "to": 0.2
+    }
+   ]
+  },
+  {
+   "say": "2027년에 둘 다 좋은 달은 2월과 5월. 여행이나 기념일 잡기 좋은 달이에요.",
+   "show": "둘 다 좋은 달 *2월 · 5월*\n여행 · 기념일 잡기 좋은 달",
+   "do": [
+    {
+     "scroll": "#r-rows",
+     "offset": 110,
+     "from": 0,
+     "to": 0.25
+    }
+   ]
+  },
+  {
+   "say": "말 한마디 더 고를 달은 1월.",
+   "show": "서로 배려할 달은 *1월*\n말 한마디 더 고르기",
+   "do": [
+    {
+     "scroll": "#r-pick",
+     "offset": 260,
+     "from": 0,
+     "to": 0.3
+    }
+   ]
+  },
+  {
+   "say": "몇 도 나왔는지 상대한테 보내 보세요. 프로필 링크에서 무료예요.",
+   "show": "몇 도 나왔는지\n*상대한테 보내기*",
+   "do": [
+    {
+     "scroll": "#share-img",
+     "offset": 70,
+     "from": 0,
+     "to": 0.3
+    }
+   ]
+  }
+ ]
+}

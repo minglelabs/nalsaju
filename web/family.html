@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 가족 2027 | 날사주</title>
+<meta name="description" content="가족 생년월일로 보는 우리 가족 2027년. 아이의 2027년 강점, 온 가족이 좋은 달, 서로 챙길 달을 무료로 알려드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="날사주">
+<meta property="og:url" content="https://saju.minglelabs.app/family">
+<meta property="og:title" content="우리 가족 2027 | 날사주">
+<meta property="og:description" content="가족 생년월일만 넣으면 아이의 2027년 강점과 온 가족이 좋은 달을 무료로 알려드려요.">
+<meta property="og:image" content="https://saju.minglelabs.app/og-family.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E2340">
+<style>
+:root{--ink:#1B1F3B;--sub:#5B6478;--line:#E6E1D8;--paper:#FAF7F1;--accent:#C8372D;--gold:#B98A1F}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 80px}
+.brand{padding:22px 0 0;font-size:13px;letter-spacing:.3em;color:var(--accent);font-weight:800;text-align:center}
+.hero{text-align:center;padding:30px 0 22px}
+.eyebrow{font:600 13px "Noto Serif KR","Apple Myungjo",serif;letter-spacing:.3em;color:var(--sub)}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:14px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--sub);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}
+label:first-child{margin-top:0}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);resize:vertical}
+input,select{width:100%;min-width:0;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;color:var(--ink);background:#fff;appearance:none}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg span{display:grid;place-items:center;height:50px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;color:var(--sub);cursor:pointer}
+.seg input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin-top:8px;font-weight:400}
+.check input{width:18px;height:18px;appearance:auto}
+button.primary{width:100%;height:56px;margin-top:20px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button.primary:active{transform:scale(.99)}
+.fine{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.err{color:var(--accent);font-size:14px;margin-top:10px;min-height:1em}
+#result{display:none;margin-top:28px}
+h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 12px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.pl{font-size:12px;color:var(--sub)}
+.cell{border-radius:12px;padding:9px 0 7px;margin:5px 0;background:color-mix(in srgb,var(--c,#999) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--c,#999) 45%,#fff)}
+.cell b{display:block;font:700 28px/1.1 "Noto Serif KR","Apple Myungjo",serif;color:var(--c,#999)}
+.cell small{font-size:11px;color:var(--sub)}
+.dm{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.dm b{color:var(--accent)}
+.year{background:linear-gradient(160deg,#1B1F3B,#3A2148 60%,#7A2A33);color:#fff;border:0;text-align:center;padding:28px 22px}
+.year small{font:600 12px "Noto Serif KR",serif;letter-spacing:.3em;opacity:.75}
+.year strong{display:block;font-size:22px;line-height:1.4;margin:12px 0 8px}
+.year p{margin:0;opacity:.88;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0 10px}
+.strip span{height:38px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.counts{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.counts span{padding:3px 12px;border-radius:99px;font-weight:700}
+.lock{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.lock li{color:var(--sub)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:18px}
+.price b{font-size:30px;letter-spacing:-.02em}
+.teaser{position:relative;overflow:hidden;cursor:pointer;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+.t-kicker{display:block;font:600 12px "Noto Serif KR",serif;letter-spacing:.12em;color:var(--sub);margin-bottom:6px}
+.t-m{padding:14px 0;border-bottom:1px dashed var(--line)}
+.t-mh{display:flex;align-items:center;gap:8px}
+.t-mh b{font-size:18px}.t-mh .p{font-size:12px;color:var(--sub);margin-left:auto}
+.tone{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}
+.t-m p{margin:6px 0 0;font-size:15px}
+.t-m .t-title{font-weight:700}
+.blur{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.t-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.t-fields div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.t-fields b{font-size:14px}.t-fields p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.t-cta{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent)}
+.t-cta b{font-size:17px}.t-price{background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:99px}
+.teaser:active .t-cta b{text-decoration:underline}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(200,55,45,0)}30%{box-shadow:0 0 0 4px rgba(200,55,45,.35)}}
+.share{text-align:center}
+.share img{display:block;width:78%;max-width:340px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,31,59,.25);aspect-ratio:4/5;background:#2a2446}
+.share-btn{background:var(--ink)!important}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--sub);font-size:15px}
+a{color:var(--ink)}
+footer{margin-top:44px;font-size:12px;color:var(--sub);line-height:1.7;text-align:center}
+footer p{margin:8px 0}footer .legal a{font-weight:600}
+.todo{background:#FFF1C2;color:#8A5A00;border-radius:4px;padding:0 3px;font-weight:700}
+.agree{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FCFBF8}
+.agree .check{align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.agree .check input{flex:none;margin-top:2px}
+.agree a{color:var(--sub)}
+
+:root{--gold2:#B7791F}
+.who{border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;margin-top:12px;position:relative}
+.who:first-child{margin-top:0}
+.who-h{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}
+.who-h select{height:46px;font-weight:700;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6478' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:34px}
+.who .rm{position:absolute;top:-10px;right:-8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:16px;line-height:1;cursor:pointer}
+.add{width:100%;height:50px;margin-top:12px;border:1.5px dashed #CBBFA8;border-radius:12px;background:#FFFCF5;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.add[hidden]{display:none}
+.fam{background:linear-gradient(160deg,#1E2340,#33406B 55%,#C9772F);color:#fff;border:0;text-align:center;padding:28px 22px}
+.fam small{font:600 12px "Noto Serif KR",serif;letter-spacing:.3em;opacity:.75}
+.fam strong{display:block;font-size:26px;line-height:1.35;margin:12px 0 8px;letter-spacing:-.02em}
+.fam p{margin:0;opacity:.88;font-size:15px}
+.mem{display:grid;gap:10px}
+.mem>div{border-radius:14px;padding:14px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 38%,#fff)}
+.mem b{font-size:13px;color:var(--sub);font-weight:700}.mem b i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--gold2);border-radius:99px;padding:0 7px;margin-left:4px}
+.mem strong{display:block;font-size:18px;margin:2px 0}.mem .el{color:var(--c);font-weight:800;font-size:14px}
+.mem p{margin:6px 0 0;font-size:14px;color:var(--ink)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.map div{border-radius:12px;padding:10px 4px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);min-height:92px}
+.map div.none{background:#F6F4EF;border:1.5px dashed #D8D1C4}
+.map b{display:block;font-size:16px;color:var(--c)}.map div.none b{color:#A8A08F}
+.map small{display:block;font-size:11px;line-height:1.4;color:var(--ink);margin-top:4px;word-break:break-all}
+.miss{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFF8E8;font-size:14px}
+.miss b{color:var(--gold2)}
+.sup{margin:12px 0 0;padding-left:18px;font-size:14px}.sup li{margin:4px 0}
+.rows{display:grid;grid-template-columns:48px 1fr;gap:4px 8px;align-items:center;font-size:12px;color:var(--sub);font-weight:700}
+.rows>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rows .strip{margin:0}.rows .strip span{height:32px}
+.strip span.star{background:#FFF3D6;color:var(--gold2)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pick div{border-radius:12px;padding:12px;background:#FFF8E8;border:1px solid #F3DDB0}
+.pick div.c{background:#FFF6F0;border-color:#F6D8C6}
+.pick b{display:block;font-size:12px;color:var(--sub)}.pick strong{font-size:20px}
+.pick small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.alt{display:block;text-align:center;margin:14px 0 0;font-weight:700;color:var(--sub);font-size:14px}
+.share img{background:#262b4a}
+</style>
+<script src="track.js"></script>
+<script src="business.js"></script>
+</head><body><div class="wrap">
+<div class="brand"><a href="/" style="color:inherit;text-decoration:none">날사주</a></div>
+<div class="hero">
+  <div class="eyebrow">2027년 · 붉은 양의 해</div>
+  <h1>아이 것까지 한 번에<br><em>우리 가족 2027</em></h1>
+  <p>아이의 2027년 강점, 온 가족이 좋은 달,<br>서로 챙길 달을 무료로 알려드립니다.</p>
+</div>
+
+<form class="card" id="form" novalidate>
+  <div id="members"></div>
+  <button class="add" id="add" type="button">+ 가족 추가 (최대 5명)</button>
+  <div class="err" id="err" role="alert"></div>
+  <button class="primary" type="submit">우리 가족 2027 무료로 보기</button>
+  <p class="fine">무료 풀이는 이 기기 안에서만 계산됩니다. 가족 정보를 서버로 보내지 않습니다.</p>
+</form>
+
+<div id="result" aria-live="polite">
+  <h2 id="r-title">우리 가족 2027</h2>
+  <div class="card fam"><small>우리 가족의 2027년은</small><strong id="r-fam-title"></strong><p id="r-fam-line"></p></div>
+  <h2>식구마다 2027년은</h2>
+  <div class="mem" id="r-mem"></div>
+  <h2>우리 집 기운 지도</h2>
+  <div class="card">
+    <div class="map" id="r-map"></div>
+    <div id="r-miss"></div>
+    <ul class="sup" id="r-sup"></ul>
+  </div>
+  <h2>2027 열두 달, 온 가족이 함께</h2>
+  <div class="card">
+    <div class="rows" id="r-rows"></div>
+    <div class="pick" id="r-pick"></div>
+    <p class="fine" style="text-align:left;margin-top:12px">★는 여러 식구에게 기회이고 조심할 사람이 없는 달, 주황은 지치기 쉬운 식구가 있는 달입니다. 절기 기준으로 나눈 열두 달입니다.</p>
+  </div>
+  <h2>우리 가족 2027 카드</h2>
+  <div class="card share">
+    <img id="share-img" alt="우리 가족 2027 카드">
+    <button class="primary share-btn" id="share-btn" type="button">카드 보내기</button>
+    <p class="fine" id="share-msg">가족 단톡방에 보내 보세요. 생년월일은 카드에 나오지 않습니다.</p>
+  </div>
+  <h2>가족 리포트 미리보기</h2>
+  <div class="card teaser" id="teaser" role="button" tabindex="0" aria-label="가족 리포트 열기">
+    <small class="t-kicker">가족 리포트 · 식구별 풀이와 열두 달</small>
+    <div id="t-body"></div>
+    <div class="t-cta">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+      <b id="t-cta-text">가족 리포트 열어 보기</b>
+      <span class="t-price" id="t-price">990원</span>
+    </div>
+  </div>
+  <div class="card" id="buy-card" style="margin-top:22px">
+    <div class="lock" style="margin-top:0;border-top:0;padding-top:0">
+      <b>가족 리포트에서 풀어 드리는 것</b>
+      <ul>
+        <li>식구마다 2027년이 어떤 해인지, 식구가 해 주면 좋은 것</li>
+        <li>아이의 강점과 어른이 도와줄 방법</li>
+        <li>함께 있을 때의 힘과 부딪히기 쉬운 장면, 그때 건넬 말</li>
+        <li>열두 달마다 온 가족이 함께 하면 좋은 것, 가족 여행 잡기 좋은 달</li>
+        <li><b>덤:</b> 2027 행운 카드 이미지, 연말에 열어 볼 편지</li>
+      </ul>
+    </div>
+    <div class="price"><b id="price">990원</b><span style="color:var(--sub)">부가세 포함 · 가족 모두</span></div>
+    <label for="email">리포트를 받을 이메일</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+    <label for="concern">가족이 가장 궁금한 것 (선택)</label>
+    <textarea id="concern" maxlength="200" rows="2" placeholder="예: 첫째가 2027년에 학교에 들어가요. 어떻게 도와주면 좋을까요?"></textarea>
+    <div class="agree">
+      <label class="check"><input type="checkbox" id="agree-terms"><span>[필수] 만 19세 이상이며, <a href="terms.html" target="_blank">이용약관</a>과 <a href="refund.html" target="_blank">환불정책</a>을 확인했습니다. 리포트는 디지털 콘텐츠라 <b>연 뒤에는 단순 변심으로 환불되지 않습니다.</b></span></label>
+      <label class="check"><input type="checkbox" id="agree-privacy"><span>[필수] 리포트 작성을 위한 <a href="privacy.html#collect" target="_blank">개인정보 수집·이용</a>과 <a href="privacy.html#overseas" target="_blank">국외 이전(미국 Anthropic의 AI)</a>에 동의합니다.</span></label>
+      <label class="check"><input type="checkbox" id="agree-family"><span>[필수] 다른 가족의 생년월일은 <b>본인에게 알리거나 보호자로서</b> 입력했습니다.</span></label>
+      <label class="check" id="guardian-row" hidden><input type="checkbox" id="agree-guardian"><span>[필수] 만 14세 미만 아이의 정보는 <b>그 아이의 법정대리인(부모 등)</b>으로서 수집·이용과 국외 이전에 동의합니다.</span></label>
+    </div>
+    <button class="primary" id="buy" type="button" style="margin-top:12px">우리 가족 리포트 받기</button>
+    <p class="err" id="buy-err" role="alert"></p>
+  </div>
+</div>
+<a class="alt" href="/kid">우리 아이만 자세히 보기 →</a>
+<a class="alt" href="/">나 혼자 2027 보기 →</a>
+<a class="alt" href="/couple">연인·부부 둘이 보기 →</a>
+<a class="alt" href="/pet" style="margin-top:8px">강아지·고양이와 함께 보기 →</a>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>몇 명까지 볼 수 있나요?</summary><p>두 명부터 다섯 명까지 한 번에 볼 수 있습니다. 부모와 아이, 부부와 아이들, 조부모까지 함께 넣어도 됩니다.</p></details>
+<details><summary>아이 풀이는 어떻게 쓰나요?</summary><p>아이는 2027년에 드러나기 쉬운 강점과 어른이 도와줄 방법만 씁니다. 성적·진로·건강을 예언하거나 형제를 비교하지 않습니다.</p></details>
+<details><summary>아이 정보는 어디에 저장되나요?</summary><p>무료 풀이는 이 기기 안에서만 계산하고 저장하지 않습니다. 유료 리포트를 구매할 때만 리포트 작성을 위해 가족의 생년월일을 서버에 보관하며, 구매일로부터 1년 뒤 지웁니다. 만 14세 미만 아이의 정보는 법정대리인의 동의를 받아야 리포트를 만들 수 있습니다.</p></details>
+
+<footer>
+  <p class="legal"><a href="terms.html">이용약관</a> · <a href="privacy.html"><b>개인정보처리방침</b></a> · <a href="refund.html">환불정책</a> · <a href="/2027/">2027 띠별 운세</a></p>
+  <p>상호 <span data-biz="company" data-label="상호"></span> · 대표 <span data-biz="ceo" data-label="대표자"></span><br>
+  사업자등록번호 <span data-biz="bizNo" data-label="사업자등록번호"></span> <a data-biz-check target="_blank" rel="noopener">사업자정보 확인</a><br>
+  통신판매업 신고 <span data-biz="mailOrderNo" data-label="통신판매업 신고번호"></span><br>
+  주소 <span data-biz="address" data-label="주소"></span><br>
+  고객센터 <span data-biz="phone" data-label="전화번호"></span> · <span data-biz="email" data-label="이메일"></span><br>
+  개인정보 보호책임자 <span data-biz="privacyOfficer" data-label="보호책임자"></span> · 호스팅 제공 <span data-biz="hosting" data-label="호스팅 제공자"></span></p>
+  <p>날사주의 풀이는 명리 이론에 따른 해석이며 미래를 단정하지 않습니다.<br>의료·법률·투자 판단의 근거로 쓰실 수 없습니다.</p>
+  <p>© 2026 날사주</p>
+</footer>
+</div>
+
+<script src="saju.js"></script>
+<script src="share-card.js"></script>
+<script src="invite.js" defer></script>
+<script src="remember.js"></script>
+<script src="family.js"></script>
+<script src="paywall.js"></script>
+</body></html>

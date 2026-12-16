@@ -1,0 +1,140 @@
+{
+ "page": "/family",
+ "tag": "날사주 · 우리 가족 2027",
+ "title": {
+  "text": "우리 가족\n*2027 좋은 달*\n살펴보기",
+  "sub": "가족 생년월일만 · 무료"
+ },
+ "theme": {
+  "bg": "radial-gradient(120% 80% at 50% 40%,#4D3A1C 0%,#2C2215 55%,#15100A 100%)",
+  "tag": "#FFD9A0"
+ },
+ "setup": [
+  {
+   "click": "#add"
+  },
+  {
+   "click": "#add"
+  },
+  {
+   "set": "#m1-role",
+   "value": "배우자"
+  },
+  {
+   "type": "#m0-name",
+   "text": "수진"
+  },
+  {
+   "type": "#m0-birth",
+   "text": "19880510"
+  },
+  {
+   "type": "#m1-name",
+   "text": "현우"
+  },
+  {
+   "type": "#m1-birth",
+   "text": "19870903"
+  },
+  {
+   "type": "#m2-name",
+   "text": "지우"
+  },
+  {
+   "type": "#m2-birth",
+   "text": "20191022"
+  },
+  {
+   "type": "#m3-name",
+   "text": "서아"
+  },
+  {
+   "type": "#m3-birth",
+   "text": "20210707"
+  },
+  {
+   "click": "#form button[type=submit]"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "우리 가족이 2027년에 다 같이 좋은 달, 살펴볼게요.",
+   "show": "우리 가족\n*2027 좋은 달*\n살펴보기",
+   "do": [
+    {
+     "scroll": "#r-rows",
+     "offset": 110,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "가족 생년월일만 넣으면, 아이 것까지 한 번에 나와요.",
+   "show": "가족 생년월일만 넣으면\n*아이 것까지* 한 번에",
+   "do": [
+    {
+     "scroll": "#form",
+     "offset": 14,
+     "from": 0,
+     "to": 0.2
+    },
+    {
+     "scroll": "#m2-name",
+     "offset": 150,
+     "from": 0.35,
+     "to": 0.6
+    },
+    {
+     "scroll": "#form button[type=submit]",
+     "offset": 420,
+     "from": 0.65,
+     "to": 0.82
+    },
+    {
+     "click": "#form button[type=submit]",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "예시로 넣은 이 집은, 5월과 12월이 온 가족이 좋은 달. 가족 여행 잡기 좋은 달이래요.",
+   "show": "온 가족이 좋은 달\n*5월 · 12월*",
+   "do": [
+    {
+     "scroll": "#r-rows",
+     "offset": 110,
+     "from": 0,
+     "to": 0.2
+    }
+   ]
+  },
+  {
+   "say": "식구마다 2027년 한 줄도 나와요. 첫째는 세상 구경이 즐거운 해, 둘째는 친구와 함께 크는 해.",
+   "show": "첫째 *세상 구경이 즐거운 해*\n둘째 *친구와 함께 크는 해*",
+   "do": [
+    {
+     "scroll": "#r-mem > :nth-child(3)",
+     "offset": 40,
+     "from": 0,
+     "to": 0.2
+    }
+   ]
+  },
+  {
+   "say": "아이 풀이는 강점과 도와줄 방법만 써요.",
+   "show": "아이 풀이는\n*강점과 도와줄 방법*만"
+  },
+  {
+   "say": "가족 단톡방에 카드 한 장 보내 보세요. 프로필 링크에서 무료예요.",
+   "show": "가족 단톡방에\n*카드 한 장* 보내기",
+   "do": [
+    {
+     "scroll": "#share-img",
+     "offset": 70,
+     "from": 0,
+     "to": 0.3
+    }
+   ]
+  }
+ ]
+}

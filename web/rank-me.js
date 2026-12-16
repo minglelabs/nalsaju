@@ -1,0 +1,63 @@
+// '내 성격 순위': 릴스(손절·괜찮은 척·퍼주기·답장·화·짝사랑·고집 순위)를 본 사람이 생일로 자기 순위를 바로 확인한다.
+// 태어난 날은 60가지(60갑자)다. 하늘 글자와 땅 글자에 주제별 점수를 주고 60가지를 줄 세운 재미용 순위다.
+// 전부 이 기기에서 계산하고 서버로 보내지 않는다.
+(function () {
+  const STEMS = '甲乙丙丁戊己庚辛壬癸', BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+  const TOPICS = [
+    { id: 'cut', icon: '✂️', name: '손절하면 진짜 끝', stem: [6, 2, 5, 3, 4, 1, 10, 9, 7, 8], branch: [7, 4, 8, 2, 6, 9, 5, 1, 11, 12, 10, 3],
+      say: ['정 떼는 순간, 이름까지 잊는 편이에요', '세 번은 참아요. 네 번째는 없어요', '끝났다면서 프로필은 한 번 더 봐요', '욕하면서도 결국 다시 만나요'] },
+    { id: 'fine', icon: '🫠', name: '“괜찮아” 해 놓고 안 괜찮음', stem: [2, 9, 1, 8, 5, 7, 3, 6, 4, 10], branch: [10, 8, 1, 12, 5, 7, 2, 11, 4, 9, 3, 6],
+      say: ['괜찮다고 한 날, 집에 와서 세 번 되감아요', '말은 괜찮은데 답장이 짧아져요', '안 괜찮으면 얼굴에 먼저 나와요', '안 괜찮으면 그 자리에서 말해요'] },
+    { id: 'give', icon: '🥲', name: '퍼주고 상처받음', stem: [5, 8, 9, 10, 6, 7, 2, 1, 4, 3], branch: [2, 9, 6, 8, 5, 1, 7, 10, 3, 4, 11, 12],
+      say: ['부탁을 거절한 날엔 잠이 안 와요', '다 해 주고, 고맙다는 말만 기다려요', '받은 만큼은 꼭 돌려주는 편이에요', '줄 사람과 안 줄 사람이 확실해요'] },
+    { id: 'reply', icon: '💬', name: '카톡 답장 늦음', stem: [5, 6, 1, 2, 8, 7, 4, 3, 9, 10], branch: [9, 10, 2, 3, 8, 7, 1, 6, 4, 5, 11, 12],
+      say: ['마음으로는 벌써 답장했어요', '“이따 해야지” 하고 사흘이 지나요', '중요한 것만 골라서 빨리 답해요', '알림이 뜨면 이미 손이 가 있어요'] },
+    { id: 'anger', icon: '😶', name: '화나면 무서움', stem: [7, 2, 9, 3, 6, 1, 10, 8, 5, 4], branch: [5, 4, 12, 1, 10, 9, 8, 2, 7, 6, 11, 3],
+      say: ['목소리가 낮아지면 그때부터 진짜예요', '웃으면서 팩트만 하나씩 꺼내요', '욱했다가 먼저 사과하는 편이에요', '화난 줄 알았는데 배고픈 거였어요'] },
+    { id: 'crush', icon: '🫣', name: '좋아하면 티 남', stem: [6, 5, 10, 9, 4, 3, 2, 7, 8, 1], branch: [4, 1, 9, 10, 7, 3, 12, 8, 6, 5, 11, 2],
+      say: ['본인만 모르고 다 알고 있어요', '이름만 들려도 입꼬리가 올라가요', '괜히 더 차갑게 굴어요', '끝까지 아닌 척, 무덤까지 가져가요'] },
+    { id: 'stub', icon: '🪨', name: '고집 셈', stem: [9, 4, 6, 1, 10, 7, 8, 5, 3, 2], branch: [3, 12, 9, 1, 11, 6, 7, 5, 2, 8, 10, 4],
+      say: ['“알겠어” 하고 절대 안 바꿔요', '일단 우기고 나서 검색해 봐요', '근거가 나오면 깔끔하게 인정해요', '좋은 게 좋은 거, 금방 맞춰 줘요'] },
+    { id: 'ghost', icon: '🫥', name: '잠수 잘 탐', stem: [3, 9, 2, 6, 10, 8, 5, 4, 7, 1], branch: [8, 10, 3, 6, 2, 9, 4, 1, 7, 11, 12, 5],
+      say: ['말없이 사라졌다가 아무렇지 않게 돌아와요', '“나 좀 쉴게” 하고 폰을 꺼 둬요', '잠수 중에도 스토리는 올려요', '사흘을 못 버티고 먼저 연락해요'] },
+    { id: 'impr', icon: '😳', name: '첫인상이랑 다름', stem: [5, 10, 3, 4, 2, 6, 9, 8, 1, 7], branch: [11, 6, 2, 9, 3, 8, 4, 10, 5, 12, 7, 1],
+      say: ['“처음엔 무서웠어” 소리를 자주 들어요', '친해지면 말이 세 배로 늘어요', '센 척하지만 속은 여려요', '처음 본 날부터 다 보여 주는 편이에요'] },
+    { id: 'jeal', icon: '🙂', name: '티 안 나게 질투', stem: [8, 4, 1, 9, 6, 2, 10, 7, 3, 5], branch: [6, 9, 4, 3, 10, 2, 7, 1, 12, 5, 11, 8],
+      say: ['웃으면서 다 기억해 둬요', '속으로 조용히 점수를 매겨요', '쿨한 척하다가 하루 만에 잊어요', '부러우면 그냥 어떻게 했냐고 물어봐요'] },
+    { id: 'alone', icon: '🔋', name: '혼자 있어야 충전', stem: [4, 7, 1, 8, 9, 10, 5, 6, 3, 2], branch: [12, 7, 3, 2, 5, 4, 1, 8, 11, 10, 9, 6],
+      say: ['약속이 취소되면 솔직히 신나요', '사람 만난 다음 날은 꼭 비워 둬요', '둘이서 만나는 게 딱 좋아요', '사람을 만나야 기운이 나요'] },
+    { id: 'noret', icon: '🚪', name: '헤어지면 안 돌아옴', stem: [7, 3, 6, 2, 5, 1, 10, 9, 8, 4], branch: [9, 5, 1, 4, 8, 6, 2, 3, 10, 12, 11, 7],
+      say: ['끝났다고 정하면 번호부터 지워요', '한 번은 흔들려도 돌아가진 않아요', '술 마신 밤엔 프사를 한 번 봐요', '결국 다시 만나 본 적 있어요'] },
+    { id: 'grudge', icon: '📝', name: '서운한 거 안 잊음', stem: [4, 9, 2, 8, 6, 10, 5, 7, 3, 1], branch: [3, 10, 6, 4, 9, 2, 1, 11, 7, 12, 8, 5],
+      say: ['말투와 날짜까지 다 기억해요', '정리는 했는데 기억은 남아요', '사과만 받으면 깨끗이 잊어요', '자고 일어나면 리셋돼요'] },
+    { id: 'burst', icon: '💥', name: '참다가 한 번에 터짐', stem: [5, 10, 3, 7, 9, 4, 8, 6, 1, 2], branch: [6, 7, 4, 10, 2, 3, 1, 5, 9, 11, 12, 8],
+      say: ['열 번 참고 한 번에 다 말해요', '터지기 전에 유난히 조용해져요', '그때그때 조금씩 말하는 편이에요', '참지 않고 바로 말해서 터질 일이 없어요'] },
+  ];
+  const days = Array.from({ length: 60 }, (_, i) => STEMS[i % 10] + BRANCHES[i % 12]);
+  const score = (t, d) => t.stem[STEMS.indexOf(d[0])] * 1.2 + t.branch[BRANCHES.indexOf(d[1])];
+  const tables = TOPICS.map((t) => [...days].sort((a, b) => score(t, b) - score(t, a) || days.indexOf(a) - days.indexOf(b)));
+  function of(dayHanja) {
+    return TOPICS.map((t, i) => {
+      const rank = tables[i].indexOf(dayHanja) + 1;
+      return { id: t.id, icon: t.icon, name: t.name, rank, say: t.say[rank <= 10 ? 0 : rank <= 28 ? 1 : rank <= 46 ? 2 : 3] };
+    }).sort((a, b) => a.rank - b.rank);
+  }
+  function render(el, dayHanja, who) {
+    const list = of(dayHanja);
+    const row = (r, i) => `<div class="rk${i ? '' : ' top'}"><div class="rk-h"><span>${r.icon} ${r.name}</span><b>${r.rank}위<small>/60</small></b></div>
+      <div class="rk-bar"><i style="width:${Math.round((61 - r.rank) / 60 * 100)}%"></i></div><p>${r.say}</p></div>`;
+    el.innerHTML = list.slice(0, 3).map(row).join('')
+      + `<details class="rk-more"><summary>나머지 순위 ${list.length - 3}개 더 보기</summary>${list.slice(3).map((r, i) => row(r, i + 3)).join('')}</details>`
+      + `<button type="button" class="me-share" id="rk-share">내 순위 친구한테 보내기</button>
+      <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요.</p>`;
+    const btn = el.querySelector('#rk-share');
+    btn.onclick = async () => {
+      const text = `나 ‘${list[0].name}’ 생일 60가지 중 ${list[0].rank}위래 ${list[0].icon} 너는 몇 위야?`;
+      const url = 'https://saju.minglelabs.app/?ref=rank';
+      window.Track?.ev('share', 'rank');
+      try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(`${text}\n${url}`); btn.textContent = '복사했어요. 카톡에 붙여 넣어 주세요'; } catch { btn.textContent = '이 화면을 캡처해서 보내 주세요'; }
+    };
+  }
+  window.RankMe = { of, render, days };
+})();

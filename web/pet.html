@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 아이와 나의 2027 | 날사주</title>
+<meta name="description" content="강아지·고양이 생일(또는 우리 집에 온 날) 하나로 보는 우리 아이의 타고난 성향과 2027년 함께 신나는 달. 무료로 알려드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="날사주">
+<meta property="og:url" content="https://saju.minglelabs.app/pet">
+<meta property="og:title" content="우리 아이와 나의 2027 | 날사주">
+<meta property="og:description" content="생일 하나로 보는 우리 강아지·고양이의 타입과 2027 찰떡 지수. 무료로 알려드려요.">
+<meta property="og:image" content="https://saju.minglelabs.app/og-pet.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123A3A">
+<style>
+:root{--ink:#1B1F3B;--sub:#5B6478;--line:#E6E1D8;--paper:#FAF7F1;--accent:#C8372D;--gold:#B98A1F}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 80px}
+.brand{padding:22px 0 0;font-size:13px;letter-spacing:.3em;color:var(--accent);font-weight:800;text-align:center}
+.hero{text-align:center;padding:30px 0 22px}
+.eyebrow{font:600 13px "Noto Serif KR","Apple Myungjo",serif;letter-spacing:.3em;color:var(--sub)}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:14px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--sub);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}
+label:first-child{margin-top:0}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);resize:vertical}
+input,select{width:100%;min-width:0;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;color:var(--ink);background:#fff;appearance:none}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg span{display:grid;place-items:center;height:50px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;color:var(--sub);cursor:pointer}
+.seg input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin-top:8px;font-weight:400}
+.check input{width:18px;height:18px;appearance:auto}
+button.primary{width:100%;height:56px;margin-top:20px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button.primary:active{transform:scale(.99)}
+.fine{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.err{color:var(--accent);font-size:14px;margin-top:10px;min-height:1em}
+#result{display:none;margin-top:28px}
+h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 12px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.pl{font-size:12px;color:var(--sub)}
+.cell{border-radius:12px;padding:9px 0 7px;margin:5px 0;background:color-mix(in srgb,var(--c,#999) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--c,#999) 45%,#fff)}
+.cell b{display:block;font:700 28px/1.1 "Noto Serif KR","Apple Myungjo",serif;color:var(--c,#999)}
+.cell small{font-size:11px;color:var(--sub)}
+.dm{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.dm b{color:var(--accent)}
+.year{background:linear-gradient(160deg,#1B1F3B,#3A2148 60%,#7A2A33);color:#fff;border:0;text-align:center;padding:28px 22px}
+.year small{font:600 12px "Noto Serif KR",serif;letter-spacing:.3em;opacity:.75}
+.year strong{display:block;font-size:22px;line-height:1.4;margin:12px 0 8px}
+.year p{margin:0;opacity:.88;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0 10px}
+.strip span{height:38px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.counts{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.counts span{padding:3px 12px;border-radius:99px;font-weight:700}
+.lock{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.lock li{color:var(--sub)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:18px}
+.price b{font-size:30px;letter-spacing:-.02em}
+.teaser{position:relative;overflow:hidden;cursor:pointer;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+.t-kicker{display:block;font:600 12px "Noto Serif KR",serif;letter-spacing:.12em;color:var(--sub);margin-bottom:6px}
+.t-m{padding:14px 0;border-bottom:1px dashed var(--line)}
+.t-mh{display:flex;align-items:center;gap:8px}
+.t-mh b{font-size:18px}.t-mh .p{font-size:12px;color:var(--sub);margin-left:auto}
+.tone{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}
+.t-m p{margin:6px 0 0;font-size:15px}
+.t-m .t-title{font-weight:700}
+.blur{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.t-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.t-fields div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.t-fields b{font-size:14px}.t-fields p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.t-cta{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent)}
+.t-cta b{font-size:17px}.t-price{background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:99px}
+.teaser:active .t-cta b{text-decoration:underline}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(200,55,45,0)}30%{box-shadow:0 0 0 4px rgba(200,55,45,.35)}}
+.share{text-align:center}
+.share img{display:block;width:78%;max-width:340px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,31,59,.25);aspect-ratio:4/5;background:#2a2446}
+.share-btn{background:var(--ink)!important}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--sub);font-size:15px}
+a{color:var(--ink)}
+footer{margin-top:44px;font-size:12px;color:var(--sub);line-height:1.7;text-align:center}
+footer p{margin:8px 0}footer .legal a{font-weight:600}
+.todo{background:#FFF1C2;color:#8A5A00;border-radius:4px;padding:0 3px;font-weight:700}
+.agree{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FCFBF8}
+.agree .check{align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.agree .check input{flex:none;margin-top:2px}
+.agree a{color:var(--sub)}
+
+.who{border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;margin-top:12px}
+.who:first-child{margin-top:0}
+.who h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:6px}
+.who h3 i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:99px;padding:1px 9px}
+.who h3 i.b{background:var(--ink)}
+.temp{font:900 64px/1 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#FFD27A;margin:12px 0 4px;letter-spacing:-.02em}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pp div{border-radius:12px;padding:12px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.pp b{display:block;font-size:13px;color:var(--sub);font-weight:600}
+.pp strong{display:block;font-size:20px;color:var(--c)}
+.pp small{display:block;font-size:13px;color:var(--ink);margin-top:2px}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips2 span{font-size:13px;padding:3px 10px;border-radius:99px;background:#F1EEE8;color:var(--sub);font-weight:600}
+.rows{display:grid;grid-template-columns:44px 1fr;gap:4px 8px;align-items:center;font-size:12px;color:var(--sub);font-weight:700}
+.rows .strip{margin:0}
+.strip span.heart{background:#FFE3E8;color:#D63A5B}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pick div{border-radius:12px;padding:12px;background:#FFF5F6;border:1px solid #F8D3DA}
+.pick div.c{background:#FFF6F0;border-color:#F6D8C6}
+.pick b{display:block;font-size:12px;color:var(--sub)}.pick strong{font-size:20px}
+.pick small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.alt{display:block;text-align:center;margin:18px 0 0;font-weight:700;color:var(--sub);font-size:14px}
+
+.seg3{grid-template-columns:1fr 1fr 1fr}
+.hint{font-size:12px;color:var(--sub);margin:6px 0 0}
+.year.petyear{background:linear-gradient(160deg,#123A3A,#1F5E55 58%,#B8742F)}
+.ptype{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.ptype small{font-weight:700;color:var(--c);font-size:13px}.ptype strong{display:block;font-size:22px;margin:2px 0 2px;letter-spacing:-.02em}
+.ptype p{margin:0;color:var(--sub);font-size:14px}
+.strip span.paw{background:#DDF4EE;color:#0F7A6B}
+.pick div{background:#EEF9F5;border-color:#CBEBE0}.pick div.c{background:#FFF7EA;border-color:#F4DDB5}
+.t-letter{margin-top:14px;padding:14px;border-radius:12px;background:#FFFDF6;border:1.5px dashed #E8C98A}
+</style>
+<script src="track.js"></script>
+<script src="business.js"></script>
+</head><body><div class="wrap">
+<div class="brand"><a href="/" style="color:inherit;text-decoration:none">날사주</a></div>
+<div class="hero">
+  <div class="eyebrow">2027년 · 붉은 양의 해</div>
+  <h1>생일 하나로 보는<br><em>우리 아이와 나의 2027</em></h1>
+  <p>우리 강아지·고양이는 어떤 타입일까요?<br>타고난 성향과 2027년 함께 신나는 달을 무료로 알려드립니다.</p>
+</div>
+
+<form class="card" id="form" novalidate>
+  <div class="who">
+    <h3><i>아이</i></h3>
+    <label for="p-name">이름</label>
+    <input id="p-name" placeholder="예: 콩이" maxlength="10">
+    <label>어떤 아이인가요</label>
+    <div class="seg seg3" role="radiogroup" aria-label="아이의 종류">
+      <label style="margin:0"><input type="radio" name="p-species" value="dog" checked><span>강아지</span></label>
+      <label style="margin:0"><input type="radio" name="p-species" value="cat"><span>고양이</span></label>
+      <label style="margin:0"><input type="radio" name="p-species" value="other"><span>그 밖의 아이</span></label>
+    </div>
+    <label>어떤 날로 볼까요</label>
+    <div class="seg" role="radiogroup" aria-label="날짜 종류">
+      <label style="margin:0"><input type="radio" name="p-kind" value="birth" checked><span>태어난 날</span></label>
+      <label style="margin:0"><input type="radio" name="p-kind" value="adopt"><span>우리 집에 온 날</span></label>
+    </div>
+    <label for="p-date" id="p-date-label">태어난 날 (양력)</label>
+    <input id="p-date" class="birth" inputmode="numeric" placeholder="예: 20200503" maxlength="10">
+    <p class="hint">생일을 모르면 '우리 집에 온 날'로 볼 수 있어요.</p>
+  </div>
+  <div class="who">
+    <h3><i class="b">보호자</i></h3>
+    <label for="o-name">이름 (선택)</label>
+    <input id="o-name" autocomplete="given-name" placeholder="카드에 표시됩니다" maxlength="10">
+    <label for="o-birth">생년월일</label>
+    <input id="o-birth" class="birth" inputmode="numeric" placeholder="예: 19940315" maxlength="10">
+    <div class="seg" style="margin-top:8px" role="radiogroup" aria-label="보호자의 달력">
+      <label style="margin:0"><input type="radio" name="o-cal" value="solar" checked><span>양력</span></label>
+      <label style="margin:0"><input type="radio" name="o-cal" value="lunar"><span>음력</span></label>
+    </div>
+    <label for="o-time">태어난 시간 (모르면 비워 두세요)</label>
+    <input id="o-time" type="time">
+  </div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="primary" type="submit">우리 아이 2027 무료로 보기</button>
+  <p class="fine">무료 풀이는 이 기기 안에서만 계산됩니다. 입력한 정보를 서버로 보내지 않습니다.</p>
+</form>
+
+<div id="result" aria-live="polite">
+  <h2 id="r-title"></h2>
+  <div class="card year petyear"><small>2027 찰떡 지수</small><div class="temp" id="r-score"></div><strong id="r-bond-title"></strong><p id="r-bond-line"></p></div>
+  <h2 id="r-type-h">우리 아이는 이런 타입</h2>
+  <div class="card">
+    <div class="ptype" id="r-type"></div>
+    <div class="chips2" id="r-traits"></div>
+  </div>
+  <h2>우리 둘 사이</h2>
+  <div class="card">
+    <p style="margin:0" id="r-bond-desc"></p>
+    <div class="chips2" id="r-chips"></div>
+  </div>
+  <h2>2027 열두 달, 둘이 함께</h2>
+  <div class="card">
+    <div class="rows" id="r-rows"></div>
+    <div class="pick" id="r-pick"></div>
+    <p class="fine" style="text-align:left;margin-top:12px">초록 동그라미는 함께 신나는 달, 노랑은 평소 리듬을 지키며 쉬어 갈 달입니다. 아이의 건강을 점치는 풀이가 아닙니다.</p>
+  </div>
+  <h2 id="share-h">우리 아이 2027 카드</h2>
+  <div class="card share">
+    <img id="share-img" alt="우리 아이 2027 카드">
+    <button class="primary share-btn" id="share-btn" type="button">카드 보내기</button>
+    <p class="fine" id="share-msg">스토리에 올리거나 가족에게 보내 보세요. 생일은 카드에 나오지 않습니다.</p>
+  </div>
+  <h2 id="t-title">리포트 미리보기</h2>
+  <div class="card teaser" id="teaser" role="button" tabindex="0" aria-label="우리 아이 리포트 열기">
+    <small class="t-kicker">우리 아이와 나의 2027 리포트 · 열두 달 풀이</small>
+    <div id="t-body"></div>
+    <div class="t-cta">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+      <b id="t-cta-text">아이의 편지와 열두 달 열어 보기</b>
+      <span class="t-price" id="t-price">990원</span>
+    </div>
+  </div>
+  <div class="card" id="buy-card" style="margin-top:22px">
+    <div class="lock" style="margin-top:0;border-top:0;padding-top:0">
+      <b>리포트에서 풀어 드리는 것</b>
+      <ul>
+        <li>우리 아이의 타고난 성향과 2027년</li>
+        <li>보호자에게 2027년은 어떤 해이고, 아이와 어떻게 지내면 좋은지</li>
+        <li>열두 달마다 둘이 함께 하면 좋은 놀이와 나들이</li>
+        <li>아이가 보호자에게 보내는 편지 (상상해서 쓴 글)</li>
+        <li><b>덤:</b> 2027 행운 카드 이미지, 연말에 열어 볼 편지</li>
+      </ul>
+    </div>
+    <div class="price"><b id="price">990원</b><span style="color:var(--sub)">부가세 포함</span></div>
+    <label for="email">리포트를 받을 이메일</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+    <label for="concern">아이에 대해 궁금한 것 (선택)</label>
+    <textarea id="concern" maxlength="200" rows="2" placeholder="예: 내년에 이사하는데 잘 적응할까요? 둘째를 들여도 괜찮을까요?"></textarea>
+    <div class="agree">
+      <label class="check"><input type="checkbox" id="agree-terms"><span>[필수] 만 19세 이상이며, <a href="terms.html" target="_blank">이용약관</a>과 <a href="refund.html" target="_blank">환불정책</a>을 확인했습니다. 리포트는 디지털 콘텐츠라 <b>연 뒤에는 단순 변심으로 환불되지 않습니다.</b></span></label>
+      <label class="check"><input type="checkbox" id="agree-privacy"><span>[필수] 리포트 작성을 위한 <a href="privacy.html#collect" target="_blank">개인정보 수집·이용</a>과 <a href="privacy.html#overseas" target="_blank">국외 이전(미국 Anthropic의 AI)</a>에 동의합니다.</span></label>
+    </div>
+    <button class="primary" id="buy" type="button" style="margin-top:12px">우리 아이 리포트 받기</button>
+    <p class="err" id="buy-err" role="alert"></p>
+  </div>
+</div>
+<a class="alt" href="/">나 혼자 2027 보기 →</a>
+<a class="alt" href="/couple" style="margin-top:8px">연인·부부와 함께 보기 →</a>
+<a class="alt" href="/kid" style="margin-top:8px">우리 아이 사주 보기 →</a>
+<a class="alt" href="/family" style="margin-top:8px">아이·가족과 함께 보기 →</a>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>반려동물도 사주를 볼 수 있나요?</summary><p>사람의 사주를 보는 방법을 빌려 재미로 보는 풀이입니다. 태어난 날의 기운으로 아이의 성향과 보호자와의 사이를 풀어 드려요. 건강이나 수명은 다루지 않습니다.</p></details>
+<details><summary>생일을 몰라도 되나요?</summary><p>네. 보호소나 길에서 만난 아이라면 '우리 집에 온 날'을 넣어 주세요. 함께 살기 시작한 날의 기운으로 둘의 인연을 풀어 드립니다.</p></details>
+<details><summary>강아지·고양이 말고도 되나요?</summary><p>네. 토끼, 햄스터, 새 등 어떤 아이든 '그 밖의 아이'를 골라 주세요.</p></details>
+<details><summary>'찰떡 지수'는 무엇인가요?</summary><p>보호자와 아이의 태어난 날끼리의 관계, 2027년 함께 신나는 달의 수를 더해 만든 재미로 보는 지표입니다. 관계의 좋고 나쁨을 정하는 점수가 아닙니다.</p></details>
+
+<footer>
+  <p class="legal"><a href="terms.html">이용약관</a> · <a href="privacy.html"><b>개인정보처리방침</b></a> · <a href="refund.html">환불정책</a> · <a href="/2027/">2027 띠별 운세</a></p>
+  <p>상호 <span data-biz="company" data-label="상호"></span> · 대표 <span data-biz="ceo" data-label="대표자"></span><br>
+  사업자등록번호 <span data-biz="bizNo" data-label="사업자등록번호"></span> <a data-biz-check target="_blank" rel="noopener">사업자정보 확인</a><br>
+  통신판매업 신고 <span data-biz="mailOrderNo" data-label="통신판매업 신고번호"></span><br>
+  주소 <span data-biz="address" data-label="주소"></span><br>
+  고객센터 <span data-biz="phone" data-label="전화번호"></span> · <span data-biz="email" data-label="이메일"></span><br>
+  개인정보 보호책임자 <span data-biz="privacyOfficer" data-label="보호책임자"></span> · 호스팅 제공 <span data-biz="hosting" data-label="호스팅 제공자"></span></p>
+  <p>날사주의 풀이는 명리 이론에 따른 해석이며 미래를 단정하지 않습니다.<br>의료·법률·투자 판단의 근거로 쓰실 수 없습니다.</p>
+  <p>© 2026 날사주</p>
+</footer>
+</div>
+
+<script src="saju.js"></script>
+<script src="share-card.js"></script>
+<script src="invite.js" defer></script>
+<script src="remember.js"></script>
+<script src="pet.js"></script>
+<script src="paywall.js"></script>
+</body></html>

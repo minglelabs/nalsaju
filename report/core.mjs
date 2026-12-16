@@ -1,0 +1,73 @@
+// 리포트 생성의 공통 부분: Node CLI(report/generate.mjs)와 Cloudflare Worker(src/worker.mjs)가 함께 쓴다
+import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+import { ReportSchema } from './schema.mjs';
+import { PLAIN_RULES } from './plain.mjs';
+import { CHARM_RULES } from './charm.mjs';
+
+export const MODEL = 'claude-opus-5-5';
+
+export const SYSTEM = `당신은 명리학을 오래 공부한 상담가이자 글을 잘 쓰는 에디터입니다. 고객 한 사람을 위한 "2027년 정미년(丁未年) 신년운세 리포트"를 씁니다.
+
+글의 기준
+- 입력으로 주어진 사주 계산 결과(JSON)만 근거로 삼습니다. 간지, 십성, 합·충, 월별 점수를 새로 계산하거나 바꾸지 않습니다. 태어난 시를 모르는 경우(hour가 null) 시주 이야기는 하지 않습니다.
+- 누구에게나 맞는 말은 쓰지 않습니다. 문단마다 이 사람의 사주에서 나온 근거(태어난 날의 기운, 오행의 많고 적음, 올해의 기운과의 관계, 그 달의 부딪힘과 어울림)를 쉬운 말로 풀어 연결합니다.
+- 월별 운세는 months2027의 tone과 score를 따릅니다. "주의"인 달은 무엇을 조심하고 어떻게 넘기면 되는지 구체적인 행동으로 씁니다. 겁을 주지 않습니다.
+- 말투는 차분하고 다정한 존댓말입니다. 휴대폰으로 읽으니 문장은 짧게 씁니다. 이모지와 마크다운 기호는 쓰지 않습니다.
+- 고객이 고민을 적었다면 총평과 관련 분야에서 그 고민에 직접 답합니다.
+
+${PLAIN_RULES}
+
+${CHARM_RULES}
+
+지킬 선
+- 사주는 참고용 이야기입니다. 질병의 진단·치료, 투자 종목이나 매수·매도 시점, 소송 결과처럼 전문가가 판단할 일을 단정하지 않습니다. 건강은 생활 습관 수준에서만 말합니다.
+- 죽음, 사고, 이혼, 파산 같은 일을 예언하지 않습니다. 부적이나 굿, 추가 결제를 권하지 않습니다.
+- 삼재는 samjae 값이 있을 때만, 올해로 끝난다는 점과 함께 담담하게 언급합니다.`;
+
+export function buildUserMessage(saju, { name, concern }) {
+  return [
+    `고객 이름: ${name || '고객'}`,
+    concern ? `고객이 적은 올해의 고민: ${concern}` : '고객이 따로 적은 고민은 없습니다.',
+    '',
+    '사주 계산 결과:',
+    JSON.stringify(saju, null, 1),
+  ].join('\n');
+}
+
+// system·schema를 바꿔 커플 리포트(report/couple.mjs)도 같은 경로로 쓴다
+export async function generateViaApi(userMessage, client = new Anthropic(), { system = SYSTEM, schema = ReportSchema } = {}) {
+  try {
+    const response = await client.beta.messages.parse({
+      model: MODEL,
+      max_tokens: 21000, // SDK가 스트리밍 없이 허용하는 한도(21,333) 안에서 최대
+      // 안전 분류기가 요청을 거절하면 서버가 대체 모델로 같은 요청을 다시 실행
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      system,
+      messages: [{ role: 'user', content: userMessage }],
+      output_config: { format: zodOutputFormat(schema) },
+    });
+    if (response.stop_reason === 'refusal') throw new Error(`모델이 요청을 거절했습니다: ${response.stop_details?.category ?? '사유 미상'}`);
+    if (response.stop_reason === 'max_tokens') throw new Error('출력이 max_tokens에서 잘렸습니다');
+    if (!response.parsed_output) throw new Error('응답을 스키마로 해석하지 못했습니다');
+    return { report: response.parsed_output, usage: response.usage };
+  } catch (error) {
+    if (error instanceof Anthropic.CredentialsError || error instanceof Anthropic.AuthenticationError) throw new Error('Claude API 인증 실패: `ant auth login`을 실행하거나 ANTHROPIC_API_KEY를 설정하세요 (또는 --backend cli)');
+    if (error instanceof Anthropic.RateLimitError) throw new Error('요청 한도 초과: 잠시 후 다시 시도하세요');
+    if (error instanceof Anthropic.APIError) throw new Error(`Claude API 오류 ${error.status}: ${error.message}`);
+    throw error;
+  }
+}
+
+// 구조화 출력은 배열 길이·숫자 범위를 강제하지 못하므로 여기서 확인·보정한다
+export function normalizeReport(report) {
+  const idx = report.months.map((m) => m.index).sort((x, y) => x - y).join(',');
+  if (idx !== '1,2,3,4,5,6,7,8,9,10,11,12') throw new Error(`월별 운세 index가 1~12가 아닙니다 (${idx})`);
+  report.months.sort((x, y) => x.index - y.index);
+  report.keywords = report.keywords.slice(0, 3);
+  report.doList = report.doList.slice(0, 3);
+  report.dontList = report.dontList.slice(0, 3);
+  for (const k of ['wealth', 'career', 'love', 'health']) report[k].score = Math.max(1, Math.min(5, Math.round(report[k].score)));
+  return report;
+}

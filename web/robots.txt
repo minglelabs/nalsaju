@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /r/
+Disallow: /checkout
+Disallow: /pay-
+
+Sitemap: https://saju.minglelabs.app/sitemap.xml

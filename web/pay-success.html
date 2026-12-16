@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>결제 확인 중 | 날사주</title>
+<link rel="stylesheet" href="pay.css">
+</head><body><div class="wrap center">
+<div class="spin" id="spin"></div>
+<h1 id="title">결제를 확인하고 있어요</h1>
+<p class="err" id="err" role="alert"></p>
+<div id="done" hidden>
+  <div class="card" style="text-align:left">
+    <b>리포트 주소를 꼭 저장해 두세요.</b><br><span class="fine">이 기기에서는 날사주 첫 화면에서도 다시 열 수 있어요.</span>
+    <p class="fine" style="margin:6px 0 0">이 주소로 언제든 다시 볼 수 있습니다. 1년 동안 보관합니다.</p>
+    <p style="word-break:break-all;margin:8px 0 0"><a id="link"></a></p>
+  </div>
+  <a class="primary" id="go">내 리포트 보기</a>
+</div>
+</div>
+<script src="track.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+(async () => {
+  try {
+    const r = await fetch('/api/confirm', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paymentKey: q.get('paymentKey'), orderId: q.get('orderId'), amount: Number(q.get('amount')) }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message);
+    const url = location.origin + d.reportUrl;
+    history.replaceState(null, '', '/pay-success'); // 결제 키가 담긴 주소를 남기지 않는다
+    $('spin').hidden = true;
+    $('title').textContent = '결제가 끝났어요';
+    $('link').href = $('go').href = url;
+    $('link').textContent = url;
+    $('done').hidden = false;
+    try { const l = JSON.parse(localStorage.getItem('reports') || '[]').filter((u) => u !== url); l.unshift(url); localStorage.setItem('reports', JSON.stringify(l.slice(0, 5))); } catch {}
+    window.Track?.ev('paid');
+  } catch (e) {
+    $('spin').hidden = true;
+    $('title').textContent = '결제를 확인하지 못했어요';
+    window.Track?.ev('pay_err');
+    $('err').textContent = (e.message || '잠시 뒤 이 화면을 새로고침해 주세요.') + ' 돈이 빠져나갔다면 고객센터로 알려 주세요.';
+  }
+})();
+</script>
+</body></html>

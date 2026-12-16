@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>결제 | 날사주</title>
+<link rel="stylesheet" href="pay.css">
+<script src="https://js.tosspayments.com/v2/standard"></script>
+<script src="track.js"></script>
+</head><body><div class="wrap">
+<div class="brand"><a href="/">날사주</a></div>
+<div class="test" id="test" hidden>테스트 결제입니다. 실제로 돈이 빠져나가지 않습니다.</div>
+<h1>결제하기</h1>
+<div class="card">
+  <div class="row"><span>상품</span><b id="o-name">2027 신년운세 리포트</b></div>
+  <div class="row"><span>받는 이메일</span><span id="o-email" style="color:var(--ink)"></span></div>
+  <div class="row total"><span>결제 금액</span><b id="o-amount"></b></div>
+</div>
+<div id="payment-method"></div>
+<div id="agreement"></div>
+<p class="err" id="err" role="alert"></p>
+<button class="primary" id="pay" disabled>결제하기</button>
+<p class="fine">결제가 끝나면 바로 리포트 작성을 시작합니다. 리포트는 디지털 콘텐츠라 연 뒤에는 단순 변심으로 환불되지 않습니다. <a href="/refund">환불정책</a></p>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const orderId = new URLSearchParams(location.search).get('orderId');
+(async () => {
+  try {
+    const [cfg, order] = await Promise.all([
+      fetch('/api/config').then((r) => r.json()),
+      fetch('/api/orders/' + encodeURIComponent(orderId)).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error(d.error?.message); return d; }),
+    ]);
+    if (order.status !== 'pending') { location.replace('/r/' + order.orderId); return; }
+    $('o-name').textContent = order.orderName;
+    $('o-email').textContent = order.email || '적지 않음 (결제 후 바로 열림)';
+    $('o-amount').textContent = order.amount.toLocaleString('ko-KR') + '원';
+    $('test').hidden = !String(cfg.clientKey).startsWith('test_');
+    const widgets = TossPayments(cfg.clientKey).widgets({ customerKey: TossPayments.ANONYMOUS });
+    await widgets.setAmount({ currency: 'KRW', value: order.amount });
+    await Promise.all([
+      widgets.renderPaymentMethods({ selector: '#payment-method', variantKey: 'DEFAULT' }),
+      widgets.renderAgreement({ selector: '#agreement', variantKey: 'AGREEMENT' }),
+    ]);
+    $('pay').disabled = false;
+    $('pay').addEventListener('click', async () => {
+      $('err').textContent = '';
+      try {
+        await widgets.requestPayment({
+          orderId: order.orderId, orderName: order.orderName,
+          successUrl: location.origin + '/pay-success', failUrl: location.origin + '/pay-fail',
+          customerEmail: order.email || undefined, customerName: order.name || undefined,
+        });
+      } catch (e) { $('err').textContent = e.message || '결제를 시작하지 못했습니다.'; }
+    });
+  } catch (e) {
+    $('err').textContent = (e.message || '주문을 불러오지 못했습니다.') + ' 처음 화면에서 다시 시도해 주세요.';
+  }
+})();
+</script>
+</body></html>

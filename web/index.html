@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>날사주 | 내 사주로 보는 2027년 열두 달</title>
+<meta name="description" content="띠 말고 내 생년월일로 보는 2027년 신년운세. 생년월일만 넣으면 내가 태어난 날의 기운과 2027년 열두 달의 흐름을 무료로 확인할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="날사주">
+<meta property="og:url" content="https://saju.minglelabs.app/">
+<meta property="og:title" content="띠 말고, 내 사주로 보는 2027년 열두 달 | 날사주">
+<meta property="og:description" content="생년월일만 넣으면 2027년이 나에게 어떤 해인지, 좋은 달과 조심할 달을 무료로 알려드려요.">
+<meta property="og:image" content="https://saju.minglelabs.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B1F3B">
+<style>
+:root{--ink:#1B1F3B;--sub:#5B6478;--line:#E6E1D8;--paper:#FAF7F1;--accent:#C8372D;--gold:#B98A1F}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 80px}
+.brand{padding:22px 0 0;font-size:13px;letter-spacing:.3em;color:var(--accent);font-weight:800;text-align:center}
+.hero{text-align:center;padding:30px 0 22px}
+.eyebrow{font:600 13px "Noto Serif KR","Apple Myungjo",serif;letter-spacing:.3em;color:var(--sub)}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:14px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--sub);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}
+label:first-child{margin-top:0}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);resize:vertical}
+input,select{width:100%;min-width:0;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;color:var(--ink);background:#fff;appearance:none}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg span{display:grid;place-items:center;height:50px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;color:var(--sub);cursor:pointer}
+.seg input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin-top:8px;font-weight:400}
+.check input{width:18px;height:18px;appearance:auto}
+button.primary{width:100%;height:56px;margin-top:20px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button.primary:active{transform:scale(.99)}
+.fine{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.err{color:var(--accent);font-size:14px;margin-top:10px;min-height:1em}
+#result{display:none;margin-top:28px}
+h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 12px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.pl{font-size:12px;color:var(--sub)}
+.cell{border-radius:12px;padding:9px 0 7px;margin:5px 0;background:color-mix(in srgb,var(--c,#999) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--c,#999) 45%,#fff)}
+.cell b{display:block;font:700 28px/1.1 "Noto Serif KR","Apple Myungjo",serif;color:var(--c,#999)}
+.cell small{font-size:11px;color:var(--sub)}
+.dm{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.dm b{color:var(--accent)}
+.year{background:linear-gradient(160deg,#1B1F3B,#3A2148 60%,#7A2A33);color:#fff;border:0;text-align:center;padding:28px 22px}
+.year small{font:600 12px "Noto Serif KR",serif;letter-spacing:.3em;opacity:.75}
+.year strong{display:block;font-size:22px;line-height:1.4;margin:12px 0 8px}
+.year p{margin:0;opacity:.88;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0 10px}
+.strip span{height:38px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.counts{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.counts span{padding:3px 12px;border-radius:99px;font-weight:700}
+.lock{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.lock li{color:var(--sub)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:18px}
+.price b{font-size:30px;letter-spacing:-.02em}
+.teaser{position:relative;overflow:hidden;cursor:pointer;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+.t-kicker{display:block;font:600 12px "Noto Serif KR",serif;letter-spacing:.12em;color:var(--sub);margin-bottom:6px}
+.t-m{padding:14px 0;border-bottom:1px dashed var(--line)}
+.t-mh{display:flex;align-items:center;gap:8px}
+.t-mh b{font-size:18px}.t-mh .p{font-size:12px;color:var(--sub);margin-left:auto}
+.tone{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}
+.t-m p{margin:6px 0 0;font-size:15px}
+.t-m .t-title{font-weight:700}
+.blur{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.t-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.t-fields div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.t-fields b{font-size:14px}.t-fields p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.t-cta{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent)}
+.t-cta b{font-size:17px}.t-price{background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:99px}
+.teaser:active .t-cta b{text-decoration:underline}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(200,55,45,0)}30%{box-shadow:0 0 0 4px rgba(200,55,45,.35)}}
+.share{text-align:center}
+.share img{display:block;width:78%;max-width:340px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,31,59,.25);aspect-ratio:4/5;background:#2a2446}
+.share-btn{background:var(--ink)!important}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--sub);font-size:15px}
+a{color:var(--ink)}
+footer{margin-top:44px;font-size:12px;color:var(--sub);line-height:1.7;text-align:center}
+footer p{margin:8px 0}footer .legal a{font-weight:600}
+.todo{background:#FFF1C2;color:#8A5A00;border-radius:4px;padding:0 3px;font-weight:700}
+.agree{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FCFBF8}
+.agree .check{align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.agree .check input{flex:none;margin-top:2px}
+.agree a{color:var(--sub)}
+.couple-cta{display:block;margin-top:22px;text-decoration:none;background:linear-gradient(135deg,#FFF1F3,#FFF7EC);border-color:#F6D3DA}
+.couple-cta span{display:block;font-size:12px;font-weight:800;color:#D63A5B;letter-spacing:.04em}
+.couple-cta b{display:block;font-size:19px;margin:2px 0}.couple-cta small{color:var(--sub);font-size:13px}
+.hero-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.hero-family{display:inline-block;font-size:14px;font-weight:700;color:#9A6414;text-decoration:none;border:1px solid #F1DDB4;background:#FFF8E8;border-radius:99px;padding:5px 14px}
+.family-cta{display:block;margin-top:12px;text-decoration:none;background:linear-gradient(135deg,#FFF8E8,#F2F4FB);border-color:#EEDDBA}
+.family-cta span{display:block;font-size:12px;font-weight:800;color:#9A6414;letter-spacing:.04em}
+.family-cta b{display:block;font-size:19px;margin:2px 0}.family-cta small{color:var(--sub);font-size:13px}
+.hero-pet{display:inline-block;font-size:14px;font-weight:700;color:#0F7A6B;text-decoration:none;border:1px solid #CBEBE0;background:#EEF9F5;border-radius:99px;padding:5px 14px}
+.pet-cta{display:block;margin-top:12px;text-decoration:none;background:linear-gradient(135deg,#EEF9F5,#FFF7EA);border-color:#CBEBE0}
+.pet-cta span{display:block;font-size:12px;font-weight:800;color:#0F7A6B;letter-spacing:.04em}
+.pet-cta b{display:block;font-size:19px;margin:2px 0}.pet-cta small{color:var(--sub);font-size:13px}
+.hero-couple{display:inline-block;font-size:14px;font-weight:700;color:#D63A5B;text-decoration:none;border:1px solid #F6D3DA;background:#FFF5F6;border-radius:99px;padding:5px 14px}
+[hidden]{display:none!important}
+.me{background:linear-gradient(170deg,#fff,#FBF3EA);border:1.5px solid #EAD9C6}
+.me-head{font:800 25px/1.4 "Noto Serif KR","Apple Myungjo",serif;margin:2px 0 14px;color:var(--ink)}
+.me-kicker{display:block;font:600 12px "Noto Serif KR",serif;letter-spacing:.14em;color:var(--accent)}
+.me-t{padding:12px 0;border-top:1px dashed var(--line)}
+.me-t b{display:block;font-size:16px;margin-bottom:3px}.me-t p{margin:0;font-size:15px;color:#3A4054}
+.me-now{margin-top:12px;padding:12px 14px;border-radius:12px;background:#F4EFE7;font-size:15px}
+.me-now b{display:block;font-size:12px;color:var(--sub);letter-spacing:.08em}
+.me-wait{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 0;color:var(--sub);font-size:15px;text-align:center}
+.me-dots{display:flex;gap:6px}.me-dots i{width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:.25;animation:md 1.2s infinite}
+.me-dots i:nth-child(2){animation-delay:.2s}.me-dots i:nth-child(3){animation-delay:.4s}
+@keyframes md{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.roast{margin:-4px -4px 18px;padding:22px 20px 18px;border-radius:18px;color:#fff;background:linear-gradient(160deg,#1B1F3B 0%,#3A2148 60%,#7A2A33 100%);box-shadow:0 10px 30px rgba(27,31,59,.25)}
+.roast span{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.02em;color:#1B1F3B;background:#FFD36B;padding:4px 10px;border-radius:99px}
+.roast p{margin:12px 0 0;font-size:22px;line-height:1.45;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.roast-share{display:block;width:100%;margin-top:16px;padding:11px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.me-share{display:block;width:100%;margin-top:14px;padding:11px;border:1.5px solid var(--accent);border-radius:12px;background:#fff;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.hook{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--accent);text-align:center}
+.ex{border:1.5px solid #E5D5C2}.ex .t-kicker{font-family:inherit;font-size:13px;line-height:1.5;letter-spacing:0;color:var(--sub)}
+.ex-q{margin-top:8px;padding:12px 14px;border-radius:12px;background:#F4EFE7}.ex-q b{font-size:14px}.ex-q p{margin:4px 0 0;font-size:15px}
+.ex-m{padding:14px 0 0;margin-top:14px;border-top:1px dashed var(--line)}.ex-m p{margin:4px 0 0;font-size:15px}
+.ex-k{font-size:13px;color:var(--sub)}.ex-do{color:#1F8F5F;font-weight:600}
+.ex-all{display:block;margin-top:14px;text-align:center;font-weight:700;color:var(--accent);text-decoration:none}
+.check.all{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,241,.94);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.buybar.on{transform:none;visibility:visible}.buybar button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:488px;margin:0 auto;height:54px;padding:0 18px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.buybar b{background:#fff;color:var(--accent);border-radius:99px;padding:2px 11px;font-size:14px;white-space:nowrap}
+.more{border:0;padding:12px 0 0}.more summary{font-size:14px;color:var(--sub);text-align:center}
+.rk-more{border:0;padding:6px 0 0}.rk-more summary{font-size:14px;font-weight:700;color:var(--sub);text-align:center;padding:10px 0}
+.rk{padding:14px 0;border-top:1px dashed var(--line)}.rk:first-child{border-top:0;padding-top:0}
+.rk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}.rk-h b{font-size:22px;white-space:nowrap}
+.rk-h small{font-size:13px;color:var(--sub);font-weight:600}.rk.top .rk-h b{font-size:34px;color:var(--accent);line-height:1.1}.rk p{margin:6px 0 0;font-size:15px;color:#3A4054}
+.rk-bar{height:8px;border-radius:99px;background:#F0EBE1;margin-top:8px;overflow:hidden}.rk-bar i{display:block;height:100%;border-radius:99px;background:var(--ink)}.rk.top .rk-bar i{background:var(--accent)}
+.again{display:block;margin:14px auto 0;max-width:340px;text-align:center;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;text-decoration:none}
+</style>
+<script src="track.js"></script>
+<script src="business.js"></script>
+</head><body><div class="wrap">
+<div class="brand">날사주</div>
+<div class="hero">
+  <div class="eyebrow">2027년 · 붉은 양의 해</div>
+  <h1>띠 말고, <em>내 사주</em>로 보는<br>2027년 열두 달</h1>
+  <p>생년월일만 넣으면, 내가 태어난 날의 기운과<br>2027년이 나에게 어떤 해인지 무료로 알려드립니다.</p>
+  <div class="hero-links" id="hero-links"><a class="hero-couple" href="/couple">♥ 연인·부부와 함께</a><a class="hero-family" href="/kid">✿ 우리 아이 사주</a><a class="hero-family" href="/family">★ 가족 모두 함께</a><a class="hero-pet" href="/pet">● 강아지·고양이와 함께</a></div>
+</div>
+
+<form class="card" id="form" novalidate>
+  <label for="birth">생년월일</label>
+  <input id="birth" inputmode="numeric" placeholder="예: 19940315" maxlength="10" required>
+  <div class="seg" style="margin-top:8px" role="radiogroup" aria-label="달력">
+    <label style="margin:0"><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+    <label style="margin:0"><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+  </div>
+  <label>성별</label>
+  <div class="seg" role="radiogroup" aria-label="성별">
+    <label style="margin:0"><input type="radio" name="gender" value="F" checked><span>여성</span></label>
+    <label style="margin:0"><input type="radio" name="gender" value="M"><span>남성</span></label>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="primary" type="submit" id="go">내 사주 무료로 보기</button>
+  <details class="more" id="more"><summary>이름 · 태어난 시간도 넣기 (선택)</summary>
+  <label for="name">이름</label>
+  <input id="name" autocomplete="given-name" placeholder="리포트에 표시됩니다">
+  <label for="time">태어난 시간 <span style="font-weight:400">(넣으면 더 자세해져요)</span></label>
+  <input id="time" type="time">
+  <label class="check"><input type="checkbox" id="notime" checked> 태어난 시간을 몰라요</label>
+  </details>
+  <p class="fine">생년월일과 이름은 서버로 보내지 않습니다. 맞춤 풀이는 계산된 사주 여덟 글자만으로 AI가 씁니다.</p>
+</form>
+
+<div id="result" aria-live="polite">
+  <h2 id="rk-title"></h2>
+  <div class="card" id="rk"></div>
+  <h2 id="me-title"></h2>
+  <div class="card me" id="me">
+    <div class="me-wait" id="me-wait"><div class="me-dots"><i></i><i></i><i></i></div><span id="me-wait-msg">여덟 글자를 읽고 있어요</span></div>
+    <div id="me-body" hidden></div>
+  </div>
+  <h2 id="r-title"></h2>
+  <div class="card">
+    <div class="pillars" id="r-pillars"></div>
+    <div class="dm" id="r-dm"></div>
+  </div>
+  <h2>2027년은 나에게 어떤 해?</h2>
+  <div class="card year"><small>2027년 · 불의 해</small><strong id="r-year"></strong><p id="r-year-desc"></p></div>
+  <h2>열두 달의 흐름</h2>
+  <div class="card">
+    <div class="strip" id="r-strip"></div>
+    <div class="counts" id="r-counts"></div>
+  </div>
+  <h2 id="share-h">내 2027 카드</h2>
+  <div class="card share" id="share-card">
+    <img id="share-img" alt="나의 2027 운세 카드">
+    <button class="primary share-btn" id="share-btn" type="button">카드 공유하기</button>
+    <p class="fine" id="share-msg">카카오톡 · 인스타그램 스토리에 그대로 올릴 수 있어요. 생년월일은 카드에 나오지 않습니다.</p>
+  </div>
+  <p class="hook" id="me-hook" hidden></p>
+  <h2 id="t-title">리포트 미리보기</h2>
+  <div class="card teaser" id="teaser" role="button" tabindex="0" aria-label="전체 리포트 열기">
+    <small class="t-kicker">2027 신년운세 리포트 · 열두 달 풀이</small>
+    <div id="t-months"></div>
+    <div class="t-fields" id="t-fields"></div>
+    <div class="t-cta">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+      <b id="t-cta-text">나머지 열한 달 열어 보기</b>
+      <span class="t-price">990원</span>
+    </div>
+  </div>
+  <p class="fine" id="t-note"></p>
+  <h2>실제 리포트는 이렇게 씁니다</h2>
+  <div class="card ex">
+    <small class="t-kicker">예시 · 지안님(가명) · 고민: "이직해야 할지 모르겠어요"</small>
+    <div class="ex-q"><b>고민에 먼저 답을 드립니다</b><p>"봄에 마음이 급해져도 바로 사표를 내기보다, 상반기에는 경력과 자료를 정리하며 준비하시길 권합니다. 결정은 기운이 가장 좋은 8월과 그 뒤 10~11월이 알맞습니다. 옮긴다면 다음 자리가 정해진 뒤에 움직이세요."</p></div>
+    <div class="ex-m"><div class="t-mh"><b>3월</b><span class="tone" style="color:#C2410C;background:#FDEDE3">주의</span></div>
+      <p class="t-title">말 한마디를 아끼는 달</p><p>윗사람이나 회사 방침과 생각이 부딪히기 쉽습니다. 답답한 마음에 그만두겠다는 말이 먼저 나올 수 있습니다.</p>
+      <p class="ex-do">→ 화가 나는 날에는 답장을 하루 미루고, 퇴사 이야기는 4월 이후로 넘기세요.</p></div>
+    <div class="ex-m"><b class="ex-k">2027년, 이런 순간이 오면 · 8월</b><p>예전 동료나 지인이 좋은 자리를 소개하거나, 회사에서 새 역할을 제안받습니다. 두 길이 동시에 보여 설레면서도 고민이 깊어집니다.</p></div>
+    <div class="ex-m"><b class="ex-k">12월 31일에 열어 볼 편지</b><p>"3월에 마음이 크게 흔들렸던 날을 기억하시나요. 그때 한 박자 쉬어 갔다면, 그것만으로도 올해를 잘 보내신 겁니다."</p></div>
+    <a class="ex-all" href="/r/nsSH30X5Q3UQwlfDflbw83X24d" target="_blank" rel="noopener">지안님 리포트 전체 보기 →</a>
+  </div>
+  <div class="card" id="buy-card" style="margin-top:22px">
+    <div class="lock" style="margin-top:0;border-top:0;padding-top:0">
+      <b id="buy-who">내 사주로 새로 쓰는 전체 리포트</b>
+      <ul>
+        <li><b>적어 주신 고민에 맨 먼저 답</b>을 드립니다</li>
+        <li>열두 달 각각: 일어나기 쉬운 일과 그 달에 할 행동 한 가지</li>
+        <li>재물 · 일 · 사랑 · 건강, 좋은 달과 조심할 달</li>
+        <li>2027년에 마주칠 장면 세 가지와 그때 할 일</li>
+        <li>꼭 할 것 세 가지 · 피할 것 세 가지</li>
+        <li><b>덤:</b> 2027 행운 카드 이미지, 연말에 열어 볼 편지</li>
+      </ul>
+    </div>
+    <label for="concern">올해 가장 궁금한 것 <span style="font-weight:400">(적으면 첫머리에서 답해 드려요)</span></label>
+    <textarea id="concern" maxlength="200" rows="2" placeholder="예: 이직해도 될까요? 올해 연애운이 궁금해요"></textarea>
+    <label for="email">리포트 주소 받을 이메일 <span style="font-weight:400">(선택)</span></label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="안 적어도 결제 뒤 바로 열립니다">
+    <div class="agree">
+      <label class="check all"><input type="checkbox" id="agree-all"><span><b>모두 동의합니다</b></span></label>
+      <label class="check"><input type="checkbox" id="agree-terms"><span>[필수] 만 19세 이상이며, <a href="terms.html" target="_blank">이용약관</a>과 <a href="refund.html" target="_blank">환불정책</a>을 확인했습니다. 리포트는 디지털 콘텐츠라 <b>연 뒤에는 단순 변심으로 환불되지 않습니다.</b></span></label>
+      <label class="check"><input type="checkbox" id="agree-privacy"><span>[필수] 리포트 작성을 위한 <a href="privacy.html#collect" target="_blank">개인정보 수집·이용</a>과 <a href="privacy.html#overseas" target="_blank">국외 이전(미국 Anthropic의 AI)</a>에 동의합니다.</span></label>
+    </div>
+    <button class="primary" id="buy" type="button" style="margin-top:12px">990원으로 내 리포트 받기</button>
+    <p class="fine">부가세 포함 · 결제 후 1~2분 안에 리포트가 완성되고, 주소는 1년 동안 그대로입니다</p>
+    <p class="err" id="buy-err" role="alert"></p>
+  </div>
+  <a class="card couple-cta" href="/couple">
+    <span>NEW · 생년월일 두 개로</span>
+    <b>우리 둘의 2027 보기 →</b>
+    <small>둘 다 좋은 달 · 서로 배려할 달 · 2027 둘의 온도</small>
+  </a>
+  <a class="card family-cta" href="/family">
+    <span>NEW · 아이 것까지 한 번에</span>
+    <b>우리 가족 2027 보기 →</b>
+    <small>아이의 2027년 강점 · 온 가족이 좋은 달 · 서로 챙길 달</small>
+  </a>
+  <a class="card pet-cta" href="/pet">
+    <span>NEW · 강아지·고양이 생일 하나로</span>
+    <b>우리 아이와 나의 2027 보기 →</b>
+    <small>우리 아이의 타입 · 2027 찰떡 지수 · 함께 신나는 달</small>
+  </a>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>다른 무료 운세와 무엇이 다른가요?</summary><p>띠별 운세는 태어난 해 한 글자만 봅니다. 날사주는 태어난 해, 달, 날, 시간의 여덟 글자를 모두 뽑고, 2027년 열두 달의 기운이 내 사주와 어떻게 만나는지를 달마다 계산해서 풀이합니다.</p></details>
+<details><summary>만세력은 어떤 기준으로 계산하나요?</summary><p>태어난 해와 달의 글자는 절기가 바뀌는 실제 시각을 기준으로 정합니다. 한국 표준시가 바뀐 시기와 서머타임을 반영하고, 동경 127.5도 기준으로 시간을 보정합니다.</p></details>
+<details><summary>태어난 시간을 모르면 어떻게 되나요?</summary><p>태어난 시간을 뺀 여섯 글자로 풀이합니다. 태어난 날의 기운과 월별 흐름은 그대로 볼 수 있습니다.</p></details>
+<details><summary>풀이는 누가 쓰나요?</summary><p>사주 계산은 만세력 프로그램이, 풀이 글은 명리 이론을 바탕으로 AI가 작성합니다. 참고용 콘텐츠이며 의료·법률·투자 판단의 근거로 쓰실 수 없습니다.</p></details>
+
+<footer>
+  <p class="legal"><a href="terms.html">이용약관</a> · <a href="privacy.html"><b>개인정보처리방침</b></a> · <a href="refund.html">환불정책</a> · <a href="/2027/">2027 띠별 운세</a></p>
+  <p>상호 <span data-biz="company" data-label="상호"></span> · 대표 <span data-biz="ceo" data-label="대표자"></span><br>
+  사업자등록번호 <span data-biz="bizNo" data-label="사업자등록번호"></span> <a data-biz-check target="_blank" rel="noopener">사업자정보 확인</a><br>
+  통신판매업 신고 <span data-biz="mailOrderNo" data-label="통신판매업 신고번호"></span><br>
+  주소 <span data-biz="address" data-label="주소"></span><br>
+  고객센터 <span data-biz="phone" data-label="전화번호"></span> · <span data-biz="email" data-label="이메일"></span><br>
+  개인정보 보호책임자 <span data-biz="privacyOfficer" data-label="보호책임자"></span> · 호스팅 제공 <span data-biz="hosting" data-label="호스팅 제공자"></span></p>
+  <p>날사주의 풀이는 명리 이론에 따른 해석이며 미래를 단정하지 않습니다.<br>의료·법률·투자 판단의 근거로 쓰실 수 없습니다.</p>
+  <p>© 2026 날사주</p>
+</footer>
+</div>
+
+<div class="buybar" id="buybar"><button type="button" id="buybar-btn"><span>내 2027년 열두 달 전부 보기</span><b>990원</b></button></div>
+
+<script src="saju.js"></script>
+<script src="share-card.js"></script>
+<script src="rank-me.js"></script>
+<script src="invite.js" defer></script>
+<script src="remember.js"></script>
+<script>
+let lastInput = null; // 무료 풀이에 쓴 입력. 구매할 때 그대로 서버로 보낸다
+// 유입 채널: 링크의 ?ref=yt 같은 값을 처음 들어왔을 때 기억해 두고 주문에 함께 보낸다
+const REF = (() => {
+  const q = new URLSearchParams(location.search).get('ref');
+  try { if (q && !localStorage.getItem('ref')) localStorage.setItem('ref', q); return localStorage.getItem('ref') || q || ''; } catch { return q || ''; }
+})();
+const EL_COLOR = { 목: '#2F9E63', 화: '#D9483B', 토: '#B98A1F', 금: '#7C8799', 수: '#2B5BB5' };
+const TONE = { 기회: ['#1F8F5F', '#E7F6EE'], 평온: ['#5B6478', '#EEF0F4'], 주의: ['#C2410C', '#FDEDE3'] };
+// 사주를 모르는 사람 기준의 쉬운 말
+const PLAIN = { 목: '나무', 화: '불', 토: '흙', 금: '쇠', 수: '물' };
+const FIRE_MEANS = { 비견: '나와 같은 편', 겁재: '동료와 경쟁자', 식신: '재능과 표현', 상관: '재능과 표현', 편재: '돈과 기회', 정재: '돈과 기회', 편관: '책임과 압박', 정관: '책임과 자리', 편인: '배움과 도움', 정인: '배움과 도움' };
+// 2027년의 불(丁)이 내가 태어난 날의 기운에게 무엇인지에 따른 한 줄 풀이
+const YEAR_MEANING = {
+  비견: ['나와 같은 기운이 들어오는 해', '독립심과 경쟁심이 함께 커집니다. 내 이름으로 하는 일에 힘이 실립니다.'],
+  겁재: ['사람과 경쟁이 늘어나는 해', '함께하는 일이 많아집니다. 마음은 나누되 지갑은 따로 관리하세요.'],
+  식신: ['재능을 꺼내 쓰는 해', '꾸준히 만들어 온 것이 먹거리가 됩니다. 손을 움직일수록 길이 열립니다.'],
+  상관: ['표현과 변화의 욕구가 커지는 해', '답답했던 틀을 벗고 싶어집니다. 새 판을 짜기 좋지만 말은 한 번 걸러서.'],
+  편재: ['움직이는 돈과 기회가 들어오는 해', '뜻밖의 제안이 옵니다. 판단은 빠르게, 욕심은 작게 잡으세요.'],
+  정재: ['쌓아 온 것이 수입으로 돌아오는 해', '성실하게 해 온 일이 결과로 잡힙니다. 살림을 정돈하기 좋습니다.'],
+  편관: ['압박과 도전이 함께 오는 해', '버거운 과제가 주어지지만, 버틴 만큼 단단해지고 자리가 생깁니다.'],
+  정관: ['자리와 책임이 생기는 해', '규칙을 지켜 온 사람이 인정받습니다. 직장과 명예에 변화가 옵니다.'],
+  편인: ['공부와 직관이 깊어지는 해', '새로운 분야에 눈이 뜨입니다. 혼자 파고드는 시간이 약이 됩니다.'],
+  정인: ['도움과 문서운이 따르는 해', '배우고 자격을 갖추기 좋습니다. 윗사람의 도움을 받기 쉽습니다.'],
+};
+// 미리보기용: 그 달의 기운이 나에게 무엇인지에 따른 쉬운 말 (전체 리포트는 AI가 따로 씀)
+const MONTH_THEME = {
+  비견: ['사람이 모이는 달', '혼자보다 함께할 때 일이 풀립니다'], 겁재: ['사람이 모이는 달', '가까운 사람과 돈 이야기는 분명하게 하세요'],
+  식신: ['아이디어가 샘솟는 달', '떠오른 생각을 바로 적어 두면 쓸 데가 생깁니다'], 상관: ['말과 표현이 늘어나는 달', '하고 싶은 말은 한 번 걸러서 꺼내세요'],
+  편재: ['돈과 기회가 움직이는 달', '뜻밖의 제안은 작게 시작해 보세요'], 정재: ['차곡차곡 쌓이는 달', '지출을 정리하면 남는 게 보입니다'],
+  편관: ['책임이 무거워지는 달', '버거운 일일수록 순서를 정해 하나씩'], 정관: ['자리와 역할이 생기는 달', '약속과 마감을 지키면 인정이 따라옵니다'],
+  편인: ['혼자 파고들기 좋은 달', '새로 배우기 시작한 것을 끝까지 붙잡으세요'], 정인: ['도움과 배움이 오는 달', '윗사람에게 조언을 구하면 길이 보입니다'],
+};
+const FIELD_TEASE = [['재물', '들어오는 돈과 나가는 돈의 흐름, 조심할 달'], ['일 · 사업', '이직 · 승진 · 새 일의 때'], ['사랑 · 관계', '인연이 들어오는 달과 다툼을 피할 달'], ['건강', '무리하기 쉬운 때와 챙길 습관']];
+// 받침 유무에 따라 을/를을 붙인다
+const withEul = (w) => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '을' : '를');
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+$('notime').addEventListener('change', (e) => { if (e.target.checked) $('time').value = ''; });
+$('time').addEventListener('input', () => { $('notime').checked = !$('time').value; });
+// 인스타·스레드·공유로 온 사람: 영상에서 본 순위 이야기로 바로 잇고, 다른 페이지 링크는 폼 아래로 내린다
+if (/^(ig|th|rank|card)$/.test(new URLSearchParams(location.search).get('ref') || '')) {
+  document.querySelector('.eyebrow').textContent = '생일만 넣으면 바로 나와요';
+  document.querySelector('.hero h1').innerHTML = '나는 <em>몇 위</em>일까?';
+  document.querySelector('.hero p').innerHTML = '손절 · 이별 · 서운함 · 잠수 · 질투까지 14가지<br>띠 말고, 내 생일로 보는 순위';
+  $('go').textContent = '내 순위 무료로 보기';
+  $('form').after($('hero-links'));
+}
+$('birth').addEventListener('input', (e) => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 8);
+  e.target.value = d.length > 6 ? `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}` : d.length > 4 ? `${d.slice(0, 4)}.${d.slice(4)}` : d;
+});
+// 지난번 입력을 채운다 (이 기기에만 저장된 값)
+(() => {
+  const me = Remember.get('me');
+  if (!me) return;
+  Remember.fill($('name'), me.name); Remember.fill($('birth'), me.birth);
+  Remember.pick('cal', me.cal); Remember.pick('gender', me.gender);
+  if (me.notime) { $('notime').checked = true; $('notime').dispatchEvent(new Event('change')); } else { Remember.fill($('time'), me.time); $('notime').checked = !$('time').value; }
+})();
+const syncRemember = Remember.note($('form'), () => { $('form').reset(); });
+
+function topElements(el) {
+  const max = Math.max(...Object.values(el));
+  const top = Object.keys(el).filter((k) => el[k] === max);
+  if (top.length >= 3) return '다섯 가지 기운이 비교적 고르게 퍼져 있습니다.';
+  return `여덟 글자 중에는 ${top.map((k) => PLAIN[k]).join('·')}의 기운이 ${top.length === 1 ? '가장 ' : ''}많습니다.`;
+}
+
+function cell(p, top) {
+  if (!p) return `<div><div class="pl">${top}</div><div class="cell"><b style="color:#bbb">?</b><small>모름</small></div><div class="cell"><b style="color:#bbb">?</b><small>모름</small></div></div>`;
+  return `<div><div class="pl">${top}</div>
+    <div class="cell" style="--c:${EL_COLOR[p.stemElement]}"><b>${p.hanja[0]}</b><small>${p.ko[0]} · ${PLAIN[p.stemElement]}</small></div>
+    <div class="cell" style="--c:${EL_COLOR[p.branchElement]}"><b>${p.hanja[1]}</b><small>${p.ko[1]} · ${PLAIN[p.branchElement]}</small></div></div>`;
+}
+
+// 띠별 페이지에서 적은 생년월일을 이어받는다 (주소가 아니라 이 탭의 sessionStorage로만)
+(() => { let b = ''; try { b = sessionStorage.getItem('nalsaju.birth') || ''; sessionStorage.removeItem('nalsaju.birth'); } catch {}
+  if (/^\d{8}$/.test(b)) { $('birth').value = b; setTimeout(() => $('form').scrollIntoView({ block: 'start' }), 300); } })();
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  $('err').textContent = '';
+  const d = $('birth').value.replace(/\D/g, '');
+  const [y, m, day] = [+d.slice(0, 4), +d.slice(4, 6), +d.slice(6, 8)];
+  if (d.length !== 8 || y < 1920 || y > 2026 || m < 1 || m > 12 || day < 1 || day > 31) { $('err').textContent = '생년월일 8자리를 확인해 주세요. 예: 19940315'; $('birth').focus(); return; }
+  const noTime = $('notime').checked || !$('time').value;
+  const [hh, mi] = noTime ? [null, 0] : $('time').value.split(':').map(Number);
+  let s;
+  try {
+    s = Saju.computeSaju({ year: y, month: m, day, hour: hh, minute: mi, gender: document.querySelector('[name=gender]:checked').value, calendar: document.querySelector('[name=cal]:checked').value });
+  } catch (err) { $('err').textContent = err.message || '계산할 수 없는 날짜입니다.'; return; }
+  lastInput = { year: y, month: m, day, hour: hh, minute: mi, gender: document.querySelector('[name=gender]:checked').value, calendar: document.querySelector('[name=cal]:checked').value, name: $('name').value.trim() };
+  Remember.saveMe({ name: lastInput.name, birth: d, cal: lastInput.calendar, time: noTime ? '' : $('time').value, notime: noTime, gender: lastInput.gender });
+  syncRemember();
+  const name = $('name').value.trim() || '고객';
+  $('r-title').textContent = `${name}님의 사주 여덟 글자`;
+  $('r-pillars').innerHTML = cell(s.pillars.hour, '시간') + cell(s.pillars.day, '날 (나)') + cell(s.pillars.month, '달') + cell(s.pillars.year, '해');
+  $('r-dm').innerHTML = `${esc(name)}님은 <b>'${PLAIN[s.dayMaster.element]}'의 날</b>에 태어났습니다. 사주에서는 태어난 날을 '나'로 봅니다. 글자로는 ${s.dayMaster.hanja}(${s.dayMaster.ko}), ${esc(s.dayMaster.image)}에 비유합니다. ${s.zodiac.label}이고, ${topElements(s.elements)}`;
+  const [title, desc] = YEAR_MEANING[s.year2027.stemTenGod];
+  $('r-year').textContent = title;
+  $('r-year-desc').textContent = `2027년은 '불'의 해입니다. '${PLAIN[s.dayMaster.element]}'의 날에 태어난 ${name}님에게 불은 ${withEul(FIRE_MEANS[s.year2027.stemTenGod])} 뜻합니다. ${desc}`;
+  $('r-strip').innerHTML = s.months2027.map((mo) => `<span style="color:${TONE[mo.tone][0]};background:${TONE[mo.tone][1]}" title="${mo.mainMonth} ${mo.tone}">${mo.mainMonth.replace('월', '')}</span>`).join('');
+  const n = (t) => s.months2027.filter((mo) => mo.tone === t).length;
+  $('r-counts').innerHTML = ['기회', '평온', '주의'].map((t) => `<span style="color:${TONE[t][0]};background:${TONE[t][1]}">${t}의 달 ${n(t)}번</span>`).join('');
+  renderTeaser(s, name);
+  renderShare(s, $('name').value.trim(), title);
+  $('result').style.display = 'block';
+  $('rk-title').textContent = `${$('name').value.trim() ? name + '님' : '내'} 성격 순위`;
+  RankMe.render($('rk'), s.pillars.day.hanja);
+  window.Track?.ev('calc');
+  loadReading(s, lastInput.gender, $('name').value.trim());
+  $('rk-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+function renderTeaser(s, name) {
+  const toneTag = (t) => `<span class="tone" style="color:${TONE[t][0]};background:${TONE[t][1]}">${t}</span>`;
+  $('t-title').textContent = `${name}님의 리포트 미리보기`;
+  $('t-months').innerHTML = s.months2027.slice(0, 4).map((mo, i) => {
+    const [title, act] = MONTH_THEME[mo.stemTenGod];
+    const good = mo.relations.some((r) => r.good), bad = mo.relations.some((r) => !r.good);
+    const flow = good && !bad ? '태어난 기운과 잘 맞물려 일이 순하게 풀리기 쉽습니다.' : bad && !good ? '태어난 기운과 한 번 부딪혀 계획이 흔들릴 수 있습니다.' : good && bad ? '좋은 흐름과 부딪히는 흐름이 함께 옵니다.' : '큰 부딪힘 없이 조용히 흘러갑니다.';
+    const body = `<p class="t-title">${title}</p><p>이 달의 기운은 ${esc(name)}님에게 ${withEul(FIRE_MEANS[mo.stemTenGod])} 뜻합니다. ${flow}</p>`;
+    return `<div class="t-m"><div class="t-mh"><b>${mo.mainMonth}</b>${toneTag(mo.tone)}<span class="p">${mo.period}</span></div>
+      ${i === 0 ? body + `<p class="blur">이 달에 할 일: ${act}. 특히 중순 이후에는 서두르지 말고 한 번 더 확인하세요.</p>` : `<div class="blur">${body}<p>이 달에 할 일: ${act}.</p></div>`}</div>`;
+  }).join('');
+  $('t-fields').innerHTML = FIELD_TEASE.map(([k, v]) => `<div><b>${k}</b><p class="blur">●●●○○ ${v}</p></div>`).join('');
+  $('t-note').textContent = `첫 달만 보여 드려요. 전체 리포트는 ${name}님 사주로 열두 달과 분야별 풀이를 새로 씁니다.`;
+}
+
+// AI 맞춤 풀이: 생년월일 없이 사주 여덟 글자·성별·지금 지나는 10년만 보낸다
+let readingSeq = 0;
+async function loadReading(s, gender, rawName) {
+  const seq = ++readingSeq;
+  const who = rawName ? `${rawName}님` : '고객님';
+  $('me-title').textContent = `${who}은 이런 사람`;
+  $('me-wait').hidden = false; $('me-body').hidden = true; $('me-hook').hidden = true; $('me').hidden = false;
+  const msgs = ['여덟 글자를 읽고 있어요', '타고난 기운의 균형을 보고 있어요', '지금 지나는 10년의 흐름을 보고 있어요', '2027년과 맞춰 보고 있어요', '거의 다 썼어요'];
+  let k = 0; const timer = setInterval(() => { if (k < msgs.length - 1) $('me-wait-msg').textContent = msgs[++k]; }, 2600);
+  $('me-wait-msg').textContent = msgs[0];
+  const body = { p: ['year', 'month', 'day', 'hour'].map((x) => s.pillars[x]?.hanja ?? null), g: gender,
+    du: s.daeun?.current ? { gz: s.daeun.current.hanja, a: s.daeun.current.startAge, y: s.daeun.current.startYear } : null };
+  try {
+    const r = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (seq !== readingSeq) return;
+    if (!r.ok || !d.reading) throw new Error();
+    const t = (v) => esc(String(v).replace(/\{님\}/g, who));
+    const x = d.reading;
+    $('me-body').innerHTML = (x.roast ? `<div class="roast"><span>${esc(rawName ? rawName + '님' : '내')} 한 줄 팩폭</span><p>${/^["“'‘]/.test(x.roast) ? t(x.roast) : `“${t(x.roast)}”`}</p><button type="button" class="roast-share" id="roast-share">이 팩폭 카드로 친구한테 보내기</button></div>` : '')
+      + `<span class="me-kicker">한마디로</span><p class="me-head">${t(x.headline)}</p>`
+      + x.traits.map((tr) => `<div class="me-t"><b>${t(tr.title)}</b><p>${t(tr.body)}</p></div>`).join('')
+      + `<div class="me-now"><b>요즘</b>${t(x.now)}</div>`
+      + `<button class="me-share" type="button" id="me-share">친구한테 카드로 보내기 ↓</button>`;
+    const toCard = () => $('share-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('roast-share') && ($('roast-share').onclick = toCard);
+    $('r-year').textContent = String(x.year.title).replace(/\{님\}/g, who);
+    $('r-year-desc').textContent = String(x.year.body).replace(/\{님\}/g, who);
+    $('me-hook').textContent = String(x.hook).replace(/\{님\}/g, who); $('me-hook').hidden = false;
+    $('me-body').hidden = false;
+    const plain = (v) => String(v).replace(/\{님\}/g, rawName ? `${rawName}님` : '나');
+    renderShare(s, rawName, '', { roast: x.roast ? plain(x.roast) : '', headline: plain(x.headline), traits: x.traits.map((tr) => ({ title: plain(tr.title) })), year: { title: plain(x.year.title) } });
+    window.Track?.ev('reading');
+  } catch {
+    if (seq !== readingSeq) return;
+    $('me').hidden = true; $('me-title').textContent = '';
+  } finally { clearInterval(timer); $('me-wait').hidden = true; }
+}
+
+let shareCanvas = null, shareMe = false;
+function renderShare(s, name, title, me) {
+  const { best, caution } = ShareCard.bestAndCaution(s.months2027);
+  const n = (t) => s.months2027.filter((mo) => mo.tone === t).length;
+  shareMe = !!me;
+  if (me) {
+    // AI 맞춤 풀이가 오면 카드를 '나는 이런 사람' 카드로 다시 그린다 (이름 없이 '나는'으로도)
+    shareCanvas = ShareCard.drawMe({ name, roast: me.roast, headline: me.headline, traits: me.traits.map((t) => t.title), yearTitle: me.year.title, best, caution });
+    $('share-img').src = shareCanvas.toDataURL('image/png');
+    $('share-h').textContent = me.roast ? '내 한 줄 팩폭 카드' : '나는 이런 사람 카드';
+    $('me-share').onclick = () => $('share-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  shareCanvas = ShareCard.draw({
+    name, title,
+    sub: `'${PLAIN[s.dayMaster.element]}'의 날에 태어난 사람에게 2027년의 불은 ${withEul(FIRE_MEANS[s.year2027.stemTenGod])} 뜻합니다`,
+    chips: [`${PLAIN[s.dayMaster.element]}의날생`, `기회의달${n('기회')}번`, `${s.zodiac.label.replace(/\s/g, '')}`],
+    months: s.months2027.map((mo) => ({ label: mo.mainMonth.replace('월', ''), tone: mo.tone })),
+    best, caution,
+  });
+  $('share-img').src = shareCanvas.toDataURL('image/png');
+  $('share-msg').textContent = '카카오톡 · 인스타그램 스토리에 그대로 올릴 수 있어요. 생년월일은 카드에 나오지 않습니다.';
+}
+$('share-btn').addEventListener('click', async () => {
+  if (!shareCanvas) return;
+  const r = await ShareCard.share(shareCanvas, { text: shareMe ? '생일만 넣었는데 팩폭 당함… 무료로 받아 보세요' : '띠 말고 내 생년월일로 본 2027년', url: 'https://' + ShareCard.SITE + '/?ref=card' });
+  if (r.startsWith('saved')) $('share-msg').textContent = r === 'saved+copied' ? '카드 이미지를 저장했고, 링크를 복사했어요. 원하는 곳에 붙여 넣으세요.' : '카드 이미지를 저장했어요.';
+});
+
+function openFull() {
+  if (!salesOpen) { $('buy-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const ready = $('agree-terms').checked && $('agree-privacy').checked;
+  if (ready) return $('buy').click();
+  $('buy-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('buy-card').classList.remove('flash'); void $('buy-card').offsetWidth; $('buy-card').classList.add('flash');
+  setTimeout(() => $('concern').focus({ preventScroll: true }), 600);
+}
+// 결제가 아직 열리지 않았으면 입력칸을 숨기고 '곧 오픈'으로 바꾼다
+let salesOpen = true;
+fetch('/api/config').then((r) => r.json()).then((c) => {
+  if (c.salesOpen) return;
+  salesOpen = false;
+  for (const id of ['email', 'concern']) { $(id).style.display = 'none'; document.querySelector(`label[for=${id}]`).style.display = 'none'; }
+  document.querySelector('.agree').style.display = 'none';
+  $('buy').textContent = '전체 리포트 곧 오픈해요';
+  $('buy').disabled = true; $('buy').style.opacity = '.55';
+  $('t-cta-text').textContent = '전체 리포트 곧 오픈';
+}).catch(() => {});
+$('teaser').addEventListener('click', openFull);
+// 아래에 붙어 다니는 구매 바: 순위를 다 본 뒤부터 보이고, 결제 카드가 보이면 숨는다
+const syncBar = () => {
+  const vis = $('result').style.display === 'block' && salesOpen;
+  const passed = vis && $('me-title').getBoundingClientRect().top < innerHeight * 0.4;
+  const card = $('buy-card').getBoundingClientRect();
+  $('buybar').classList.toggle('on', passed && card.top > innerHeight * 0.7);
+};
+addEventListener('scroll', syncBar, { passive: true });
+$('buybar-btn').addEventListener('click', () => { window.Track?.ev('teaser', 'bar'); openFull(); });
+// 모두 동의 ↔ 개별 동의
+$('agree-all').addEventListener('change', (e) => { $('agree-terms').checked = $('agree-privacy').checked = e.target.checked; });
+for (const id of ['agree-terms', 'agree-privacy']) $(id).addEventListener('change', () => { $('agree-all').checked = $('agree-terms').checked && $('agree-privacy').checked; });
+// 이 기기에서 산 리포트가 있으면 다시 열 수 있게
+(() => { try { const list = JSON.parse(localStorage.getItem('reports') || '[]'); if (!list.length) return;
+  const a = document.createElement('a'); a.className = 'again'; a.href = list[0]; a.textContent = '이 기기에서 받은 내 리포트 다시 보기 →';
+  document.querySelector('form').before(a); } catch {} })();
+$('teaser').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFull(); } });
+
+$('buy').addEventListener('click', async () => {
+  $('buy-err').textContent = '';
+  const email = $('email').value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('buy-err').textContent = '이메일을 확인해 주세요. 안 적어도 됩니다.'; $('email').focus(); return; }
+  const missing = ['agree-terms', 'agree-privacy'].find((id) => !$(id).checked);
+  if (missing) { $('buy-err').textContent = '필수 항목에 동의해 주세요.'; $('agree-all').focus(); return; }
+  $('buy').disabled = true;
+  try {
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...lastInput, email, concern: $('concern').value.trim(), agreeTerms: true, agreePrivacy: true, ref: REF }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error?.message);
+    location.href = '/checkout?orderId=' + encodeURIComponent(d.orderId);
+  } catch (e) {
+    $('buy-err').textContent = e.message || '주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    $('buy').disabled = false;
+  }
+});
+</script>
+</body></html>

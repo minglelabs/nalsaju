@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>결제 실패 | 날사주</title>
+<link rel="stylesheet" href="pay.css">
+</head><body><div class="wrap center">
+<h1>결제가 끝나지 않았어요</h1>
+<p class="err" id="msg"></p>
+<p class="fine">돈은 빠져나가지 않았습니다.</p>
+<a class="primary" id="retry" href="/">다시 시도하기</a>
+</div>
+<script src="track.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById('msg').textContent = q.get('message') || '';
+if (q.get('orderId')) document.getElementById('retry').href = '/checkout?orderId=' + encodeURIComponent(q.get('orderId'));
+</script>
+</body></html>

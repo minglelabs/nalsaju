@@ -1,0 +1,38 @@
+# Cloudflare Workers: web/ 정적 파일 + 결제·리포트 서버(src/worker.mjs)를 saju.minglelabs.app에 올린다.
+name = "nalsaju"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+send_metrics = false
+
+[assets]
+directory = "./web"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/r/*"]
+
+# 주문·리포트 저장소 (2026-12-12 첫 배포 때 자동 생성)
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "307c9c30d28e4f50be423910f5e159e0"
+
+# 이용 통계: 단계별 숫자만 센다(입력값·IP는 저장하지 않음). 표는 migrations/에서 만든다.
+#   npx wrangler d1 migrations apply nalsaju-events --remote
+[[d1_databases]]
+binding = "EVENTS"
+database_name = "nalsaju-events"
+database_id = "63e2a9a0-3bdc-45b6-81fd-3495089ff569"
+migrations_dir = "migrations"
+
+[vars]
+# 결제 열기: "1". 실결제 키(TOSS_CLIENT_KEY live, TOSS_SECRET_KEY, ANTHROPIC_API_KEY)를 넣은 뒤에만 켠다.
+SALES_OPEN = "1"
+# 토스페이먼츠 결제위젯 클라이언트 키 (공개돼도 되는 키). 밍글랩스 상점 라이브 키, 결제 UI DEFAULT → MID todakrcxoe.
+TOSS_CLIENT_KEY = "live_gck_GePWvyJnrKdZzmd9PXkR8gLzN97E"
+
+[[routes]]
+pattern = "saju.minglelabs.app"
+custom_domain = true
+
+# 비밀 값은 여기에 쓰지 않는다:
+#   npx wrangler secret put TOSS_SECRET_KEY
+#   npx wrangler secret put ANTHROPIC_API_KEY

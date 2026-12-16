@@ -1,0 +1,122 @@
+{
+ "page": "/pet",
+ "tag": "날사주 · 우리 아이와 나의 2027",
+ "title": {
+  "text": "강아지와 나의\n*2027 궁합*\n살펴보기",
+  "sub": "강아지 생일 + 내 생일 · 무료"
+ },
+ "theme": {
+  "bg": "radial-gradient(120% 80% at 50% 40%,#1D5049 0%,#143430 55%,#0A1B1A 100%)",
+  "tag": "#9BE3C9"
+ },
+ "setup": [
+  {
+   "type": "#p-name",
+   "text": "콩이"
+  },
+  {
+   "type": "#p-date",
+   "text": "20200503"
+  },
+  {
+   "type": "#o-name",
+   "text": "지안"
+  },
+  {
+   "type": "#o-birth",
+   "text": "19940315"
+  },
+  {
+   "click": "#form button[type=submit]"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "강아지와 나의 2027년 궁합, 생일 하나로 살펴볼게요.",
+   "show": "강아지와 나의\n*2027 궁합*\n살펴보기",
+   "do": [
+    {
+     "scroll": "#r-title",
+     "offset": 12,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "아이 생일이랑 내 생년월일만 넣으면 끝. 생일을 모르면 집에 온 날로도 돼요.",
+   "show": "아이 생일 + 내 생일\n모르면 *집에 온 날*도 OK",
+   "do": [
+    {
+     "scroll": "#form",
+     "offset": 14,
+     "from": 0,
+     "to": 0.22
+    },
+    {
+     "scroll": "#o-name",
+     "offset": 140,
+     "from": 0.5,
+     "to": 0.75
+    },
+    {
+     "scroll": "#form button[type=submit]",
+     "offset": 420,
+     "from": 0.75,
+     "to": 0.88
+    },
+    {
+     "click": "#form button[type=submit]",
+     "at": 0.93
+    }
+   ]
+  },
+  {
+   "say": "결과는 구십이 퍼센트. 아이가 보호자를 꽉 잡은 사이래요.",
+   "show": "찰떡 지수 *92%*\n아이가 보호자를 꽉 잡은 사이",
+   "do": [
+    {
+     "scroll": "#r-title",
+     "offset": 12,
+     "from": 0,
+     "to": 0.2
+    }
+   ]
+  },
+  {
+   "say": "콩이는 모두를 반기는 햇살 타입이고,",
+   "show": "콩이는\n*모두를 반기는 햇살* 타입",
+   "do": [
+    {
+     "scroll": "#r-type-h",
+     "offset": 16,
+     "from": 0,
+     "to": 0.3
+    }
+   ]
+  },
+  {
+   "say": "열두 달 중에 함께 신나는 달은 5월과 8월이에요.",
+   "show": "함께 신나는 달\n*5월 · 8월*",
+   "do": [
+    {
+     "scroll": "#r-rows",
+     "offset": 110,
+     "from": 0,
+     "to": 0.3
+    }
+   ]
+  },
+  {
+   "say": "고양이도 돼요. 프로필 링크에서 우리 아이 생일로 무료로 해 보세요.",
+   "show": "고양이도 OK\n*프로필 링크*에서 무료",
+   "do": [
+    {
+     "scroll": "#share-img",
+     "offset": 70,
+     "from": 0,
+     "to": 0.3
+    }
+   ]
+  }
+ ]
+}
