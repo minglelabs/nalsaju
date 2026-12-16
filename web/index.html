@@ -141,6 +141,10 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
 .rk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}.rk-h b{font-size:22px;white-space:nowrap}
 .rk-h small{font-size:13px;color:var(--sub);font-weight:600}.rk.top .rk-h b{font-size:34px;color:var(--accent);line-height:1.1}.rk p{margin:6px 0 0;font-size:15px;color:#3A4054}
 .rk-bar{height:8px;border-radius:99px;background:#F0EBE1;margin-top:8px;overflow:hidden}.rk-bar i{display:block;height:100%;border-radius:99px;background:var(--ink)}.rk.top .rk-bar i{background:var(--accent)}
+.rk-cta{display:block;margin-top:14px;text-align:left;cursor:pointer;background:linear-gradient(135deg,#FFF1F3,#FBF3EA);border:1.5px solid #F1CFC9;-webkit-tap-highlight-color:transparent}
+.rk-cta span{display:block;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.rk-cta b{display:block;font-size:19px;line-height:1.4;margin:4px 0}.rk-cta p{margin:0;font-size:14px;color:var(--sub)}
+.rk-cta em{display:inline-block;margin-top:10px;font-style:normal;font-weight:800;color:#fff;background:var(--accent);border-radius:99px;padding:6px 14px;font-size:14px}
 .again{display:block;margin:14px auto 0;max-width:340px;text-align:center;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;text-decoration:none}
 </style>
 <script src="track.js"></script>
@@ -181,6 +185,12 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
 <div id="result" aria-live="polite">
   <h2 id="rk-title"></h2>
   <div class="card" id="rk"></div>
+  <div class="card rk-cta" id="rk-cta" role="button" tabindex="0">
+    <span>내 사주로 새로 쓰는 2027 리포트</span>
+    <b>2027년, 사람 때문에 웃을 달과<br>조심할 달은 언제일까?</b>
+    <p>고민 하나 적으면 맨 먼저 답해 드려요. 예: "이 사람이랑 계속 가도 될까요?"</p>
+    <em>990원으로 열어 보기 →</em>
+  </div>
   <h2 id="me-title"></h2>
   <div class="card me" id="me">
     <div class="me-wait" id="me-wait"><div class="me-dots"><i></i><i></i><i></i></div><span id="me-wait-msg">여덟 글자를 읽고 있어요</span></div>
@@ -344,6 +354,7 @@ if (/^(ig|th|rank|card)$/.test(new URLSearchParams(location.search).get('ref') |
   document.querySelector('.hero p').innerHTML = '손절 · 이별 · 서운함 · 잠수 · 질투까지 14가지<br>띠 말고, 내 생일로 보는 순위';
   $('go').textContent = '내 순위 무료로 보기';
   $('form').after($('hero-links'));
+  $('concern').placeholder = '예: 이 사람이랑 계속 가도 될까요? 2027년에 연애운은 언제 와요?';
 }
 $('birth').addEventListener('input', (e) => {
   const d = e.target.value.replace(/\D/g, '').slice(0, 8);
@@ -512,8 +523,13 @@ fetch('/api/config').then((r) => r.json()).then((c) => {
   $('buy').textContent = '전체 리포트 곧 오픈해요';
   $('buy').disabled = true; $('buy').style.opacity = '.55';
   $('t-cta-text').textContent = '전체 리포트 곧 오픈';
+  $('rk-cta').hidden = true;
 }).catch(() => {});
 $('teaser').addEventListener('click', openFull);
+// 순위 바로 아래: 순위를 본 직후에 리포트로 넘어가는 길
+const rkCta = () => { window.Track?.ev('teaser', 'rk'); openFull(); };
+$('rk-cta').addEventListener('click', rkCta);
+$('rk-cta').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rkCta(); } });
 // 아래에 붙어 다니는 구매 바: 순위를 다 본 뒤부터 보이고, 결제 카드가 보이면 숨는다
 const syncBar = () => {
   const vis = $('result').style.display === 'block' && salesOpen;
