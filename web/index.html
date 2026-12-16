@@ -351,7 +351,7 @@ $('time').addEventListener('input', () => { $('notime').checked = !$('time').val
 if (/^(ig|th|rank|card)$/.test(new URLSearchParams(location.search).get('ref') || '')) {
   document.querySelector('.eyebrow').textContent = '생일만 넣으면 바로 나와요';
   document.querySelector('.hero h1').innerHTML = '나는 <em>몇 위</em>일까?';
-  document.querySelector('.hero p').innerHTML = '손절 · 이별 · 서운함 · 잠수 · 질투까지 14가지<br>띠 말고, 내 생일로 보는 순위';
+  document.querySelector('.hero p').innerHTML = '손절 · 이별 · 서운함 · 연락 불안까지 17가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
   $('go').textContent = '내 순위 무료로 보기';
   $('form').after($('hero-links'));
   $('concern').placeholder = '예: 이 사람이랑 계속 가도 될까요? 2027년에 연애운은 언제 와요?';

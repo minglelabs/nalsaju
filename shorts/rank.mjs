@@ -1,7 +1,7 @@
 // 한 화면 릴스 제작: node shorts/rank.mjs [id ...] [--cover]   (--cover면 첫 화면 이미지만)
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import puppeteer from 'puppeteer-core'; import { tts } from './make.mjs'; import { SCRIPTS, FOOT } from './rank-scripts.mjs';
+import puppeteer from 'puppeteer-core'; import { tts } from './make.mjs'; import { SCRIPTS, FOOT, FOOT2 } from './rank-scripts.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '..'), outDir = path.join(root, 'out/rank');
 const FPS = 30, args = process.argv.slice(2), coverOnly = args.includes('--cover'), ids = args.filter((a) => !a.startsWith('--'));
 const NOTE = '같은 띠·같은 달이어도 생일까지 넣으면 완전히 달라져요.\n여러분도 생일만 넣고 한 줄 팩폭을 무료로 받아 보세요 👉 프로필 링크 (saju.minglelabs.app)\n\n재미로 보는 풀이예요. 영상 속 목소리는 AI 음성입니다.';
@@ -37,7 +37,7 @@ for (const s of SCRIPTS.filter((x) => !ids.length || ids.includes(x.id))) {
     const done = new Promise((r, j) => ff.on('close', (c) => (c ? j(new Error('ffmpeg ' + c)) : r())));
     for (let f = 0; f < Math.ceil(total * FPS); f++) { await page.evaluate((x) => window.renderAt(x), f / FPS); const b = await page.screenshot({ type: 'jpeg', quality: 92, optimizeForSpeed: true }); if (!ff.stdin.write(b)) await new Promise((r) => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await done;
-    fs.writeFileSync(path.join(outDir, `${s.id}.txt`), `${s.caption}\n\n${s.foot === FOOT ? NOTE.replace('한 줄 팩폭을 무료로 받아 보세요', '60가지 중 몇 위인지 무료로 확인해 보세요') : NOTE}\n\n${s.tags.join(' ')}\n`);
+    fs.writeFileSync(path.join(outDir, `${s.id}.txt`), `${s.caption}\n\n${s.foot === FOOT ? NOTE.replace('한 줄 팩폭을 무료로 받아 보세요', '60가지 중 몇 위인지 무료로 확인해 보세요') : s.foot === FOOT2 ? NOTE.replace('여러분도 생일만 넣고 한 줄 팩폭을 무료로 받아 보세요', '그 사람 생일을 넣으면 60가지 중 몇 위인지 무료로 나와요') : NOTE}\n\n${s.tags.join(' ')}\n`);
     console.log(`${s.id} ${total.toFixed(1)}초`);
   }
   await page.close(); fs.rmSync(tmp, { recursive: true, force: true });
