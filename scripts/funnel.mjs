@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const BASE = process.env.FUNNEL_URL || 'https://saju.minglelabs.app';
 const days = Number(process.argv[2]) || 7;
+const all = process.argv.includes('--all');
 const key = process.env.ADMIN_KEY || readFileSync(new URL('../.admin-key', import.meta.url), 'utf8').trim();
 const get = async (path) => {
   const r = await fetch(BASE + path, { headers: { authorization: `Bearer ${key}` } });
@@ -33,10 +34,11 @@ function table(title, groups, order) {
   for (const r of [head, ...rows]) console.log('  ' + r.map((c, i) => pad(c, w[i], i > 0)).join('  '));
 }
 
-const f = await get(`/api/admin/funnel?days=${days}`);
+const f = await get(`/api/admin/funnel?days=${days}${all ? '&all=1' : ''}`);
 const s = await get('/api/admin/stats').catch(() => null);
 console.log(`날사주 이용 통계 · ${f.since}부터 (${days}일) · 사람 수는 탭 기준, 우리 시험(ref=qa) 제외`);
 console.log('결과율 = 무료결과/방문, 구매율 = 결제완료/무료결과');
+console.log(f.all ? '해외 접속 포함' : `한국 접속만 셈 (해외 ${f.abroad}명은 링크 미리보기 봇으로 보고 뺌, 포함하려면 -- --all)`);
 table('전체', { all: f.total }, ['all']);
 table('페이지별', f.byPage);
 table('유입 채널별 (ref)', f.byRef);

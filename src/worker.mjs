@@ -325,9 +325,15 @@ async function funnel(request, env) {
   if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) return fail(404, '없는 주소입니다.');
   const days = Math.min(Math.max(Number(url.searchParams.get('days')) || 7, 1), 365);
   const since = kstDay(Date.now() - (days - 1) * 864e5);
+  // 해외 접속은 대부분 스레드·인스타 링크 미리보기 봇(글 올라가는 시각에 미국·스웨덴·인도에서 view만 찍힘). 기본은 한국만 센다. ?all=1이면 전부.
+  const all = url.searchParams.get('all') === '1';
+  const where = `day >= ? AND ref != 'qa'${all ? '' : " AND cc = 'KR'"}`;
+  const { results: [bots] } = await env.EVENTS.prepare(
+    "SELECT COUNT(DISTINCT sid) AS n FROM ev WHERE day >= ? AND ref != 'qa' AND cc != 'KR' AND step = 'view'",
+  ).bind(since).all();
   const group = async (col) => {
     const { results } = await env.EVENTS.prepare(
-      `SELECT ${col} AS g, step, COUNT(DISTINCT sid) AS n FROM ev WHERE day >= ? AND ref != 'qa' GROUP BY g, step`,
+      `SELECT ${col} AS g, step, COUNT(DISTINCT sid) AS n FROM ev WHERE ${where} GROUP BY g, step`,
     ).bind(since).all();
     const out = {};
     for (const { g, step, n } of results) (out[g || '-'] ||= {})[step] = n;
@@ -336,7 +342,7 @@ async function funnel(request, env) {
   const [total, byPage, byRef, byDay, byApp, byDev] = await Promise.all([
     group("'all'"), group('page'), group("CASE WHEN ref = '' THEN 'direct' ELSE ref END"), group('day'), group("CASE WHEN app = '' THEN 'browser' ELSE app END"), group('dev'),
   ]);
-  return json({ since, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
+  return json({ since, all, abroad: bots?.n || 0, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
 }
 
 const PAGE_HEADERS = {
