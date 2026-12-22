@@ -314,3 +314,13 @@
 - 예약: `tier-ghost` 12/23 12:30, `tier-cut` 12/24 20:30.
 - 판정(12/26쯤): `npm run funnel`의 ig 방문이 핵심. 조회 300회 넘게 나왔는데 방문이 0이면 '프로필 링크로 보내기' 자체를 접고 다른 유입으로 옮긴다. 조회·공유가 달 순위보다 크게 떨어지는지도 본다.
 - 12/22 21:28 사용자가 폰 인스타 앱에서 프로필 링크를 눌러 확인: 사이트 정상, 통계에도 ig 유입으로 기록됨. 이 ig 방문 1건은 테스트이니 판정에서 뺀다.
+
+### 12/22 밤 — SNS 조사, 컨셉 100개, 새 형식 릴스 20편
+- 조사와 목록: marketing/ideas-100.md. 새 렌더러: `node shorts/mix.mjs [id]` (형식 grid·words·slot·chat·list·cal, 대본 shorts/mix-scripts.mjs, 음성은 out/tts에 재사용).
+- 사이트 고정 순위에 fine·reply·burst 추가(인스타·스레드·DM 유입).
+- 예약(12:30 / 20:30):
+  - 12/24 grid-party / (tier-cut) · 12/25 slot-person / chat-what · 12/26 cal-scary / grid-angry · 12/27 digit-weak / words-2027
+  - 12/28 tier-fine / zodiac-month · 12/29 chat-late / slot-2027 · 12/30 grid-past / cal-kind · 12/31 grid-item / slot-word
+  - 1/1 digit-2027 / tier-burst · 1/2 chat-change / words-need · 1/3 tier-reply
+- 판정(12/28쯤): 형식별 조회·공유·댓글과 `npm run funnel`의 ig 방문을 비교. 이긴 형식 1~2개로 목록의 나머지를 만들고, 진 형식은 남은 예약을 바꾼다.
+- 예약 요령: 다른 세션이 같은 크롬을 쓰면 'Tab not in group'이 난다. 매번 select_browser 뒤 한 편씩 묶어 보내고 실패하면 다시. 시간 칸은 execCommand('insertText')로도 입력된다.
