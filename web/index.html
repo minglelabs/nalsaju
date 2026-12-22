@@ -350,10 +350,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 $('notime').addEventListener('change', (e) => { if (e.target.checked) $('time').value = ''; });
 $('time').addEventListener('input', () => { $('notime').checked = !$('time').value; });
 // 인스타·스레드·공유로 온 사람: 영상에서 본 순위 이야기로 바로 잇고, 다른 페이지 링크는 폼 아래로 내린다
-if (/^(ig|th|rank|card)$/.test(new URLSearchParams(location.search).get('ref') || '')) {
+if (/^(ig|th|dm|rank|card)$/.test(new URLSearchParams(location.search).get('ref') || '')) {
   document.querySelector('.eyebrow').textContent = '생일만 넣으면 바로 나와요';
   document.querySelector('.hero h1').innerHTML = '나는 <em>몇 위</em>일까?';
-  document.querySelector('.hero p').innerHTML = '손절 · 이별 · 서운함 · 연락 불안까지 17가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
+  document.querySelector('.hero p').innerHTML = '잠수 · 손절 · 이별 · 서운함까지 17가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
   $('go').textContent = '내 순위 무료로 보기';
   $('form').after($('hero-links'));
   $('concern').placeholder = '예: 이 사람이랑 계속 가도 될까요? 2027년에 연애운은 언제 와요?';
@@ -418,7 +418,7 @@ $('form').addEventListener('submit', (e) => {
   renderShare(s, $('name').value.trim(), title);
   $('result').style.display = 'block';
   $('rk-title').textContent = `${$('name').value.trim() ? name + '님' : '내'} 성격 순위`;
-  RankMe.render($('rk'), s.pillars.day.hanja);
+  RankMe.render($('rk'), s.pillars.day.hanja, /^(ig|th|dm)$/.test(REF) ? ['ghost', 'cut'] : []);
   window.Track?.ev('calc');
   loadReading(s, lastInput.gender, $('name').value.trim());
   $('rk-title').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -48,17 +48,19 @@
       return { id: t.id, icon: t.icon, name: t.name, rank, say: t.say[rank <= 10 ? 0 : rank <= 28 ? 1 : rank <= 46 ? 2 : 3] };
     }).sort((a, b) => a.rank - b.rank);
   }
-  function render(el, dayHanja, who) {
-    const list = of(dayHanja);
-    const row = (r, i) => `<div class="rk${i ? '' : ' top'}"><div class="rk-h"><span>${r.icon} ${r.name}</span><b>${r.rank}위<small>/60</small></b></div>
+  // pin: 지금 릴스로 나가는 주제. 영상에서 본 순위가 접힌 목록에 숨지 않게 맨 위에 둔다.
+  function render(el, dayHanja, pin = []) {
+    const all = of(dayHanja), pinned = pin.map((id) => all.find((r) => r.id === id)).filter(Boolean);
+    const list = [...pinned, ...all.filter((r) => !pinned.includes(r))], open = pinned.length + 3, best = all[0];
+    const row = (r) => `<div class="rk${r === best ? ' top' : ''}"><div class="rk-h"><span>${r.icon} ${r.name}</span><b>${r.rank}위<small>/60</small></b></div>
       <div class="rk-bar"><i style="width:${Math.round((61 - r.rank) / 60 * 100)}%"></i></div><p>${r.say}</p></div>`;
-    el.innerHTML = list.slice(0, 3).map(row).join('')
-      + `<details class="rk-more"><summary>나머지 순위 ${list.length - 3}개 더 보기</summary>${list.slice(3).map((r, i) => row(r, i + 3)).join('')}</details>`
+    el.innerHTML = list.slice(0, open).map(row).join('')
+      + `<details class="rk-more"><summary>나머지 순위 ${list.length - open}개 더 보기</summary>${list.slice(open).map(row).join('')}</details>`
       + `<button type="button" class="me-share" id="rk-share">내 순위 친구한테 보내기</button>
       <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요.</p>`;
     const btn = el.querySelector('#rk-share');
     btn.onclick = async () => {
-      const text = `나 ‘${list[0].name}’ 생일 60가지 중 ${list[0].rank}위래 ${list[0].icon} 너는 몇 위야?`;
+      const text = `나 ‘${best.name}’ 생일 60가지 중 ${best.rank}위래 ${best.icon} 너는 몇 위야?`;
       const url = 'https://saju.minglelabs.app/?ref=rank';
       window.Track?.ev('share', 'rank');
       try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
