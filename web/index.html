@@ -418,7 +418,7 @@ $('form').addEventListener('submit', (e) => {
   renderShare(s, $('name').value.trim(), title);
   $('result').style.display = 'block';
   $('rk-title').textContent = `${$('name').value.trim() ? name + '님' : '내'} 성격 순위`;
-  RankMe.render($('rk'), s.pillars.day.hanja, /^(ig|th|dm)$/.test(REF) ? ['ghost', 'cut'] : []);
+  RankMe.render($('rk'), s.pillars.day.hanja, /^(ig|th|dm)$/.test(REF) ? ['ghost', 'cut', 'fine', 'reply', 'burst'] : []);
   window.Track?.ev('calc');
   loadReading(s, lastInput.gender, $('name').value.trim());
   $('rk-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
