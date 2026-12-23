@@ -1,7 +1,7 @@
 #!/bin/bash
 # up.sh <릴스 id ...> : 인스타 업로드용 사본(9.3MB 이하)을 out/2d/up/ 에 만든다.
 # 크롬 업로드 도구가 한 번에 10.4MB까지만 받기 때문이다. 원본이 작으면 그대로 복사하고, 크면 두 번 훑어 크기를 맞춘다.
-OUT=${R2D_OUT:-/Users/nam/nalsaju/out/2d}; mkdir -p "$OUT/up"; cd "$OUT" || exit 1
+OUT=${R2D_OUT:-$(cd "$(dirname "$0")/../.." && pwd)/out/2d}; mkdir -p "$OUT/up"; cd "$OUT" || exit 1
 one() {
   local i=$1 d b p
   if [ "$(stat -f%z "$i.mp4")" -lt 9300000 ]; then cp "$i.mp4" "up/$i.mp4"; else

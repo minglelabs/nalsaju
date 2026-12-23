@@ -10,7 +10,7 @@ def turn(limit=3600):
         if not said: print('대기: 다른 블렌더 %d개, 남은 메모리 %d%%' % (len(o), free), flush=True); said = True
         if time.time() - t > limit: raise SystemExit('기다리다 그만둠')
         time.sleep(4)
-a = sys.argv[sys.argv.index('--') + 1:]; rid, mode = a[0], a[1]; OUT = os.environ.get('R3D_OUT', '/Users/nam/nalsaju/out/3d'); v = json.load(open(OUT + '/voice.json')).get(rid, dict(say=2.2, close=1.8))
+a = sys.argv[sys.argv.index('--') + 1:]; rid, mode = a[0], a[1]; OUT = os.environ.get('R3D_OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../out/3d'); v = json.load(open(OUT + '/voice.json')).get(rid, dict(say=2.2, close=1.8))
 t0 = time.time(); fresh(); LK = json.loads(os.environ.get('LOOK', 'null')); R = reels.REELS[rid](v); T = R['T']; n = int(round(T['total'] * FPS)); print('%s: %.1f초 %d프레임, 준비 %.1f초' % (rid, T['total'], n, time.time() - t0), flush=True)
 json.dump(dict(T=T, events=R['events'], frames=n, v=v), open('%s/%s.json' % (OUT, rid), 'w'), ensure_ascii=False)
 if mode == 'still':
