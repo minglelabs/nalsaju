@@ -55,7 +55,22 @@ def shing(): d = .7; t = tt(d); return .30 * sum(np.sin(TAU * f * t + i) * np.ex
 def cricket(): x = np.zeros(int(.34 * SR)); t = tt(.34); return .16 * np.sin(TAU * 4300 * t) * (np.sin(TAU * 27 * t) > 0) * ((t % .17) < .12)
 def whoosh(): d = .30; n = noise(d); t = tt(d); k = np.sin(np.pi * t / d); return .9 * (bp(n, 350, 1200) * (1 - k) + bp(n, 1200, 4200) * k) * k ** 1.5
 def ding(): x = np.zeros(int(1.6 * SR)); [np.add.at(x, np.arange(int(o * SR), int(o * SR) + len(glo(hz(k)))), glo(hz(k))) for k, o in (('C6', 0), ('E6', .07), ('G6', .14), ('C7', .21))]; return .42 * x
-FX = dict(boom=boom, growl=growl, bark=bark, whimper=whimper, shiver=shiver, talk=talk, shing=shing, cricket=cricket, whoosh=whoosh, ding=ding,
+def sizzle(): d = .95; t = tt(d); return .55 * hp(noise(d), 3500) * (.55 + .45 * lp(np.abs(noise(d)), 14) * 1.3) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .15)
+def snore(): d = .46; t = tt(d); return 1.1 * form(saw(78 + 14 * np.sin(np.pi * t / d), d) + .5 * noise(d), [(300, 1.), (700, .4)]) * np.sin(np.pi * t / d) ** 1.5
+def slurp(): d = .34; t = tt(d); return .8 * bp(noise(d), 900, 2600) * (np.sin(TAU * 34 * t) > -.2) * np.sin(np.pi * t / d) + .25 * sweep(500, 1300, d) * np.sin(np.pi * t / d)
+def cheer(): d = .75; t = tt(d); return .5 * form(sum(saw(f * (1 + .02 * np.sin(TAU * 5 * t + f)), d) for f in (262, 330, 392, 524)) * .4 + .5 * noise(d), [(750, 1.), (1300, .7), (2600, .3)]) * np.sin(np.pi * np.minimum(1, t / d)) ** .6
+def clink(): return .5 * np.pad(sum(np.sin(TAU * f * tt(.5)) * np.exp(-(9 + i * 3) * tt(.5)) for i, f in enumerate((2637, 3951, 5919))), (0, 1)) * .8
+def printer(): x = np.zeros(int(.6 * SR)); [np.add.at(x, np.arange(int(k * SR), int(k * SR) + int(.03 * SR)), bp(noise(.03), 1200, 3800) * ad(int(.03 * SR), .001, 90)) for k in np.arange(0, .55, .042)]; return x * .8
+def crunch(): x = np.zeros(int(.3 * SR)); [np.add.at(x, np.arange(int(k * SR), int(k * SR) + int(.05 * SR)), bp(noise(.05), 1500, 6000) * ad(int(.05 * SR), .001, 80)) for k in (0, .06, .15)]; return x
+def snip(): return .7 * np.pad(hp(noise(.05), 3500) * ad(int(.05 * SR), .001, 70), (0, int(.12 * SR))) + .7 * np.pad(hp(noise(.05), 2500) * ad(int(.05 * SR), .001, 60), (int(.09 * SR), int(.03 * SR)))
+def slam(): d = .4; return 1.3 * sweep(150, 48, d, .4) * ad(int(d * SR), .001, 11) + .8 * lp(noise(d), 1800) * ad(int(d * SR), .001, 26)
+def rewind(): d = .5; t = tt(d); return .5 * bp(saw(400 + 900 * t / d + 120 * np.sin(TAU * 18 * t), d), 700, 3200) * np.sin(np.pi * t / d) ** .5
+def fanfare(): x = np.zeros(int(.8 * SR)); [np.add.at(x, np.arange(int(o * SR), int(o * SR) + int(l * SR)), lp(saw(hz(k), l) + saw(hz(k) * 1.005, l), 3200) * np.minimum(1, tt(l) / .01) * np.exp(-3 * tt(l))) for k, o, l in (('G4', 0, .1), ('C5', .1, .1), ('E5', .2, .1), ('G5', .3, .45))]; return .32 * x
+def coins(): x = np.zeros(int(.8 * SR)); [np.add.at(x, np.arange(int(k * SR), int(k * SR) + int(.25 * SR)), .28 * sum(np.sin(TAU * f * (1 + .04 * (i % 3)) * tt(.25)) for f in (3200, 4870)) * np.exp(-22 * tt(.25))) for i, k in enumerate((0, .07, .13, .22, .29, .38, .47))]; return x
+def rain(): d = .95; t = tt(d); return .30 * bp(noise(d), 1200, 7000) * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .2)
+def row(): d = .42; t = tt(d); return .8 * bp(noise(d), 300, 1500) * np.sin(np.pi * t / d) ** 2
+def bell(): return .5 * np.pad(glo(hz('E6'), .9), (0, int(.38 * SR))) + .5 * np.pad(glo(hz('C6'), .9), (int(.38 * SR), 0))
+FX = dict(coins=coins, rain=rain, row=row, bell=bell, sizzle=sizzle, snore=snore, slurp=slurp, cheer=cheer, clink=clink, print=printer, crunch=crunch, snip=snip, slam=slam, rewind=rewind, fanfare=fanfare, clapx=lambda: 1.0 * clap(), shutter=lambda: .8 * np.concatenate([block(1900, .05), hp(noise(.05), 2500) * ad(int(.05 * SR), .001, 60)]), ping=lambda: .5 * np.pad(mar(hz('E6'), .4), (0, int(.12 * SR))) + .5 * np.pad(mar(hz('A6'), .4), (int(.12 * SR), 0)), type=lambda: .5 * np.concatenate([np.concatenate([block(1300 + 200 * (i % 3), .03), np.zeros(int(.04 * SR))]) for i in range(5)]), boom=boom, growl=growl, bark=bark, whimper=whimper, shiver=shiver, talk=talk, shing=shing, cricket=cricket, whoosh=whoosh, ding=ding,
     poke=lambda: .8 * sweep(520, 1500, .07) * ad(int(.07 * SR), .002, 26), pop=lambda: .8 * sweep(380, 980, .06) * ad(int(.06 * SR), .002, 30), hmph=lambda: 1.1 * form(saw(np.linspace(330, 210, int(.18 * SR)), .18) + .3 * noise(.18), [(420, 1.), (1000, .4)]) * ad(int(.18 * SR), .02, 14),
     tap=lambda: .7 * block(420, .09), clonk=lambda: 1.0 * np.pad(block(560, .12), (0, int(.10 * SR))) + .9 * sweep(190, 80, .22) * ad(int(.22 * SR), .002, 18), swing=lambda: .16 * np.sin(TAU * np.cumsum(1700 + 260 * np.sin(TAU * 5.5 * tt(.36))) / SR) * np.sin(np.pi * tt(.36) / .36), pencil=lambda: .7 * np.concatenate([bp(noise(.05), 2600, 6200) * ad(int(.05 * SR), .01, 20), np.zeros(int(.02 * SR)), bp(noise(.09), 3000, 7000) * ad(int(.09 * SR), .01, 16)]),
     balloon=lambda: 1.2 * noise(.16) * ad(int(.16 * SR), .0008, 60) + .8 * sweep(260, 70, .16) * ad(int(.16 * SR), .001, 26), light=lambda: .8 * np.pad(block(240, .10), (0, 200)) + .5 * np.pad(hp(noise(.02), 2000) * ad(int(.02 * SR), .001, 160), (0, int(.10 * SR) + 200 - int(.02 * SR))), low=lambda: .9 * sweep(88, 55, .9) * ad(int(.9 * SR), .01, 3.2), glint=lambda: .22 * glo(hz('G7'), .7) + .16 * np.pad(glo(hz('C7'), .6), (0, int(.7 * SR) - int(.6 * SR))),
@@ -73,33 +88,33 @@ def add(b, x, t, g=1., pan=0.):
     if i < 0 or not len(x): return
     b[0, i:i + len(x)] += x * g * np.sqrt(.5 * (1 - pan)) * 1.414; b[1, i:i + len(x)] += x * g * np.sqrt(.5 * (1 + pan)) * 1.414
 def music(b, T, style):
-    s = SG[style]; T0, n, total = T['T0'], T['n'], T['total']; q = .5; pre, ch, end = s['pre'].split(), s['ch'].split(), s['end'].split(); bar = 1.0; k0 = -int(np.ceil(T0 / bar)); soft = s.get('soft')
+    s = SG[style]; T0, n, total = T['T0'], T['n'], T['total']; q = .5; pre, ch, end = s['pre'].split(), s['ch'].split(), s['end'].split(); B = bar = T.get('bar') or 1.0; k0 = -int(np.ceil(T0 / bar)); soft = s.get('soft')
     for k in range(k0, int(np.ceil((total - T0) / bar)) + 1):
-        t = T0 + k * bar; m = n / 12; body = 0 <= k < round(n * T['beat']); c = ch[k % 12] if body else (pre[k % len(pre)] if k < 0 else end[0]); last = t + bar >= total - .05
+        t = T0 + k * bar; m = n / 12; body = 0 <= k < round(n * T['beat'] / B); c = ch[k % 12] if body else (pre[k % len(pre)] if k < 0 else end[0]); last = t + bar >= total - .05
         if t >= total: break
         if t + bar <= 0: continue
-        for j, off in enumerate((0, .5)):
+        for j, off in enumerate((0, .5 * B)):
             if t + off >= 0 and t + off < total: add(b, bass(hz(RT[c]) * (1.5 if j and not soft else 1)), t + off, .34 if body or not j else .26)
-        for off in (.25, .75):
+        for off in (.25 * B, .75 * B):
             if t + off >= 0 and t + off < total - .3:
                 for i, nn in enumerate(CH[c].split()): add(b, uke(hz(nn)), t + off + i * .007, .13 if not soft else .07, -.25 + i * .2)
         if soft and t >= 0:
             for i, nn in enumerate(CH[c].split()): x = tt(1.05); add(b, np.sin(TAU * hz(nn) * x) * np.sin(np.pi * np.minimum(1, x / 1.05)) ** .5, t, .035, -.4 + i * .4)
         if body:
             for i, nn in enumerate(s['mel'][k % 12].split()):
-                if nn != '-': add(b, s['lead'](hz(nn)), t + i * .25, .20 if s['lead'] is not glo else .11, .22)
-            for off in (0, .5) if s.get('four') else (0,): add(b, kick(), t + off, .5 if not soft else .22)
-            add(b, (clap if s.get('four') else snap)(), t + .5, .26 if not soft else .10, .1)
-        if t >= 0 or t + .5 >= 0:
+                if nn != '-': add(b, s['lead'](hz(nn)), t + i * .25 * B, .20 if s['lead'] is not glo else .11, .22)
+            for off in (0, .5 * B) if s.get('four') else (0,): add(b, kick(), t + off, .5 if not soft else .22)
+            add(b, (clap if s.get('four') else snap)(), t + .5 * B, .26 if not soft else .10, .1)
+        if t + .5 * B >= 0:
             for i in range(4):
-                if 0 <= t + i * .25 < total - .4: add(b, shk(), t + i * .25, (.10 if i % 2 else .055) * (1 if not soft else .5), -.3)
+                if 0 <= t + i * .25 * B < total - .4: add(b, shk(), t + i * .25 * B, (.10 if i % 2 else .055) * (1 if not soft else .5), -.3)
     e = T['total'] - .55
     for i, nn in enumerate(CH[end[0]].split()): add(b, uke(hz(nn), .9), e + i * .02, .2)
     add(b, bass(hz(RT[end[0]]), .5), e, .34)
 def load(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 def main(jf, out):
     J = json.load(open(jf)); T = J['T']; n = int(T['total'] * SR); mu = np.zeros((2, n)); fx = np.zeros((2, n)); vo = np.zeros((2, n)); music(mu, T, J.get('bgm', 'bouncy'))
-    for t, name, *g in J['events']: add(fx, FX[name](), t, .42 * (g[0] if g else 1.), 0)
+    for t, name, *g in J['events']: add(fx, FX[name](), t, .36 * {'pop': .7}.get(name, 1.) * (g[0] if g else 1.), 0)
     duck = np.ones(n); sp = J.get('speech', [])
     for f, at in J['voice']:
         x = load(f); r = np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) if (np.abs(x) > .02).any() else .1; add(vo, x * (.17 / r), at); i, j = int((at - .12) * SR), int((at + len(x) / SR + .15) * SR); duck[max(0, i):min(n, j)] = .40
