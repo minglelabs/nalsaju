@@ -6,3 +6,4 @@ out/
 .admin-key
 
 .history-old.bundle
+__pycache__/

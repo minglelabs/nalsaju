@@ -94,11 +94,11 @@ class Critter:
         """open·happy·shut, lid: 0(다 뜸)~1(감음), slant: +면 화난 눈 / -면 처진 눈"""
         for k, L in s.eyesets.items(): s.show(L, k == kind)
         for q, p in s.lids.items():
-            on = kind == 'open' and lid is not None; s.show([p], on); p.rotation_euler = (rad(lerp(-62, 78, lid or 0)), rad(q * slant), 0)
+            on = kind == 'open' and lid is not None; s.show([p], on); p.rotation_euler = (rad(lerp(-62, 78, lid or 0)), rad(-q * slant), 0)
     def mouth(s, kind): [s.show(L, k == kind) for k, L in s.mouths.items()]
     def brow(s, ang=0., dz=0.):
         """ang: +면 화난 눈썹(안쪽이 내려감). None이면 숨김"""
-        for q, p in s.brows.items(): s.show([p], ang is not None); p.rotation_euler = (0, rad(q * (ang or 0)) * 1., 0); p.location.z = p['z0'] + dz
+        for q, p in s.brows.items(): s.show([p], ang is not None); p.rotation_euler = (0, rad(-q * (ang or 0)), 0); p.location.z = p['z0'] + dz
     def arm(s, q, fwd=18., out=24., tw=0.): s.arms[q].rotation_euler = (rad(-fwd), rad(-q * out), rad(tw))
     def look(s, pitch=0., yaw=0., roll=0.): s.neck.rotation_euler = (rad(pitch), rad(roll), rad(yaw))
     def lean(s, x=0., y=0., z=0.): s.bod.rotation_euler = (rad(x), rad(y), rad(z))

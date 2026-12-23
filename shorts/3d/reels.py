@@ -16,7 +16,7 @@ def a_bear(c, t, p):
     for q in (-1, 1): c.arm(q, lerp(22, 30, k), lerp(20, 148, k) + 6 * k * shake(t, 5, q))
     return .020 * k * (p < .5)
 def a_cat(c, t, p):
-    rest(c, t, p); k = back(p / .34, 1.2) if p < 50 else 1.; k = max(0., min(1.06, k)); c.root.rotation_euler.z = rad(152 * k); c.look(4, -62 * k - 4 * math.sin(t * 2), 0); c.eye('open', .40, 8); c.brow(8); c.mouth('flat'); c.x['tail'].rotation_euler = (0, rad(26 * math.sin(t * 5.2)), rad(16 * math.sin(t * 5.2)))
+    rest(c, t, p); k = back(p / .34, 1.2) if p < 50 else 1.; k = max(0., min(1.06, k)); c.root.rotation_euler.z = rad(152 * k); c.look(4, -92 * k - 4 * math.sin(t * 2), 0); c.eye('open', .40, 8); c.brow(8); c.mouth('flat'); c.x['tail'].rotation_euler = (0, rad(26 * math.sin(t * 5.2)), rad(16 * math.sin(t * 5.2)))
 def a_dog(c, t, p):
     rest(c, t, p); b = p < .30; bark = abs(math.sin(p * 21)) if b else 0.; s_ = sstep(.32, .46, p); c.mouth('big' if b and bark > .35 else 'w'); c.brow(lerp(20, -20, s_), .006 * s_); c.eye('open', .14 if b else .20, lerp(14, -20, s_)); c.look(lerp(-10 * bark, 13, s_), 0, lerp(0, 9, s_)); c.root.location.y -= .10 * bark; c.squash(-.05 * bark + .03 * s_); c.root.location.z -= .02 * s_
     for q in (-1, 1): c.arm(q, lerp(26, 72, s_), lerp(26, -22, s_)); c.ears[q].rotation_euler = (0, rad(q * (-26 * bark + 10 * s_)), 0)
@@ -26,7 +26,7 @@ def a_squirrel(c, t, p):
     for q in (-1, 1): c.arm(q, 84 + 5 * shake(t, 12, q), -14)
     c.x['tail'].rotation_euler = (rad(-6 + 3 * shake(t, 12)), rad(20), 0)
 def a_turtle(c, t, p):
-    rest(c, t, p); k = pulse(p, .12, .95, .55) if p < 50 else 0.; c.neck.location.z = lerp(.50, .265, k); c.neck.location.y = lerp(0, .06, k); c.neck.scale = (lerp(1, .80, k),) * 3; c.brow(6); c.eye('open', lerp(.12, .50, k), 6); c.mouth('flat'); c.look(lerp(0, 4, k), 14 * math.sin(t * 3.) * k, 0)
+    rest(c, t, p); k = pulse(p, .12, .95, .55) if p < 50 else 0.; c.neck.location.z = lerp(.50, .36, k); c.neck.location.y = lerp(0, .05, k); c.neck.scale = (lerp(1, .84, k),) * 3; c.brow(6); c.eye('open', lerp(.12, .50, k), 6); c.mouth('flat'); c.look(lerp(0, 4, k), 14 * math.sin(t * 3.) * k, 0)
     for q in (-1, 1): c.arm(q, 20 + 40 * k, 30 - 40 * k); c.arms[q].scale = (lerp(1, .55, k),) * 3
 def a_parrot(c, t, p):
     rest(c, t, p); c.x['jaw'].rotation_euler.x = rad(26 * abs(math.sin(t * 17))); c.look(5 * math.sin(t * 17), 9 * math.sin(t * 5.1), 9 * math.sin(t * 6.3)); c.eye('open', .16, 12); c.brow(15); c.squash(.022 * math.sin(t * 17))
@@ -37,8 +37,8 @@ def a_lion(c, t, p):
     for q in (-1, 1): c.arm(q, 10 - 30 * k, 24 + 34 * k)
     return .042 * k * (p < .55)
 def a_elephant(c, t, p):
-    rest(c, t, p); c.eye('open', .42, 8); c.brow(9); c.mouth('flat'); k = min(1., back(p / .3)) if p < 50 else 1.; c.x['trunk'].rotation_euler = (rad(-34 - 34 * k + 3 * math.sin(t * 3)), 0, rad(5 * math.sin(t * 2.2))); c.look(2, -9, -3)
-    for q in (-1, 1): c.ears[q].rotation_euler.z = rad(q * (12 * math.sin(t * 3.4))); c.arm(q, 34, 8)
+    rest(c, t, p); c.eye('open', .42, 8); c.brow(9); c.mouth('flat'); k = min(1., back(p / .3)) if p < 50 else 1.; c.x['trunk'].rotation_euler = (rad(-20 - 50 * k + 4 * math.sin(t * 3)), 0, rad(-46 * k + 5 * math.sin(t * 2.2))); c.look(-3, 6, 3)
+    for q in (-1, 1): c.ears[q].rotation_euler.z = rad(q * (12 * math.sin(t * 3.4))); c.arm(q, 52, -4)
 def a_hedgehog(c, t, p):
     rest(c, t, p); k = pulse(p, .07, .85, .35); j = 1 + .10 * math.exp(-p * 9) * math.sin(p * 50) if p < 50 else 1; c.x['spikes'].scale = (lerp(.86, 1.24, k) * j,) * 3; c.brow(20, -.010); c.eye('open', .20, 15); c.mouth('frown'); c.squash(-.07 * k * math.exp(-p * 5)); c.look(3, 0, 3 * shake(t, 10) * k)
     for q in (-1, 1): c.arm(q, 44, -6)
@@ -55,7 +55,7 @@ A_ANGRY = [a_bear, a_cat, a_dog, a_squirrel, a_turtle, a_parrot, a_lion, a_eleph
 def dress_angry(C, cb):
     P = C[5]; P.words = []
     for j, (w, x, z) in enumerate((('아니', -.40, .70), ('글쎄', .42, .62), ('내 말은', -.36, .40))): b = text(w, .105, clay('#E5463C', .6, .2, 0.), P.root, (x, -.2, z), .03, .006); b['x'] = x; b['z'] = z; P.words.append(b)
-    m = memo(C[7].x['trunk'], ['3년 전', '그 일'], loc=(0, -.300, -.215), w=.27, h=.22, size=.074); m.rotation_euler = (rad(66), 0, 0); m.location = (0, -.29, -.19); bundle(C[11].hands[1], loc=(.02, -.03, .02)).rotation_euler = (rad(78), rad(-8), rad(8))
+    m = memo(C[7].bod, ['3년 전 그 일'], loc=(0, -.335, .365), w=.56, h=.20, size=.105); m.rotation_euler = (rad(-8), 0, rad(0)); bundle(C[11].hands[1], loc=(.02, -.03, .02)).rotation_euler = (rad(78), rad(-8), rad(8))
 def grid_angry(v):
     R = grid(v, ['태어난 달로 보는', '*화났을 때* 나오는 동물'], ['건들면 곰', '말없이 등 돌림', '짖고 바로 미안', '혼자 부들부들', '등껍질로 쏙', '쉬지 않고 말함', '한 번에 포효', '평생 기억함', '온몸에 가시', '조용히 노려봄', '눈빛이 바뀜', '뒤뚱뒤뚱 가출'], A_ANGRY, dress=dress_angry); up = R['update']; W = R['cast'][10]; d, e = R['cab'].lights[10]; W.glowk = 0.
     def update(t): up(t); d.energy *= 1 - .88 * W.glowk; d.color = tuple(lerp(a, b, W.glowk) for a, b in zip(hx('#FFE9CF'), hx('#5B7BFF')))

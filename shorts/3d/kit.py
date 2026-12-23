@@ -130,7 +130,7 @@ def plate(name, outlines, depth, mat, parent=None, loc=(0, 0, 0), bev=.01, rot_=
 _font = {}
 def text(body, size, mat, parent=None, loc=(0, 0, 0), depth=.02, bev=.004, font=JUA, align='CENTER', maxw=None, rot_=(90, 0, 0), space=1., line=.95, off=0.):
     """입체 글자. 세로 가운데 정렬, maxw를 넘으면 줄인다"""
-    c = bpy.data.curves.new('tx', 'FONT'); f = _font.get(font) or bpy.data.fonts.load(font); _font[font] = f; c.font = f; c.body = body; c.size = size; c.align_x = align; c.align_y = 'CENTER'; c.space_character = space; c.space_line = line; c.extrude = depth / 2; c.bevel_depth = bev; c.bevel_resolution = 2; c.offset = off
+    c = bpy.data.curves.new('tx', 'FONT'); f = _font.get(font) or bpy.data.fonts.load(font); _font[font] = f; c.font = f; c.body = body; c.size = size; c.align_x = align; c.align_y = 'CENTER'; c.space_character = space; c.space_line = line; c.extrude = depth / 2; c.bevel_depth = bev; c.bevel_resolution = 2; c.offset = off - bev
     if mat: c.materials.append(mat)
     o = link(bpy.data.objects.new('tx_' + body[:8], c), parent); o.location = loc; o.rotation_euler = [rad(r) for r in rot_]
     if maxw: bpy.context.view_layer.update(); w = o.dimensions.x; k = min(1, maxw / w) if w else 1; c.size *= k; o['fit'] = k

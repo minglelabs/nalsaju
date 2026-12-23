@@ -8,6 +8,15 @@ def back(x, s=1.9): x = clamp(x) - 1; return 1 + (s + 1) * x ** 3 + s * x * x   
 def pulse(p, up=.10, hold=.5, down=.25): return ease(p / up) if p < up else 1. if p < up + hold else 1 - sstep(0, down, p - up - hold)
 def shake(t, hz=9., seed=0): return math.sin(t * hz * 6.283 + seed * 1.7) * .6 + math.sin(t * hz * 1.7 * 6.283 + seed * 3.1) * .4
 
+@memo
+def ink_(c):
+    """글자용: 번들거림 없이 색이 또렷한 재질"""
+    s = Sh('ink'); return s.done(s('BsdfPrincipled', {'Base Color': C_(c), 'Roughness': .75, 'Specular IOR Level': .15}))
+@memo
+def dots(c, d, scale=1.6, r=.17):
+    """물방울 벽지"""
+    s = Sh('dots'); p = s('Mapping', {0: s.obj(), 3: (scale,) * 3}, vector_type='POINT').outputs[0]; q = s('SeparateXYZ', {0: p}); f = lambda k, o: s.math('SUBTRACT', s.math('FRACT', s.math('ADD', q.outputs[k], o)), .5); e = lambda o: s.math('SQRT', s.math('ADD', s.math('MULTIPLY', f(0, o), f(0, o)), s.math('MULTIPLY', f(2, o), f(2, o)))); m = s.math('MINIMUM', e(0.), e(.5)); return s.done(s('BsdfPrincipled', {'Base Color': s.mix(s.ramp(m, (r - .01, 1.), (r + .01, 0.)), C_(c), C_(d)), 'Roughness': .9, 'Specular IOR Level': .1}))
+
 class Sign:
     """앞면은 제목, 뒤집으면 안내 문구. *별표* 안은 강조색"""
     def __init__(s, front, backs, w, h, board, ink, hot, loc, parent=None, depth=.09, size=.30, bsize=None, mat=clay, rim=None):
@@ -21,15 +30,15 @@ class Sign:
     def rich(s, ln, size, ink, hot, parent, z, maxw):
         parts = [(q, i % 2) for i, q in enumerate(ln.split('*')) if q]; objs = []; x = 0
         for q, h in parts:
-            lead = len(q) - len(q.lstrip()); trail = len(q) - len(q.rstrip()); o = text(q.strip(), size, clay(hot if h else ink, .5, .25, 0.), parent, (0, -.012, z), .045, .007, align='LEFT'); x += lead * size * .27; o.location.x = x; x += width(o) + trail * size * .27; objs.append(o)
+            lead = len(q) - len(q.lstrip()); trail = len(q) - len(q.rstrip()); o = text(q.strip(), size, ink_(hot if h else ink), parent, (0, -.012, z), .050, .008, align='LEFT'); x += lead * size * .27; o.location.x = x; x += width(o) + trail * size * .27 + size * .035; objs.append(o)
         k = min(1., maxw / x)
         for o in objs: o.location.x = (o.location.x - x / 2) * k; o.scale = (k, k, k)
     def flip(s, deg): s.n.rotation_euler.x = rad(deg)
 
 class Cabinet:
     """3칸×4줄 진열장. cell(i)는 i번째 칸의 바닥 가운데 좌표"""
-    cw, ch, ph, dp = 1.12, 1.0, .215, .80
-    def __init__(s, frame, insides, labels, ink, badge=None, bink='#FFFFFF', plate_c='#FFFFFF', mat=clay, imat=clay, tags=None, light='#FFE9CF', lk=1., cols=3, rows=4, lsize=.128, pmat=None):
+    cw, ch, ph, dp = 1.12, 1.0, .245, .80
+    def __init__(s, frame, insides, labels, ink, badge=None, bink='#FFFFFF', plate_c='#FFFFFF', mat=clay, imat=clay, tags=None, light='#FFE9CF', lk=1., cols=3, rows=4, lsize=.158, pmat=None):
         s.cols, s.rows = cols, rows; s.root = node('cab'); W, H = cols * s.cw, rows * s.ch; s.W, s.H = W, H; holes = []; s.lights = []; s.plates = []
         for i in range(cols * rows): x, z = s.cell(i); holes.append([(x + a, z + s.ph + (s.ch - s.ph - .035) / 2 + b) for a, b in rrect(s.cw - .07, s.ch - s.ph - .035, .10)])
         fr = mat(frame); plate('front', [[(a, b + H / 2) for a, b in rrect(W + .14, H + .16, .16)]] + holes, .09, fr, s.root, (0, -s.dp / 2, 0), bev=.018, seg=4); box('back', (W + .12, .04, H + .14), fr, s.root, (0, s.dp / 2 + .03, H / 2), 0); plate('shell', [[(a, b + H / 2) for a, b in rrect(W + .14, H + .16, .16)], [(a, b + H / 2) for a, b in rrect(W + .06, H + .08, .12)]], s.dp, fr, s.root, (0, 0, 0), bev=.01)
@@ -37,9 +46,9 @@ class Cabinet:
             x, z = s.cell(i); c = insides[i % len(insides)]; m = imat(c); hz = z + s.ph + (s.ch - s.ph - .035) / 2; o = rrect(s.cw - .03, s.ch - s.ph, .115); n = rrect(s.cw - .066, s.ch - s.ph - .036, .10); plate('liner', [[(a + x, b + hz) for a, b in o], [(a + x, b + hz) for a, b in n]], s.dp - .05, m, s.root, (0, .01, 0), bev=.004); plate('wall', [[(a + x, b + hz) for a, b in o]], .03, m, s.root, (0, s.dp / 2 - .01, 0), bev=.004)
             L = area((x, -s.dp / 2 + .10, z + s.ch - .055), (x, .12, z + .30), .62, 5.2 * lk, light, s.root, size_y=.12); s.lights.append((L.data, 5.2 * lk))
             if labels:
-                p = node('plate', s.root, (x, -s.dp / 2 - .055, z + .112)); s.plates.append(p); plate('pl', [rrect(s.cw - .13, s.ph - .045, .055)], .045, (pmat or paper)(plate_c), p, bev=.012); text(labels[i], lsize, clay(ink, .6, .2, 0.), p, (0, -.030, 0), .020, .003, maxw=s.cw - .21)
+                p = node('plate', s.root, (x, -s.dp / 2 - .055, z + .128)); s.plates.append(p); plate('pl', [rrect(s.cw - .10, s.ph - .035, .060)], .045, (pmat or paper)(plate_c), p, bev=.012); text(labels[i], lsize, ink_(ink), p, (0, -.030, -.004), .014, .0015, maxw=s.cw - .17)
             if badge:
-                b = node('badge', s.root, (x - s.cw / 2 + .175, -s.dp / 2 - .060, z + s.ch - .150)); r_ = .118; plate('bg', [[(r_ * math.cos(a), r_ * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]], .04, clay(badge, .5, .3), b, bev=.012); text(tags[i] if tags else '%d월' % (i + 1), .118, clay(bink, .6, .2, 0.), b, (0, -.026, 0), .016, .002, maxw=.19)
+                b = node('badge', s.root, (x - s.cw / 2 + .165, -s.dp / 2 - .060, z + s.ch - .140)); r_ = .132; plate('bg', [[(r_ * math.cos(a), r_ * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]], .04, clay(badge, .5, .3), b, bev=.012); text(tags[i] if tags else '%d월' % (i + 1), .142, ink_(bink), b, (0, -.026, -.003), .012, .0012, maxw=.215)
     def cell(s, i): c, r = i % s.cols, i // s.cols; return (c - (s.cols - 1) / 2) * s.cw, (s.rows - 1 - r) * s.ch
     def light(s, active=None, k=1.):
         """active 칸만 밝게(k: 0이면 모두 같은 밝기)"""
