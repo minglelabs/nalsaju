@@ -7,6 +7,8 @@
 | `engine/` | 만세력·사주 엔진 (`saju.mjs`), 자체 검증 (`verify.mjs`) |
 | `report/` | AI 리포트 생성기 (`generate.mjs`), 출력 스키마, HTML 렌더러 |
 | `shorts/` | 쇼츠 제작기 (`make.mjs`), 화면 템플릿, 대본 (`scripts/*.json`) |
+| `shorts/2d/` | 지금 쓰는 릴스 제작기: 코드로 그린 캐릭터 인스타툰, 음악·효과음 합성, 검수·예약 도구 |
+| `shorts/3d/` | 블렌더로 만드는 3D 릴스 (비교용) |
 | `web/` | 랜딩페이지 (정적). `saju.js`는 엔진 번들 |
 | `samples/` | 샘플 리포트 |
 | `out/` | 생성물 (영상·리포트). git 제외 |
