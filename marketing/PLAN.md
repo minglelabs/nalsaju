@@ -324,3 +324,16 @@
   - 1/1 digit-2027 / tier-burst · 1/2 chat-change / words-need · 1/3 tier-reply
 - 판정(12/28쯤): 형식별 조회·공유·댓글과 `npm run funnel`의 ig 방문을 비교. 이긴 형식 1~2개로 목록의 나머지를 만들고, 진 형식은 남은 예약을 바꾼다.
 - 예약 요령: 다른 세션이 같은 크롬을 쓰면 'Tab not in group'이 난다. 매번 select_browser 뒤 한 편씩 묶어 보내고 실패하면 다시. 시간 칸은 execCommand('insertText')로도 입력된다.
+
+### 12/24 — 예약 릴스 21편을 새로 그린 2D 인스타툰으로 모두 교체, 3D 비교편 1편 추가
+- 사용자: "blender 써도 되니까 훨씬 잘 만들어서 예약해줄래?", "3D말고 2D는 너가 잘 못하나?" → 옛 릴스가 약했던 건 2D라서가 아니라 글자 표에 이모지만 붙였기 때문. 같은 릴스(화났을 때 나오는 동물)를 2D와 3D로 만들어 비교했다.
+- 2D 도구 `shorts/2d`(주력): 캐릭터·소품을 코드로 그리고 장면마다 움직인다. 음악·효과음도 직접 합성. 블렌더 없이 한 편 30~46초, 3편 동시. `node shorts/2d/make2d.mjs <id>` → out/2d/. 목소리는 `shorts/3d/voice.mjs`가 out/3d/voice.json에 모은다.
+- 고정 출연: 1월부터 곰·고양이·강아지·다람쥐·거북이·앵무새·사자·코끼리·고슴도치·뱀·늑대·펭귄, 진행자는 빨간 목도리 양.
+- 3D 도구 `shorts/3d`(블렌더): 14초 한 편에 168장, 장당 3~6초에 블렌더 자리 대기까지 든다. 블렌더는 맥 전체에서 한 번에 1개라 `b.sh`로만 돌린다.
+- 예약(12:30 / 20:30, 모두 새 영상. 옛 예약 21개는 삭제):
+  - 12/24 grid-party / tier-cut · 12/25 slot-person / chat-what · 12/26 cal-scary / grid-angry · 12/27 digit-weak / words-2027 · 12/28 tier-fine / zodiac-month
+  - 12/29 chat-late / slot-2027 · 12/30 grid-past / cal-kind · 12/31 grid-item / slot-word · 1/1 digit-2027 / tier-burst · 1/2 chat-change / words-need · 1/3 tier-reply / **grid-angry-3d**
+- 판정(12/28쯤): 형식별 조회·공유·댓글과 `npm run -s funnel`의 ig 방문. tier 형식은 12/26에 먼저 본다. 3D를 더 만들지는 1/3 3D편과 12/26 2D편의 조회·공유로 정한다.
+- 예약 요령: `shorts/2d/up.sh`로 9.3MB 이하 사본을 만들어 한 번에 한 편씩 올린다(크롬 업로드 도구 한도 10.4MB). 화면 조작은 `shorts/2d/ig-schedule.js`. **예약이 끝나면 목록을 새로 불러와 표지 없는 칸을 센다** — 12/25 12:30 편은 예약은 됐는데 표지가 깨져 있어 다시 올렸다.
+- 연도 발음: '이천이십칠년'으로 적어 녹음하면 '이천십칠년'과 헷갈리게 나올 때가 있다. 대본에 '이천 이십 칠 년'처럼 띄어 적고, 목소리 파일만 `shorts/2d/say.mjs`(두 속도 받아쓰기)와 `yearscore.py`로 본다. 행운 아이템 편은 이 때문에 다시 녹음했다.
+- 12/18~24 한국 방문 2명(그중 ig 1명은 사용자 시험), 무료 결과 0, 결제 0. 지금까지 실고객 매출 0원.
