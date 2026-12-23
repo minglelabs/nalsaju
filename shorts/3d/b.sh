@@ -1,3 +1,4 @@
 #!/bin/sh
 # 블렌더로 파이썬 파일 실행(잡음 로그 제거): b.sh 파일.py 인자...
-f=$1; shift; exec nice -n 5 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P "$(dirname "$0")/$f" -- "$@" 2>&1 | grep -vE "Deprecat|use_nodes|^$|^Fra:|Blender quit|^Blender 5|\| Saved"
+# 이 맥은 모든 프로젝트를 합쳐 블렌더를 최대 2개만 돌린다. blender-slot이 자리가 날 때까지 기다렸다가 실행한다. 블렌더를 직접 부르지 말 것.
+f=$1; shift; exec nice -n 5 /Users/nam/.local/bin/blender-slot -b --factory-startup -P "$(dirname "$0")/$f" -- "$@" 2>&1 | grep -vE "Deprecat|use_nodes|^$|^Fra:|Blender quit|^Blender 5|\| Saved"
