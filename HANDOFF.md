@@ -25,6 +25,7 @@
 - 배포: `npx wrangler deploy`(반영까지 약 20초). 로컬: `npx wrangler dev --port 8791`.
 - 통계: `npm run -s funnel`. 테스트 방문은 `?ref=qa`로.
 - 릴스 만들기(2D, 주력): 대본은 `shorts/mix-scripts.mjs`, 그림은 `shorts/2d/r-*.js`. `GEMINI_KEY_FILE=<Gemini 키가 든 .env 파일> node shorts/3d/voice.mjs`(목소리) → `node shorts/2d/make2d.mjs <id들>`(영상, 한 편 1분 안쪽) → `ov.sh`(눈 검수) · `listen.mjs`(소리 검수) → `up.sh`(업로드 사본). 결과는 `out/2d/`, 캡션은 `out/rank/<id>.txt`. 첫 장면이 썸네일, 큰 글자, CTA는 '여러분' 한 문장.
+- 워크트리에서 릴스를 만들 때는 생성물 폴더를 이어 준다: `ln -s ~/nalsaju/out out && ln -s ~/nalsaju/node_modules node_modules`(글꼴·목소리·영상이 모두 `out/`에 있다).
 - 인스타 예약: instagram.com/scheduled_content에서 `shorts/2d/ig-schedule.js` 순서대로 한 편씩. AI 라벨과 Facebook 공유는 끈다. 끝나면 목록을 새로 불러와 표지 없는 칸이 없는지 센다.
 - 키는 이 컴퓨터에만 있다: `.dev.vars`, `.admin-key`(커밋 금지), Gemini 키, wrangler 로그인, 인스타 로그인된 Chrome. 클라우드 환경에서는 배포·릴스 렌더·인스타 업로드가 안 된다.
 
