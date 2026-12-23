@@ -1,0 +1,3 @@
+#!/bin/sh
+# 블렌더로 파이썬 파일 실행(잡음 로그 제거): b.sh 파일.py 인자...
+f=$1; shift; exec nice -n 5 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P "$(dirname "$0")/$f" -- "$@" 2>&1 | grep -vE "Deprecat|use_nodes|^$|^Fra:|Blender quit|^Blender 5|\| Saved"
