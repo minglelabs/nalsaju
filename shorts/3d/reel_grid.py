@@ -7,12 +7,12 @@ def timeline(v, n=12, beat=BEAT, lead=None):
     """목소리 길이(v: say, close)에 맞춘 시간표"""
     T0 = round(max(v['say'] + .22, 2.0) * FPS) / FPS; T1 = T0 + n * beat; close = T1 + .42; total = close + v['close'] + 1.0; return dict(T0=T0, T1=T1, beat=beat, close=close, total=total, n=n)
 
-def grid(v, title, labels, acts, names=W12, frame='#F6EEFF', wall='#C9AEF2', dot='#D6C1F7', ink='#1C0F33', hot='#6A14D1', insides=INS, tags=None, cta=CTA, look=None, dress=None, scale=.88, sink=-.02, sign=None, cab=None, lights=None, wide=None, badge=None):
+def grid(v, title, labels, acts, names=W12, frame='#F6EEFF', wall='#C9AEF2', dot='#D6C1F7', ink='#1C0F33', hot='#6A14D1', insides=INS, tags=None, cta=CTA, look=None, dress=None, scale=.81, sink=-.02, sign=None, cab=None, lights=None, wide=None, badge=None):
     T = timeline(v); cb = Cabinet(frame, insides, labels, ink, badge or hot, tags=tags, **(cab or {})); C = []
     for i, nm in enumerate(names): x, z = cb.cell(i); c = getattr(cast, nm)(parent=cb.root, loc=(x, .04, z + sink), scale=scale); c.home = (x, .04, z + sink); c.i = i; C.append(c); [c.show([o], False) for o in c.feet.values()]
     if dress: dress(C, cb)
     sg = Sign(title, cta, 3.40, .98, **{**dict(board='#FFFFFF', ink=ink, hot=hot, loc=(0, -.42, cb.H + .64), size=.46, bsize=.40), **(sign or {})}); top = cb.H + .64 + .49; sh = cast.sheep(loc=(0, -.16, top - .50), scale=.80); sh.i = 0; hoof = [orb('hoof', (.075, .060, .050), clay('#F6D3B4'), None, (q * .30, -.47, top + .012)) for q in (-1, 1)]
-    for q in (-1, 1): box('post', (.07, .07, .36), clay(hot), cb.root, (q * 1.25, -.36, cb.H + .12), .02)
+    for q in (-1, 1): box('post', (.07, .07, .30), clay(hot), cb.root, (q * 1.25, -.30, cb.H + .24), .02)
     box('wall', (40, .2, 40), dots(wall, dot), None, (0, 2.6, 8), 0); box('floor', (40, 30, .2), clay(wall, .45, .3), None, (0, -9., -.20), 0); box('plinth', (cb.W + .34, 1.1, .14), clay(hot), cb.root, (0, 0, -.13), .03)
     (lights or std_lights)(cb); cam = camera(70, 2.2); ws = wide or dict(w=3.84, tz=2.52, up=.55)
     def view(w, x, z, up): d = (w / 2) / math.tan(math.atan(12 / 70)); return A(x, -d - .40, z + up), A(x, -.35, z), d
