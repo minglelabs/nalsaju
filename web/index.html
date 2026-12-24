@@ -189,7 +189,7 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
   <div class="card" id="rk"></div>
   <div class="card rk-cta" id="rk-cta" role="button" tabindex="0">
     <span>내 사주로 새로 쓰는 2027 리포트</span>
-    <b>2027년, 사람 때문에 웃을 달과<br>조심할 달은 언제일까?</b>
+    <b id="rk-cta-t">2027년, 돈이 들어오기 쉬운 달과<br>새기 쉬운 달은 언제일까?</b>
     <p>고민 하나 적으면 맨 먼저 답해 드려요. 예: "이 사람이랑 계속 가도 될까요?"</p>
     <em>990원으로 열어 보기 →</em>
   </div>
@@ -315,6 +315,7 @@ const REF = (() => {
   const q = new URLSearchParams(location.search).get('ref');
   try { if (q && !localStorage.getItem('ref')) localStorage.setItem('ref', q); return localStorage.getItem('ref') || q || ''; } catch { return q || ''; }
 })();
+const FROM = RankMe.topic(new URLSearchParams(location.search).get('t')); // 친구가 보낸 순위 주제
 const EL_COLOR = { 목: '#2F9E63', 화: '#D9483B', 토: '#B98A1F', 금: '#7C8799', 수: '#2B5BB5' };
 const TONE = { 기회: ['#1F8F5F', '#E7F6EE'], 평온: ['#5B6478', '#EEF0F4'], 주의: ['#C2410C', '#FDEDE3'] };
 // 사주를 모르는 사람 기준의 쉬운 말
@@ -353,7 +354,7 @@ $('time').addEventListener('input', () => { $('notime').checked = !$('time').val
 if (/^(ig|th|dm|rank|card)$/.test(new URLSearchParams(location.search).get('ref') || '')) {
   document.querySelector('.eyebrow').textContent = '생일만 넣으면 바로 나와요';
   document.querySelector('.hero h1').innerHTML = '나는 <em>몇 위</em>일까?';
-  document.querySelector('.hero p').innerHTML = '잠수 · 손절 · 이별 · 서운함까지 17가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
+  document.querySelector('.hero p').innerHTML = FROM ? `‘${FROM.name}’ 순위부터 보여 드려요<br>내 생일도, 친구 생일도 넣어 보세요` : '돈복 · 손절 · 화 · 서운함까지 18가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
   $('go').textContent = '내 순위 무료로 보기';
   $('form').after($('hero-links'));
   $('concern').placeholder = '예: 이 사람이랑 계속 가도 될까요? 2027년에 연애운은 언제 와요?';
@@ -418,7 +419,9 @@ $('form').addEventListener('submit', (e) => {
   renderShare(s, $('name').value.trim(), title);
   $('result').style.display = 'block';
   $('rk-title').textContent = `${$('name').value.trim() ? name + '님' : '내'} 성격 순위`;
-  RankMe.render($('rk'), s.pillars.day.hanja, /^(ig|th|dm)$/.test(REF) ? ['ghost', 'cut', 'fine', 'reply', 'burst'] : []);
+  RankMe.render($('rk'), s.pillars.day.hanja, [...(FROM ? [FROM.id] : []), ...(/^(ig|th|dm)$/.test(REF) ? RankMe.live() : [])]);
+  const money = RankMe.of(s.pillars.day.hanja).find((r) => r.id === 'money27').rank;
+  $('rk-cta-t').innerHTML = `2027년 돈복 ${money}위,<br>돈이 ${money <= 28 ? '들어오기' : '새기'} 쉬운 달은 언제일까?`;
   window.Track?.ev('calc');
   loadReading(s, lastInput.gender, $('name').value.trim());
   $('rk-title').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -12,7 +12,8 @@ export const ReportSchema = z.object({
   keywords: z.array(z.string()).describe('2027년 키워드 정확히 3개. 각 2~6자'),
   summary: z.array(z.string()).describe('총평 3문단. 문단당 2~4문장'),
   nature: z.array(z.string()).describe('타고난 기질 2문단. 일간과 오행 분포를 근거로'),
-  wealth: scored,
+  // 무료 화면이 '돈이 들어오기/새기 쉬운 달'을 알려 준다고 안내하므로 꼭 들어가야 한다
+  wealth: scored.extend({ text: z.string().describe('3~5문장. 사주 근거를 한 번은 언급. 돈이 들어오기 쉬운 달과 새기 쉬운 달을 각각 하나 이상 "○월"로 꼭 짚음') }),
   career: scored,
   love: scored,
   health: scored,

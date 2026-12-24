@@ -10,7 +10,7 @@ function tier(o) {
   const B = o.beat || 2.5; return { beat: B, n: 4, bgm: o.bgm || 'bouncy', snd: o.rows.map((r) => r.snd), extra: (T) => [[T.T1 + .75, 'type'], [T.T1 + 1.1, 'type'], [T.T1 + 1.4, 'tap'], [T.T1 + 1.62, 'ding'], ...(o.hsnd || [])], draw(t, T) {
     const u = (t - T.T0) / B, i = Math.floor(u), q = on2(t);
     if (u < 0) { bg(o.bg, o.dot, 'dots'); o.hero(q, t); slot(660, t, 1, T.T0); title(o.title, t, { z: [124, 104], y: [318, 474] }); }
-    else if (i >= 4) { const p = t - T.T1; bg(VIO, '#8A5AF5', 'dots'); phoneUI(q, on2(p)); title(['여러분은 *몇 위*일까요?', '*프로필 링크*에서 무료 확인'], t, { z: [112, 104], k: back(p / .22, 2) }); }
+    else if (i >= 4) { const p = t - T.T1; bg(VIO, '#8A5AF5', 'dots'); (o.ui || phoneUI)(q, on2(p)); title(['여러분은 *몇 위*일까요?', '*프로필 링크*에서 무료 확인'], t, { z: [112, 104], k: back(p / .22, 2) }); }
     else { const p = t - T.T0 - i * B, R_ = o.rows[i], k = back((p + .06) / .17, 2.3); g.save(); play(R_, i)(on2(p), t); g.restore(); g.save(); g.translate(540, 292); g.scale(k, k); g.font = `80px ${JUA}`; const w = g.measureText(R_.r).width + 100; S(rr(-w / 2, -58, w, 116, 56), { f: VIO, w: 10, sh: 0 }); tx(R_.r, 0, 0, 80, { f: YEL, st: null }); g.restore(); R_.l.forEach((s, j) => tx(s, 540, 428 + j * 132, 122, { mw: 970, sw: .22, sh: 'rgba(42,26,24,.22)', k: back((p + .02 - j * .07) / .17, 2) })); }
   } };
 }

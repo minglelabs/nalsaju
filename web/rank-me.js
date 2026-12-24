@@ -29,7 +29,7 @@
     { id: 'noret', icon: '🚪', name: '헤어지면 안 돌아옴', stem: [7, 3, 6, 2, 5, 1, 10, 9, 8, 4], branch: [9, 5, 1, 4, 8, 6, 2, 3, 10, 12, 11, 7],
       say: ['끝났다고 정하면 번호부터 지워요', '한 번은 흔들려도 돌아가진 않아요', '술 마신 밤엔 프사를 한 번 봐요', '결국 다시 만나 본 적 있어요'] },
     { id: 'grudge', icon: '📝', name: '서운한 거 안 잊음', stem: [4, 9, 2, 8, 6, 10, 5, 7, 3, 1], branch: [3, 10, 6, 4, 9, 2, 1, 11, 7, 12, 8, 5],
-      say: ['말투와 날짜까지 다 기억해요', '정리는 했는데 기억은 남아요', '사과만 받으면 깨끗이 잊어요', '자고 일어나면 리셋돼요'] },
+      say: ['말투와 날짜까지 다 기억해요', '용서는 했는데 기억은 남아요', '사과만 받으면 깨끗이 잊어요', '자고 일어나면 리셋돼요'] },
     { id: 'burst', icon: '💥', name: '참다가 한 번에 터짐', stem: [5, 10, 3, 7, 9, 4, 8, 6, 1, 2], branch: [6, 7, 4, 10, 2, 3, 1, 5, 9, 11, 12, 8],
       say: ['열 번 참고 한 번에 다 말해요', '터지기 전에 유난히 조용해져요', '그때그때 조금씩 말하는 편이에요', '참지 않고 바로 말해서 터질 일이 없어요'] },
     { id: 'word', icon: '🙂', name: '그 말 들으면 정 떨어짐', stem: [6, 3, 8, 4, 2, 9, 10, 7, 1, 5], branch: [10, 6, 9, 3, 8, 12, 4, 2, 11, 7, 5, 1],
@@ -38,7 +38,15 @@
       say: ['맛있는 거 하나면 바로 풀려요', '먼저 말 걸어 주면 금방 풀려요', '사과는 받아도 시간이 좀 걸려요', '말보다 달라진 행동을 봐야 풀려요'] },
     { id: 'worry', icon: '📱', name: '연락 안 되면 불안', stem: [3, 8, 2, 10, 6, 5, 9, 1, 7, 4], branch: [5, 9, 11, 2, 4, 10, 1, 7, 12, 8, 3, 6],
       say: ['답장이 늦으면 최악부터 떠올라요', '괜찮은 척해도 폰을 자꾸 봐요', '바쁘겠지 하고 한 시간은 버텨요', '연락 안 된 줄도 모르고 지나가요'] },
+    // 돈복만 해마다 바뀐다: 2027년(丁未) 두 글자가 태어난 날 두 글자에게 재물·합이면 높고 충·형·해면 낮다
+    { id: 'money27', icon: '💰', name: '2027년 돈복 많음', stem: [8, 7, 3, 5, 2, 1, 6, 4, 10, 9], branch: [3, 1, 9, 10, 7, 8, 12, 6, 5, 4, 2, 11],
+      say: ['돈이 제 발로 걸어 들어오기 쉬운 해예요', '일한 만큼 차곡차곡 쌓이기 쉬운 해예요', '월급이 통장을 스치고 지나가기 쉬운 해예요', '안 쓰는 게 버는 거인 해예요'] },
   ];
+  // 릴스가 나가는 시각(한국 시간)과 그 영상이 말하는 순위. 인스타에서 온 사람에게 방금 나간 영상의 순위부터 보여 준다.
+  const AIR = [['ghost', '2026-12-23T12:30'], ['cut', '2026-12-24T20:30'], ['anger', '2026-12-26T12:30'], ['money27', '2026-12-26T22:00'],
+    ['anger', '2026-12-27T22:00'], ['fine', '2026-12-28T12:30'], ['grudge', '2026-12-28T22:00'], ['give', '2026-12-30T20:30'],
+    ['burst', '2027-01-01T20:30'], ['reply', '2027-01-03T12:30'], ['anger', '2027-01-03T20:30']];
+  const live = (now = Date.now()) => [...new Set(AIR.filter(([, at]) => Date.parse(`${at}:00+09:00`) <= now).map(([id]) => id).reverse())];
   const days = Array.from({ length: 60 }, (_, i) => STEMS[i % 10] + BRANCHES[i % 12]);
   const score = (t, d) => t.stem[STEMS.indexOf(d[0])] * 1.2 + t.branch[BRANCHES.indexOf(d[1])];
   const tables = TOPICS.map((t) => [...days].sort((a, b) => score(t, b) - score(t, a) || days.indexOf(a) - days.indexOf(b)));
@@ -48,24 +56,28 @@
       return { id: t.id, icon: t.icon, name: t.name, rank, say: t.say[rank <= 10 ? 0 : rank <= 28 ? 1 : rank <= 46 ? 2 : 3] };
     }).sort((a, b) => a.rank - b.rank);
   }
-  // pin: 지금 릴스로 나가는 주제. 영상에서 본 순위가 접힌 목록에 숨지 않게 맨 위에 둔다.
+  // pin: 영상이나 친구 메시지에서 보고 온 주제. 접힌 목록에 숨지 않게 맨 위에 둔다(최근 4개까지).
   function render(el, dayHanja, pin = []) {
-    const all = of(dayHanja), pinned = pin.map((id) => all.find((r) => r.id === id)).filter(Boolean);
-    const list = [...pinned, ...all.filter((r) => !pinned.includes(r))], open = pinned.length + 3, best = all[0];
+    const all = of(dayHanja), best = all[0], money = all.find((r) => r.id === 'money27');
+    const pins = pin.map((id) => all.find((r) => r.id === id)).filter(Boolean);
+    const first = pins.length ? [...[...new Set(pins)].filter((r) => r !== money).slice(0, 4), best] : all.slice(0, 3);
+    // 2027년 돈복은 바로 아래 2027 리포트 안내로 이어지게 펼친 목록 끝에 둔다. 보고 온 주제가 돈복이면 맨 앞.
+    const open = [...new Set((pins[0] || best) === money ? [money, ...first] : [...first.filter((r) => r !== money), money])];
+    const rest = all.filter((r) => !open.includes(r));
     const row = (r) => `<div class="rk${r === best ? ' top' : ''}"><div class="rk-h"><span>${r.icon} ${r.name}</span><b>${r.rank}위<small>/60</small></b></div>
       <div class="rk-bar"><i style="width:${Math.round((61 - r.rank) / 60 * 100)}%"></i></div><p>${r.say}</p></div>`;
-    el.innerHTML = list.slice(0, open).map(row).join('')
-      + `<details class="rk-more"><summary>나머지 순위 ${list.length - open}개 더 보기</summary>${list.slice(open).map(row).join('')}</details>`
+    el.innerHTML = open.map(row).join('')
+      + `<details class="rk-more"><summary>나머지 순위 ${rest.length}개 더 보기</summary>${rest.map(row).join('')}</details>`
       + `<button type="button" class="me-share" id="rk-share">내 순위 친구한테 보내기</button>
-      <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요.</p>`;
+      <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요. 돈복은 2027년의 두 글자와 태어난 날의 두 글자를 맞춰 본 거예요.</p>`;
     const btn = el.querySelector('#rk-share');
     btn.onclick = async () => {
       const text = `나 ‘${best.name}’ 생일 60가지 중 ${best.rank}위래 ${best.icon} 너는 몇 위야?`;
-      const url = 'https://saju.minglelabs.app/?ref=rank';
+      const url = `https://saju.minglelabs.app/?ref=rank&t=${best.id}`; // 받은 친구에게 같은 순위부터 보여 준다
       window.Track?.ev('share', 'rank');
       try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
       try { await navigator.clipboard.writeText(`${text}\n${url}`); btn.textContent = '복사했어요. 카톡에 붙여 넣어 주세요'; } catch { btn.textContent = '이 화면을 캡처해서 보내 주세요'; }
     };
   }
-  window.RankMe = { of, render, days };
+  window.RankMe = { of, live, render, days, topic: (id) => TOPICS.find((t) => t.id === id) };
 })();
