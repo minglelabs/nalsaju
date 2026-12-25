@@ -14,7 +14,7 @@ const get = async (path) => {
   return r.json();
 };
 
-const COLS = [['view', '방문'], ['seo_go', '생일입력'], ['calc', '무료결과'], ['buy_seen', '가격봄'], ['buy_click', '결제클릭'], ['checkout', '결제창'], ['paid', '결제완료'], ['pay_fail', '결제실패'], ['share', '공유']];
+const COLS = [['view', '방문'], ['seo_go', '생일입력'], ['calc', '무료결과'], ['jump', '순위로'], ['buy_seen', '가격봄'], ['buy_click', '결제클릭'], ['checkout', '결제창'], ['paid', '결제완료'], ['pay_fail', '결제실패'], ['share', '공유']];
 const NAMES = { all: '전체', single: '나', couple: '둘', family: '가족', pet: '반려동물', kid: '우리아이', seo: '띠별 검색', unknown: '모름', direct: '직접', browser: '일반 브라우저', m: '휴대폰', d: 'PC' };
 const width = (s) => [...String(s)].reduce((w, ch) => w + (/[ᄀ-ᇿ가-힯　-〿＀-￯]/.test(ch) ? 2 : 1), 0);
 const pad = (s, n, right) => { const g = ' '.repeat(Math.max(0, n - width(s))); return right ? g + s : s + g; };

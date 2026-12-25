@@ -291,7 +291,7 @@ async function stats(request, env) {
 // 이용 통계: 어느 단계까지 왔는지 한 줄씩 적는다 (web/track.js가 보낸다).
 // 이름·생년월일·이메일 같은 입력값과 IP는 받지도 저장하지도 않는다. 1년 지난 줄은 지운다.
 const EV_PAGES = new Set(['single', 'couple', 'family', 'pet', 'kid', 'seo', 'unknown']);
-const EV_STEPS = ['view', 'calc', 'teaser', 'buy_seen', 'buy_click', 'checkout', 'paid', 'pay_err', 'pay_fail', 'share', 'sample', 'reading', 'seo_go'];
+const EV_STEPS = ['view', 'calc', 'teaser', 'buy_seen', 'buy_click', 'checkout', 'paid', 'pay_err', 'pay_fail', 'share', 'sample', 'reading', 'seo_go', 'jump'];
 const EV_APPS = new Set(['', 'ig', 'threads', 'fb', 'kakao', 'naver', 'line', 'yt']);
 const kstDay = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
 

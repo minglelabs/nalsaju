@@ -71,13 +71,15 @@
       + `<button type="button" class="me-share" id="rk-share">내 순위 친구한테 보내기</button>
       <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요. 돈복은 2027년의 두 글자와 태어난 날의 두 글자를 맞춰 본 거예요.</p>`;
     const btn = el.querySelector('#rk-share');
-    btn.onclick = async () => {
-      const text = `나 ‘${best.name}’ 생일 60가지 중 ${best.rank}위래 ${best.icon} 너는 몇 위야?`;
-      const url = `https://saju.minglelabs.app/?ref=rank&t=${best.id}`; // 받은 친구에게 같은 순위부터 보여 준다
+    btn.onclick = () => { // 받은 친구에게 같은 순위부터 보여 준다
       window.Track?.ev('share', 'rank');
-      try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-      try { await navigator.clipboard.writeText(`${text}\n${url}`); btn.textContent = '복사했어요. 카톡에 붙여 넣어 주세요'; } catch { btn.textContent = '이 화면을 캡처해서 보내 주세요'; }
+      send(btn, `나 ‘${best.name}’ 생일 60가지 중 ${best.rank}위래 ${best.icon} 너는 몇 위야?`, `https://saju.minglelabs.app/?ref=rank&t=${best.id}`);
     };
   }
-  window.RankMe = { of, live, render, days, topic: (id) => TOPICS.find((t) => t.id === id) };
+  // 글과 링크를 공유창으로 보낸다. 공유창이 없으면 복사한다.
+  async function send(btn, text, url) {
+    try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); btn.textContent = '복사했어요. 카톡에 붙여 넣어 주세요'; } catch { btn.textContent = '이 화면을 캡처해서 보내 주세요'; }
+  }
+  window.RankMe = { of, live, render, send, days, topic: (id) => TOPICS.find((t) => t.id === id) };
 })();
