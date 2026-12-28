@@ -14,3 +14,7 @@ function wordsReel(o) {
 }
 REELS['words-2027'] = wordsReel({ words: ['여행', '돈복', '설렘', '이사', '승진', '여유', '고백', '도전', '새친구', '휴식'], seed: 3030, title: ['제일 먼저 보인 *단어 3개*', '= 2027년의 나'], cta: CTA27, bgm: 'dreamy', bg: '#1F7A8C', dot: '#2A8A9C', t1: '#EAF6F8', t2: '#F7FBFB', trio: ['cat', 'bear', 'penguin'] });
 REELS['words-need'] = wordsReel({ words: ['휴식', '용기', '칭찬', '산책', '대화', '낮잠', '정리', '포옹', '웃음', '고요'], seed: 4933, title: ['제일 먼저 보인 단어', '*지금 나한테 필요한 것*'], z: [116, 118], cta: CTA, bgm: 'dreamy', bg: '#E9749A', dot: '#EF87A9', t1: '#FFF0F4', t2: '#FFFAFB', trio: ['dog', 'lion', 'hedgehog'] });
+// 12/28: 단어 찾기 2027 주제 3편(대본·캡션은 shorts/mix-scripts.mjs n 161~163)
+REELS['words-2027-love'] = wordsReel({ words: ['재회', '소개팅', '연하', '연상', '결혼', '직진', '커플링', '장거리', '첫사랑', '운명'], seed: 5171, title: ['제일 먼저 보인 *단어 3개*', '= 2027년 내 연애'], cta: CTA27, bgm: 'dreamy', bg: '#8E4FB8', dot: '#9C5FC4', t1: '#F5EEFA', t2: '#FCF9FE', trio: ['dog', 'sheep', 'parrot'] });
+REELS['words-2027-money'] = wordsReel({ words: ['월급인상', '부업', '적금', '이직', '투자', '보너스', '절약', '창업', '청약', '용돈'], seed: 6283, title: ['제일 먼저 보인 *단어 3개*', '= 2027년 내 돈 길'], cta: CTA27, bgm: 'dreamy', bg: '#C98A12', dot: '#D49A26', t1: '#FFF6E3', t2: '#FFFCF4', trio: ['squirrel', 'elephant', 'turtle'] });
+REELS['words-2027-drop'] = wordsReel({ words: ['미련', '걱정', '야식', '눈치', '핑계', '늦잠', '충동구매', '비교', '집착', '미루기'], seed: 7397, title: ['제일 먼저 보인 *단어 3개*', '= 2027년에 버릴 것'], cta: CTA27, bgm: 'dreamy', bg: '#3D6FB6', dot: '#4C7EC4', t1: '#EEF4FB', t2: '#F9FBFE', trio: ['wolf', 'hedgehog', 'snake'] });
