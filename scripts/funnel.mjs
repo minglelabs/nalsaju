@@ -53,4 +53,5 @@ table('유입 채널별 (ref)', f.byRef);
 table('앱 안 브라우저별', f.byApp);
 table('기기별', f.byDev);
 table('날짜별', f.byDay, Object.keys(f.byDay).sort());
+if ('ai' in f) console.log(f.ai ? '\nAI 글쓰기: 됨' : '\nAI 글쓰기: 멈춤. Claude 크레딧을 확인하세요 (그동안 결제는 자동으로 막힙니다)');
 if (s) console.log(`\n실매출: ${s.total.revenue.toLocaleString()}원 (실결제 ${s.total.paid}건, 테스트 ${s.total.testPaid}건)`);

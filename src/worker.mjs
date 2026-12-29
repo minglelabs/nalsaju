@@ -5,7 +5,7 @@ import { computeSaju } from '../engine/saju.mjs';
 import { withWords } from '../engine/words.mjs';
 import { computeCouple } from '../engine/couple.mjs';
 import { computeFamily, isUnder14, ROLES, MAX_MEMBERS } from '../engine/family.mjs';
-import { buildUserMessage, generateViaApi, normalizeReport } from '../report/core.mjs';
+import { buildUserMessage, canWrite, generateViaApi, normalizeReport } from '../report/core.mjs';
 import { renderReport } from '../report/render.mjs';
 import { COUPLE_SYSTEM, CoupleSchema, buildCoupleMessage, coupleForPrompt, coupleSnapshot, normalizeCouple, renderCoupleReport } from '../report/couple.mjs';
 import { FAMILY_SYSTEM, FamilySchema, buildFamilyMessage, familyForPrompt, familySnapshot, normalizeFamily, renderFamilyReport } from '../report/family.mjs';
@@ -106,11 +106,14 @@ function parseOrderInput(body) {
   return { product, input, email };
 }
 
+const aiReady = async (env) => env.LLM_MOCK === '1' || canWrite(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 5000 }));
+
 async function createOrder(request, env) {
   if (env.SALES_OPEN !== '1') return fail(503, '결제 오픈을 준비하고 있어요. 곧 열립니다!', 'SALES_CLOSED');
   let parsed;
   let body;
   try { body = await request.json(); parsed = parseOrderInput(body); } catch (e) { return fail(400, e.message || '입력을 확인해 주세요.'); }
+  if (!(await aiReady(env))) return fail(503, '지금은 리포트를 쓸 수 없어 결제를 잠시 멈췄어요. 결제는 되지 않았으니 조금 뒤에 다시 눌러 주세요.', 'AI_DOWN');
   // 어느 채널에서 왔는지 (링크의 ?ref=yt 등). 첫 방문 때 브라우저가 기억해 둔 값
   const ref = String(body.ref || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'direct';
   const order = {
@@ -351,7 +354,7 @@ async function funnel(request, env) {
   ).bind(since, DEPTH_SINCE).all(), deep = {}, leave = {};
   for (const { sid, x } of outs) deep[sid] = x; // 돌아와서 더 내려가면 나중 기록이 더 깊다
   for (const x of Object.values(deep)) leave[x] = (leave[x] || 0) + 1;
-  return json({ since, all, leave, depth: DEPTH, abroad: bots?.n || 0, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
+  return json({ ai: await aiReady(env), since, all, leave, depth: DEPTH, abroad: bots?.n || 0, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
 }
 
 const PAGE_HEADERS = {

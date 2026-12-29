@@ -5,7 +5,7 @@ import { ReportSchema } from './schema.mjs';
 import { PLAIN_RULES } from './plain.mjs';
 import { CHARM_RULES } from './charm.mjs';
 
-export const MODEL = 'claude-opus-5-5';
+export const MODEL = 'claude-opus-5-6';
 
 export const SYSTEM = `당신은 명리학을 오래 공부한 상담가이자 글을 잘 쓰는 에디터입니다. 고객 한 사람을 위한 "2027년 정미년(丁未年) 신년운세 리포트"를 씁니다.
 
@@ -58,6 +58,19 @@ export async function generateViaApi(userMessage, client = new Anthropic(), { sy
     if (error instanceof Anthropic.RateLimitError) throw new Error('요청 한도 초과: 잠시 후 다시 시도하세요');
     if (error instanceof Anthropic.APIError) throw new Error(`Claude API 오류 ${error.status}: ${error.message}`);
     throw error;
+  }
+}
+
+// 돈을 받기 전에 글을 쓸 수 있는 상태인지 본다. 크레딧이 떨어지거나 키가 막히면 API가 모든 요청을 거절하는데,
+// 그때 결제를 받으면 손님은 돈만 내고 리포트를 못 받는다. 잠깐 붐비거나 느린 것은 다시 쓰면 되므로 막지 않는다.
+export async function canWrite(client) {
+  try {
+    await client.messages.create({ model: 'claude-haiku-5-5', max_tokens: 8, messages: [{ role: 'user', content: '1' }] });
+    return true;
+  } catch (e) {
+    const stopped = [401, 402, 403].includes(e?.status) || /credit balance|usage limits/i.test(String(e?.message));
+    if (stopped) console.error('글쓰기 멈춤', e.status, e.message);
+    return !stopped;
   }
 }
 

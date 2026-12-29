@@ -6,8 +6,9 @@ import { z } from 'zod';
 import { STEMS, BRANCHES, analyzePillars, tenGod } from '../engine/saju.mjs';
 import { PLAIN_RULES } from './plain.mjs';
 
-export const READING_MODEL = 'claude-sonnet-5-5';
-export const READING_VERSION = 'v4'; // 지시문을 고치면 올려서 예전 저장본을 쓰지 않게 한다
+// 손님이 볼 때마다 부르므로 제일 싼 모델로 쓴다 (한 번에 약 2원, 유료 리포트는 200~400원). Claude 크레딧은 유료 리포트에 남겨 둔다.
+export const READING_MODEL = 'claude-haiku-5-5';
+export const READING_VERSION = 'v5'; // 지시문이나 모델을 고치면 올려서 예전 저장본을 쓰지 않게 한다
 
 export const ReadingSchema = z.object({
   roast: z.string().describe('한 줄 팩폭. 읽자마자 뜨끔할 이 사람만의 일상 장면 하나를 한 문장으로. 입력의 roastTheme 주제로. 40자 안팎 한 문장, 호칭 없이. 예: "택배 상자는 바로 뜯으면서, 답장할 카톡은 사흘째 미뤄 두죠?"'),
@@ -124,12 +125,9 @@ export async function writeReading(input, apiKey) {
   const response = await client.beta.messages.parse({
     model: READING_MODEL,
     max_tokens: 4000,
-    thinking: { type: 'between_tools' }, // 생각 단계 없이 바로 쓴다 (무료 결과는 빨라야 함)
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
     system: READING_SYSTEM,
     messages: [{ role: 'user', content: `사주 계산 결과:\n${JSON.stringify(input)}` }],
-    output_config: { effort: 'medium', format: zodOutputFormat(ReadingSchema) },
+    output_config: { effort: 'low', format: zodOutputFormat(ReadingSchema) },
   });
   if (response.stop_reason !== 'end_turn' || !response.parsed_output) throw new Error(`풀이를 만들지 못했습니다 (${response.stop_reason})`);
   const r = response.parsed_output;

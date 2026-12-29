@@ -11,7 +11,7 @@ import { COUPLE_SYSTEM, CoupleSchema, buildCoupleMessage, coupleForPrompt, norma
 import { FAMILY_SYSTEM, FamilySchema, buildFamilyMessage, familyForPrompt, normalizeFamily } from '../report/family.mjs';
 import { findJargon } from '../report/plain.mjs';
 
-// claude-opus-5-5 요금 (달러 / 100만 토큰). 환율은 대략값.
+// claude-opus-5-6 요금 (달러 / 100만 토큰). 환율은 대략값.
 const USD_IN = 4, USD_OUT = 20, KRW = 1400;
 const PRICE = { solo: 990, couple: 990, family: 990 }; // 한 상품, 같은 가격
 
