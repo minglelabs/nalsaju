@@ -92,7 +92,7 @@
 
   const fine = document.createElement('p');
   fine.className = 'fine';
-  fine.textContent = '990원 · 부가세 포함 · 결제 후 1~2분 안에 리포트가 완성되고, 주소는 1년 동안 그대로입니다';
+  fine.textContent = '2,900원 · 부가세 포함 · 결제 후 1~2분 안에 리포트가 완성되고, 주소는 1년 동안 그대로입니다';
   $('buy')?.after(fine);
 
   // 이 기기에서 산 리포트가 있으면 다시 열 수 있게

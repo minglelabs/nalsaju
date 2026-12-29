@@ -43,17 +43,20 @@
     const by = (id) => document.getElementById(id);
     by('teaser')?.addEventListener('click', () => ev('teaser'), true);
     by('buy')?.addEventListener('click', () => ev('buy_click'), true);
-    const card = by('buy-card');
-    if (card && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ev('buy_seen'); io.disconnect(); } }, { threshold: 0.5 });
-      io.observe(card);
+    // 가격 안내(결과 중간)와 결제 카드를 절반 넘게 본 사람
+    for (const [id, step] of [['rk-cta', 'offer'], ['buy-card', 'buy_seen']]) {
+      const el = by(id);
+      if (!el || !('IntersectionObserver' in window)) continue;
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ev(step); io.disconnect(); } }, { threshold: 0.5 });
+      io.observe(el);
     }
   };
   // 어디까지 보고 나갔는지: 화면이 가려질 때(뒤로 가기, 앱 전환) 가장 깊이 본 자리 이름을 보낸다. 돌아와서 더 내려가면 한 번 더 간다
-  const DEPTH = [['now', 'now'], ['yr', 'yr'], ['rk-cta', 'cta'], ['rk', 'rk'], ['me', 'me'], ['r-pillars', 'saju'], ['share-card', 'card'], ['teaser', 'teaser'], ['buy-card', 'buy']];
-  let deep = -1;
-  const look = () => DEPTH.forEach(([id, ], i) => { const r = i > deep && document.getElementById(id)?.getBoundingClientRect(); if (r && r.height && r.top < innerHeight * .6) deep = i; });
+  // (순위 링크로 온 사람은 순서가 조금 달라서, 번호가 아니라 화면에 놓인 순서로 가장 아래를 고른다)
+  const PLACE = { now: 'now', yr: 'yr', 'rk-cta': 'cta', me: 'me', teaser: 'teaser', 'buy-card': 'buy', rk: 'rk', 'share-card': 'card', 'r-pillars': 'saju' };
+  let deep = null;
+  const look = () => { for (const id in PLACE) { const el = document.getElementById(id), r = el && el.getBoundingClientRect(); if (r && r.height && r.top < innerHeight * .6 && (!deep || deep.compareDocumentPosition(el) & 4)) deep = el; } };
   addEventListener('scroll', look, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && VARIANT[path] === 'single') { look(); ev('leave', deep < 0 ? 'top' : DEPTH[deep][1]); }; });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && VARIANT[path] === 'single') { look(); ev('leave', deep ? PLACE[deep.id] : 'top'); } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
 })();

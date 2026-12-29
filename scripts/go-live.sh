@@ -65,7 +65,7 @@ if has ANTHROPIC_API_KEY && has TOSS_SECRET_KEY && grep -q '^TOSS_CLIENT_KEY = "
     sed -i '' "s/mailer: '결제 서비스 오픈 시 고지',/mailer: '없음 (리포트 링크는 결제 완료 화면에서 제공)',/" web/business.js
     npm run check:launch && npm run deploy
     curl -s https://saju.minglelabs.app/api/config; echo
-    echo "판매가 열렸습니다. 첫 실결제는 본인 카드로 990원을 결제해 보고 토스 상점관리자에서 취소하세요."
+    echo "판매가 열렸습니다. 첫 실결제는 본인 카드로 2,900원을 결제해 보고 토스 상점관리자에서 취소하세요."
   fi
 else
   echo "아직 없는 키가 있어 판매는 닫아 둡니다. 키가 생기면 이 스크립트를 다시 실행하세요."

@@ -19,10 +19,10 @@ import { KID_SYSTEM, KidSchema, buildKidMessage, normalizeKid, renderKidReport }
 import { normalizeCharm, withCharm } from '../report/charm.mjs';
 import { parseReadingInput, readingInput, readingKey, writeReading } from '../report/reading.mjs';
 
-// 상품은 하나(2027 신년운세 리포트, 990원)이고, 누구를 보느냐에 따라 네 가지로 나뉜다.
+// 상품은 하나(2027 신년운세 리포트, 2,900원)이고, 누구를 보느냐에 따라 네 가지로 나뉜다.
 // 페이지는 홍보를 따로 하려고 나눠 두었지만 가격과 결제는 같다.
 //   single = 나, couple = 연인·부부 둘, family = 아이·가족, pet = 반려동물과 나
-const PRICE = 990;
+const PRICE = 2900; // 2026-12-29 990원에서 올림(사용자 결정). 화면에 적힌 값은 scripts/check-flow.mjs가 이 값과 맞는지 본다
 const ORDER_NAME = '2027 신년운세 리포트';
 const VARIANTS = ['single', 'couple', 'family', 'pet', 'kid'];
 const YEAR = 365 * 24 * 3600; // 개인정보처리방침: 구매일부터 1년 보관
@@ -292,7 +292,7 @@ async function stats(request, env) {
 // 이용 통계: 어느 단계까지 왔는지 한 줄씩 적는다 (web/track.js가 보낸다).
 // 이름·생년월일·이메일 같은 입력값과 IP는 받지도 저장하지도 않는다. 1년 지난 줄은 지운다.
 const EV_PAGES = new Set(['single', 'couple', 'family', 'pet', 'kid', 'seo', 'unknown']);
-const EV_STEPS = ['view', 'calc', 'teaser', 'buy_seen', 'buy_click', 'checkout', 'paid', 'pay_err', 'pay_fail', 'share', 'sample', 'reading', 'seo_go', 'jump', 'leave'];
+const EV_STEPS = ['view', 'calc', 'teaser', 'buy_seen', 'buy_click', 'checkout', 'paid', 'pay_err', 'pay_fail', 'share', 'sample', 'reading', 'seo_go', 'jump', 'leave', 'offer'];
 const EV_APPS = new Set(['', 'ig', 'threads', 'fb', 'kakao', 'naver', 'line', 'yt']);
 const kstDay = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
 
@@ -320,7 +320,8 @@ async function track(request, env) {
 
 // 단계별 사람 수(탭 기준, 중복 없이). ref=qa는 우리 시험이라 뺀다.
 //   curl -H "Authorization: Bearer <ADMIN_KEY>" "https://saju.minglelabs.app/api/admin/funnel?days=7"
-const DEPTH = ['top', 'now', 'yr', 'cta', 'rk', 'me', 'saju', 'card', 'teaser', 'buy']; // web/track.js의 leave가 보내는 자리 이름, 위에서 아래 순서
+const DEPTH = ['top', 'now', 'yr', 'cta', 'me', 'teaser', 'buy', 'rk', 'card', 'saju']; // web/track.js의 leave가 보내는 자리 이름, 위에서 아래 순서
+const DEPTH_SINCE = Date.parse('2026-12-29T17:25:00+09:00'); // 화면 순서를 바꾼 때. 그 전 기록은 순서가 달라 섞지 않는다
 async function funnel(request, env) {
   const url = new URL(request.url);
   const key = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') || url.searchParams.get('key');
@@ -345,9 +346,11 @@ async function funnel(request, env) {
     group("'all'"), group('page'), group("CASE WHEN ref = '' THEN 'direct' ELSE ref END"), group('day'), group("CASE WHEN app = '' THEN 'browser' ELSE app END"), group('dev'),
   ]);
   // 무료 결과를 본 사람이 어디까지 내려가 보고 나갔는지(한 사람은 가장 깊은 자리 한 번만)
-  const { results: outs } = await env.EVENTS.prepare(`SELECT DISTINCT sid, x FROM ev WHERE ${where} AND step = 'leave'`).bind(since).all(), deep = {}, leave = {};
-  for (const { sid, x } of outs) deep[sid] = Math.max(deep[sid] ?? -1, DEPTH.indexOf(x));
-  for (const i of Object.values(deep)) if (i >= 0) leave[DEPTH[i]] = (leave[DEPTH[i]] || 0) + 1;
+  const { results: outs } = await env.EVENTS.prepare(
+    `SELECT sid, x FROM ev WHERE ${where} AND step = 'leave' AND ts >= ? AND sid IN (SELECT sid FROM ev WHERE step = 'calc') ORDER BY ts`,
+  ).bind(since, DEPTH_SINCE).all(), deep = {}, leave = {};
+  for (const { sid, x } of outs) deep[sid] = x; // 돌아와서 더 내려가면 나중 기록이 더 깊다
+  for (const x of Object.values(deep)) leave[x] = (leave[x] || 0) + 1;
   return json({ since, all, leave, depth: DEPTH, abroad: bots?.n || 0, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
 }
 
