@@ -5,7 +5,9 @@ import { computeSaju } from '../engine/saju.mjs';
 import { withWords } from '../engine/words.mjs';
 import { computeCouple } from '../engine/couple.mjs';
 import { computeFamily, isUnder14, ROLES, MAX_MEMBERS } from '../engine/family.mjs';
-import { buildUserMessage, canWrite, generateViaApi, normalizeReport } from '../report/core.mjs';
+import { SYSTEM, buildUserMessage, canWrite, generateViaApi, normalizeReport } from '../report/core.mjs';
+import { ReportSchema } from '../report/schema.mjs';
+import { z } from 'zod';
 import { renderReport } from '../report/render.mjs';
 import { COUPLE_SYSTEM, CoupleSchema, buildCoupleMessage, coupleForPrompt, coupleSnapshot, normalizeCouple, renderCoupleReport } from '../report/couple.mjs';
 import { FAMILY_SYSTEM, FamilySchema, buildFamilyMessage, familyForPrompt, familySnapshot, normalizeFamily, renderFamilyReport } from '../report/family.mjs';
@@ -17,7 +19,8 @@ import coupleSample from '../samples/couple-sample.json';
 import petSample from '../samples/pet-sample.json';
 import { KID_SYSTEM, KidSchema, buildKidMessage, normalizeKid, renderKidReport } from '../report/kid.mjs';
 import { normalizeCharm, withCharm } from '../report/charm.mjs';
-import { parseReadingInput, readingInput, readingKey, writeReading } from '../report/reading.mjs';
+import { parseReadingInput, pickReading } from '../report/reading.mjs';
+import readings from '../report/readings.json';
 
 // 상품은 하나(2027 신년운세 리포트, 990원)이고, 누구를 보느냐에 따라 네 가지로 나뉜다.
 // 페이지는 홍보를 따로 하려고 나눠 두었지만 가격과 결제는 같다.
@@ -162,8 +165,10 @@ async function confirmPayment(request, env) {
   return json({ ok: true, reportUrl: `/r/${order.id}` });
 }
 
-async function writeReport(env, order) {
-  const out = await writeBody(env, order);
+// write: 글을 실제로 쓰는 방법. 평소에는 API, 직접 쓸 때는 scripts/write-orders.mjs가 보낸 글을 그대로 받는다
+const viaApi = (env) => (message, opt) => generateViaApi(message, new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), opt);
+async function writeReport(env, order, write = viaApi(env)) {
+  const out = await writeBody(env, order, write);
   out.report = env.LLM_MOCK === '1' && !out.report.charm ? { ...out.report, ...structuredClone(MOCK_CHARM) } : normalizeCharm(out.report);
   return out;
 }
@@ -179,40 +184,35 @@ const MOCK_CHARM = {
   yearEnd: ['한 해 동안 정말 수고 많았어요. 봄에 더디다고 느꼈던 날들도 결국 지나왔지요.', '여름의 바쁜 날 사이에도 나를 챙기려 애썼다면, 그것만으로 충분히 잘한 거예요.', '2028년에도 지금처럼 천천히, 그러나 꾸준히 걸어가기를 바라요.'],
 };
 
-async function writeBody(env, order) {
+async function writeBody(env, order, write) {
   if (order.product === 'kid') {
     const f = computeFamily(order.input.members);
     const nParents = f.members.length - 1;
     if (env.LLM_MOCK === '1') return { kind: 'kid', family: familySnapshot(f), report: mockKid(f), usage: null };
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    const { report, usage } = await generateViaApi(buildKidMessage(familyForPrompt(f), order.input), client, { system: KID_SYSTEM, schema: KidSchema });
+    const { report, usage } = await write(buildKidMessage(familyForPrompt(f), order.input), { system: KID_SYSTEM, schema: KidSchema });
     return { kind: 'kid', family: familySnapshot(f), report: normalizeKid(report, nParents), usage };
   }
   if (order.product === 'couple') {
     const c = computeCouple(order.input.a, order.input.b);
     if (env.LLM_MOCK === '1') return { kind: 'couple', couple: coupleSnapshot(c), report: structuredClone(coupleSample.report), usage: null };
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    const { report, usage } = await generateViaApi(buildCoupleMessage(coupleForPrompt(c), order.input), client, { system: COUPLE_SYSTEM, schema: CoupleSchema });
+    const { report, usage } = await write(buildCoupleMessage(coupleForPrompt(c), order.input), { system: COUPLE_SYSTEM, schema: CoupleSchema });
     return { kind: 'couple', couple: coupleSnapshot(c), report: normalizeCouple(report), usage };
   }
   if (order.product === 'family') {
     const f = computeFamily(order.input.members);
     if (env.LLM_MOCK === '1') return { kind: 'family', family: familySnapshot(f), report: mockFamily(f), usage: null };
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    const { report, usage } = await generateViaApi(buildFamilyMessage(familyForPrompt(f), order.input), client, { system: FAMILY_SYSTEM, schema: FamilySchema });
+    const { report, usage } = await write(buildFamilyMessage(familyForPrompt(f), order.input), { system: FAMILY_SYSTEM, schema: FamilySchema });
     return { kind: 'family', family: familySnapshot(f), report: normalizeFamily(report, f.members.length), usage };
   }
   if (order.product === 'pet') {
     const c = computePet(order.input.owner, order.input.pet);
     if (env.LLM_MOCK === '1') return { kind: 'pet', pet: petSnapshot(c), report: structuredClone(petSample.report), usage: null };
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    const { report, usage } = await generateViaApi(buildPetMessage(petForPrompt(c), order.input), client, { system: PET_SYSTEM, schema: PetSchema });
+    const { report, usage } = await write(buildPetMessage(petForPrompt(c), order.input), { system: PET_SYSTEM, schema: PetSchema });
     return { kind: 'pet', pet: petSnapshot(c), report: normalizePet(report), usage };
   }
   const saju = withWords(computeSaju(order.input));
   if (env.LLM_MOCK === '1') return { saju, report: structuredClone(sample.report), usage: null }; // 로컬 개발 전용
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const { report, usage } = await generateViaApi(buildUserMessage(saju, order.input), client);
+  const { report, usage } = await write(buildUserMessage(saju, order.input), { system: SYSTEM, schema: ReportSchema });
   return { saju, report: normalizeReport(report), usage };
 }
 
@@ -239,6 +239,41 @@ function mockFamily(f) {
   return r;
 }
 
+async function saveReport(env, order, { usage, ...data }, t0) {
+  data.meta = { name: order.input.name || order.input.owner?.name || order.input.a?.name || '', seconds: Math.round((Date.now() - t0) / 1000) };
+  await env.ORDERS.put(`report:${order.id}`, JSON.stringify(data), { expirationTtl: YEAR });
+  Object.assign(order, { status: 'ready', readyAt: new Date().toISOString(), usage, lastError: undefined });
+  await putOrder(env, order, YEAR);
+}
+
+// 직접 쓰기 (scripts/write-orders.mjs): 결제됐는데 리포트가 없는 주문의 지시문을 내주고, 다 쓴 글을 받아 저장한다.
+const isAdmin = (request, env) => !!env.ADMIN_KEY && request.headers.get('authorization') === `Bearer ${env.ADMIN_KEY}`;
+const notWritten = (o) => o?.status === 'paid' || (o?.status === 'generating' && Date.now() - Date.parse(o.startedAt) >= LOCK_MS);
+async function ordersToWrite(request, env) {
+  if (!isAdmin(request, env)) return fail(404, '없는 주소입니다.');
+  const samples = new URL(request.url).searchParams.get('sample') === '1';
+  const list = []; let cursor;
+  do {
+    const page = await env.ORDERS.list({ prefix: 'order:', cursor });
+    for (const o of await Promise.all(page.keys.map((k) => env.ORDERS.get(k.name, 'json')))) {
+      if (!notWritten(o) || !!o.sample !== samples) continue;
+      let ask; await writeBody(env, o, async (message, { system, schema }) => { ask = { message, system, schema: z.toJSONSchema(schema) }; throw new Error('지시문만'); }).catch((e) => { if (!ask) throw e; });
+      list.push({ id: o.id, product: o.product, paidAt: o.approvedAt || o.createdAt, ...ask });
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return json({ list });
+}
+async function saveWritten(request, env, id) {
+  if (!isAdmin(request, env)) return fail(404, '없는 주소입니다.');
+  const order = await getOrder(env, id);
+  if (!order || order.status === 'pending') return fail(404, '주문을 찾을 수 없습니다.');
+  if (order.status === 'ready') return json({ status: 'ready', already: true });
+  const written = await request.json().catch(() => null);
+  try { await saveReport(env, order, await writeReport(env, order, async (_, { schema }) => ({ report: schema.parse(written), usage: null })), Date.now()); } catch (e) { return fail(400, `글 모양이 맞지 않습니다: ${String(e?.message).slice(0, 300)}`); }
+  return json({ status: 'ready' });
+}
+
 // 리포트 생성: 리포트 화면이 열려 있는 동안 이 요청이 끝까지 기다린다.
 // 화면을 닫아 중간에 끊겨도 다음에 열면 다시 시도한다.
 async function generate(env, id) {
@@ -252,11 +287,7 @@ async function generate(env, id) {
   await putOrder(env, order, YEAR);
   try {
     const t0 = Date.now();
-    const { usage, ...data } = await writeReport(env, order);
-    data.meta = { name: order.input.name || order.input.owner?.name || order.input.a?.name || '', seconds: Math.round((Date.now() - t0) / 1000) };
-    await env.ORDERS.put(`report:${order.id}`, JSON.stringify(data), { expirationTtl: YEAR });
-    Object.assign(order, { status: 'ready', readyAt: new Date().toISOString(), usage, lastError: undefined });
-    await putOrder(env, order, YEAR);
+    await saveReport(env, order, await writeReport(env, order), t0);
     return json({ status: 'ready' });
   } catch (e) {
     Object.assign(order, { status: 'paid', lastError: String(e?.message || e).slice(0, 500) });
@@ -416,40 +447,17 @@ async function sampleReport(request, env) {
   const { product, input } = parseOrderInput({ ...b, email: '', agreeTerms: true, agreePrivacy: true, agreePartner: true, agreeFamily: true, agreeGuardian: true });
   const order = { id: newOrderId(), status: 'paid', product, amount: 0, orderName: ORDER_NAME, input, email: '', sample: true, createdAt: new Date().toISOString(), ref: 'sample' };
   await putOrder(env, order, YEAR);
+  if (b.later) return json({ status: 'paid', id: order.id }); // write-orders --sample 시험용
   const r = await generate(env, order.id);
   const d = await r.json();
   return json({ ...d, id: order.id, url: `/r/${order.id}` });
 }
 
 // 무료 결과 맨 위의 맞춤 풀이. 생년월일 없이 사주 여덟 글자만 받는다. 같은 사주는 30일 동안 저장본을 준다.
-const READING_TTL = 30 * 24 * 3600;
-const READING_PER_HOUR = 20; // 한 IP가 한 시간에 새로 만들 수 있는 수
-async function reading(request, env) {
+async function reading(request) {
   const text = await request.text();
   if (text.length > 400) return fail(400, '요청이 너무 깁니다.');
-  let input;
-  try { input = parseReadingInput(JSON.parse(text)); } catch (e) { return fail(400, e.message || '잘못된 요청입니다.'); }
-  const key = readingKey(input);
-  const fresh = new URL(request.url).searchParams.get('fresh') === '1' && request.headers.get('authorization') === `Bearer ${env.ADMIN_KEY}`;
-  if (!fresh) {
-    const hit = await env.ORDERS.get(key, 'json');
-    if (hit) return json({ reading: hit, cached: true });
-  }
-  if (env.LLM_MOCK === '1') return json({ reading: { roast: '(시험) 괜찮다 해 놓고 집에 와서 곱씹죠?', headline: '(시험) 겉은 단단, 속은 여린 사람', traits: [{ title: '시험', body: '시험 문장입니다. 두 번째 문장입니다.' }, { title: '시험2', body: '시험 문장입니다.' }, { title: '시험3', body: '시험 문장입니다.' }], now: '시험 문장입니다.', year: { title: '시험 제목', body: '시험 문장입니다.' }, hook: '시험 문장입니다.' } });
-  const ip = request.headers.get('cf-connecting-ip') || 'x';
-  const rlKey = `rl:rd:${ip}:${Math.floor(Date.now() / 3600e3)}`;
-  const used = Number(await env.ORDERS.get(rlKey)) || 0;
-  if (used >= READING_PER_HOUR) return fail(429, '잠시 뒤 다시 시도해 주세요.');
-  await env.ORDERS.put(rlKey, String(used + 1), { expirationTtl: 3700 });
-  try {
-    const { reading: r, usage } = await writeReading(readingInput(input), env.ANTHROPIC_API_KEY);
-    console.log('reading', key, usage?.input_tokens, usage?.output_tokens);
-    await env.ORDERS.put(key, JSON.stringify(r), { expirationTtl: READING_TTL });
-    return json({ reading: r });
-  } catch (e) {
-    console.error('reading', e?.message);
-    return fail(502, '맞춤 풀이를 만들지 못했습니다.');
-  }
+  try { return json({ reading: pickReading(parseReadingInput(JSON.parse(text)), readings) }); } catch (e) { return fail(400, e.message || '잘못된 요청입니다.'); }
 }
 
 export default {
@@ -464,8 +472,10 @@ export default {
       if (p.startsWith('/api/generate/') && request.method === 'POST') return generate(env, p.slice(14));
       if (p.startsWith('/r/') && request.method === 'GET') return reportPage(env, p.slice(3));
       if (p === '/api/e' && request.method === 'POST') return track(request, env);
-      if (p === '/api/reading' && request.method === 'POST') return reading(request, env);
+      if (p === '/api/reading' && request.method === 'POST') return reading(request);
       if (p === '/api/admin/sample-report' && request.method === 'POST') return sampleReport(request, env);
+      if (p === '/api/admin/to-write' && request.method === 'GET') return ordersToWrite(request, env);
+      if (p.startsWith('/api/admin/write/') && request.method === 'POST') return saveWritten(request, env, p.slice(17));
       if (p === '/api/admin/stats' && request.method === 'GET') return stats(request, env);
       if (p === '/api/admin/funnel' && request.method === 'GET') return funnel(request, env);
       if (p.startsWith('/api/')) return fail(404, '없는 주소입니다.');

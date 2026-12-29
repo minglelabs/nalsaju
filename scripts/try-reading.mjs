@@ -1,4 +1,4 @@
-// 무료 맞춤 풀이 시험: 생년월일 몇 개로 /api/reading을 불러 결과를 본다 (fresh=1이면 저장본 무시)
+// 무료 맞춤 풀이 시험: 생년월일 몇 개로 /api/reading을 불러 결과를 본다
 import { readFileSync } from 'node:fs';
 import { computeSaju } from '../engine/saju.mjs';
 export const toReadingBody = (s, g) => ({

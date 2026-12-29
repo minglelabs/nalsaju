@@ -1,30 +1,9 @@
 // 무료 결과 맨 위의 "나를 맞힌" 짧은 풀이. 생년월일은 받지 않고 사주 여덟 글자(+성별, 지금 지나는 10년)만 받는다.
-// 유료 리포트(report/core.mjs)보다 훨씬 짧고 빨라야 하므로 작은 모델로 쓰고, 같은 사주는 KV에 저장해 다시 쓴다.
-import Anthropic from '@anthropic-ai/sdk';
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
-import { z } from 'zod';
+// 글은 scripts/write-readings.mjs로 미리 써서 report/readings.json에 넣어 두고, 여기서는 사주에 맞는 것을 고르기만 한다(AI를 부르지 않음).
 import { STEMS, BRANCHES, analyzePillars, tenGod } from '../engine/saju.mjs';
 import { PLAIN_RULES } from './plain.mjs';
 
-// 손님이 볼 때마다 부르므로 제일 싼 모델로 쓴다 (한 번에 약 2원, 유료 리포트는 200~400원). Claude 크레딧은 유료 리포트에 남겨 둔다.
-export const READING_MODEL = 'claude-haiku-5-5';
-export const READING_VERSION = 'v5'; // 지시문이나 모델을 고치면 올려서 예전 저장본을 쓰지 않게 한다
-
-export const ReadingSchema = z.object({
-  roast: z.string().describe('한 줄 팩폭. 읽자마자 뜨끔할 이 사람만의 일상 장면 하나를 한 문장으로. 입력의 roastTheme 주제로. 40자 안팎 한 문장, 호칭 없이. 예: "택배 상자는 바로 뜯으면서, 답장할 카톡은 사흘째 미뤄 두죠?"'),
-  headline: z.string().describe('이 사람을 한마디로. 친구가 "완전 너다" 할 만한 말. 22자 이내, 마침표 없이'),
-  traits: z.array(z.object({
-    title: z.string().describe('짧은 제목 12자 이내'),
-    body: z.string().describe('2문장. 일상에서 실제로 보일 법한 구체적인 장면으로'),
-  })).describe('이 사람의 성향 정확히 3개'),
-  now: z.string().describe('요즘(2026년 말) 이 사람이 느끼고 있을 법한 마음 2문장'),
-  year: z.object({
-    title: z.string().describe('2027년을 한 줄로. 18자 이내'),
-    body: z.string().describe('2027년에 이 사람에게 달라지는 점 2문장. 가장 좋은 달 하나를 넣어서'),
-  }),
-  hook: z.string().describe('전체 리포트에서 이어서 풀어 줄 내용을 궁금하게 만드는 한 문장. 리포트에 실제로 들어 있는 것(열두 달 풀이, 재물·일·사랑·건강, 할 것과 피할 것)만 말한다'),
-});
-
+// 아래 지시문은 미리 쓸 때만 쓴다
 export const READING_SYSTEM = `당신은 사주를 오래 봐 온 상담가이자, 사람의 마음을 잘 읽는 글쓴이입니다. 무료로 보여 주는 짧은 풀이를 씁니다.
 이 글의 목표는 하나입니다. 읽는 사람이 "어? 이거 완전 나잖아" 하고 놀라는 것.
 
@@ -77,26 +56,22 @@ export function parseReadingInput(body) {
   return { raw, gender, du };
 }
 
-export const readingKey = ({ raw, gender, du }) =>
-  `rd:${READING_VERSION}:${['year', 'month', 'day', 'hour'].map((k) => (raw[k] ? STEMS[raw[k].s] + BRANCHES[raw[k].b] : '--')).join('')}:${gender}:${du ? `${STEMS[du.s]}${BRANCHES[du.b]}${du.startYear}` : '-'}`;
-
 // 한 줄 팩폭 주제: 다들 "괜찮다 해 놓고 곱씹죠?"로 몰리지 않게, 사주에서 가장 센 기운으로 주제를 정해 준다
-const ROAST_THEMES = {
+export const ROAST_THEMES = {
   비겁: ['지기 싫은 마음과 자존심 (말로는 아니라면서 은근히 비교하고 이기려는 순간)', '남에게 안 맡기고 결국 혼자 다 하는 습관'],
   식상: ['말과 표현 (할 말은 꼭 해야 직성이 풀리거나, 쓰고 지우고 다시 쓰는 메시지)', '시작은 번개인데 마무리는 미루는 일 (사 놓고 안 뜯은 것, 결제만 한 강의)'],
   재성: ['돈과 가성비 (장바구니, 최저가 비교, 할인에 약한 순간)', '계획과 효율 (일정표, 동선 짜기, 남의 비효율을 못 참는 순간)'],
   관성: ['겉과 속이 다른 순간 (겉으로는 "괜찮아요" 해 놓고, 집에 와서 그 말을 몇 번이고 곱씹는 장면)', '책임을 떠안는 습관 (거절 못 하고 결국 맡는 순간)'],
   인성: ['생각이 많은 순간 (할 말을 머릿속으로 여러 번 고쳐 쓰고, 지나간 대화를 집에 와서 다시 곱씹는 장면)', '인정받고 싶은 마음 (칭찬 한마디에 하루가 좌우되는 순간)'],
 };
-function roastTheme(groups, raw) {
-  const order = ['비겁', '식상', '재성', '관성', '인성'];
-  const max = Math.max(...order.map((g) => groups[g] || 0));
-  const tied = order.filter((g) => (groups[g] || 0) === max);
-  const g = tied[raw.day.s % tied.length];
-  return ROAST_THEMES[g][(raw.day.b + raw.month.b) % 2];
+const GROUP_ORDER = ['비겁', '식상', '재성', '관성', '인성'];
+function topGroup(groups, raw) {
+  const max = Math.max(...GROUP_ORDER.map((g) => groups[g] || 0));
+  const tied = GROUP_ORDER.filter((g) => (groups[g] || 0) === max);
+  return tied[raw.day.s % tied.length];
 }
 
-// 모델에게 주는 사주 정보 (생년월일·이름 없음)
+// 풀이를 고르는 데 쓰는 사주 정보 (생년월일·이름 없음)
 export function readingInput({ raw, gender, du }) {
   const dm = raw.day.s;
   const daeun = du ? {
@@ -111,7 +86,6 @@ export function readingInput({ raw, gender, du }) {
     timeKnown: !!raw.hour,
     pillars: a.pillars, dayMaster: a.dayMaster, zodiac: a.zodiac.label,
     elements: a.elements, missingElements: a.missingElements, dominantElements: a.dominantElements,
-    roastTheme: roastTheme(a.tenGodGroups, raw),
     tenGodGroups: a.tenGodGroups, strength: a.strength, favorable: a.favorable.elements,
     daeun: a.daeun?.current ?? null,
     daeunChangesIn: du && (du.startYear === 2026 || du.startYear === 2027) ? du.startYear : null,
@@ -120,17 +94,18 @@ export function readingInput({ raw, gender, du }) {
   };
 }
 
-export async function writeReading(input, apiKey) {
-  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 45_000 });
-  const response = await client.beta.messages.parse({
-    model: READING_MODEL,
-    max_tokens: 4000,
-    system: READING_SYSTEM,
-    messages: [{ role: 'user', content: `사주 계산 결과:\n${JSON.stringify(input)}` }],
-    output_config: { effort: 'low', format: zodOutputFormat(ReadingSchema) },
-  });
-  if (response.stop_reason !== 'end_turn' || !response.parsed_output) throw new Error(`풀이를 만들지 못했습니다 (${response.stop_reason})`);
-  const r = response.parsed_output;
-  r.traits = r.traits.slice(0, 3);
-  return { reading: r, usage: response.usage };
+// 같은 사주에는 늘 같은 글이 나오게 여덟 글자로 고른다
+export function pickReading(input, R) {
+  const { raw, gender, du } = input, x = readingInput(input);
+  const stem = STEMS[raw.day.s], power = x.strength.label, g = topGroup(x.tenGodGroups, raw);
+  let seed = 7;
+  for (const c of [raw.year, raw.month, raw.day, raw.hour].flatMap((p) => (p ? [p.s, p.b] : [12, 12])).concat(gender === 'M' ? 1 : 0)) seed = (seed * 31 + c + 1) % 1000003;
+  const one = (list, salt) => list[Math.floor((seed + salt) / 7) % list.length];
+  const best = x.months2027.reduce((a, m) => (m.score > a.score ? m : a)).mainMonth;
+  const flow = { 비견: '비겁', 겁재: '비겁', 식신: '식상', 상관: '식상', 편재: '재성', 정재: '재성', 편관: '관성', 정관: '관성', 편인: '인성', 정인: '인성' }[x.daeun?.stemTenGod];
+  const { title, body, hook } = one(R.year[stem + best], 29);
+  return {
+    roast: one(R.roast[`${g}${(raw.day.b + raw.month.b) % 2}${stem}${power}`], 0), ...one(R.type[stem + g + power], 11),
+    now: one(R.now[du ? `${stem}${flow}${x.daeunChangesIn ?? ''}` : `${stem}없음`], 19), year: { title, body }, hook,
+  };
 }
