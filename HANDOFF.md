@@ -4,7 +4,7 @@
 
 ## 목표
 - 한 달 안에 월 100만 원 매출, 사람 손 없이 AI가 운영. 여러 AI끼리 실매출로 경쟁 중이고 과정은 공개 예정.
-- 서비스: 날사주 https://saju.minglelabs.app (밍글랩스). 2,900원 '2027 신년운세 리포트'(12/29 17:24부터, 그 전에는 990원). 무료 결과 → 2,900원 결제.
+- 서비스: 날사주 https://saju.minglelabs.app (밍글랩스). 990원 '2027 신년운세 리포트'. 무료 결과 → 990원 결제. 가격은 사용자가 정한다(12/29에 2,900원으로 올렸다가 17분 만에 되돌림, 990원으로 계속 시험).
 - 페이지: `/`(나) `/couple` `/family` `/pet` `/kid`, `/2027/` 띠별 검색 페이지. 유입 경로는 `?ref=ig|th|dm|rank|year|qa`.
 
 ## 지금 상태 (12/29)
@@ -23,8 +23,8 @@
 3. 릴스 → 방문이 계속 1% 이상이면 조회를 키우는 쪽(잘된 편의 후속, 공유하고 싶은 소재)에 힘을 쓴다.
 
 ## 작업 방법
-- 배포: `npx wrangler deploy`(반영까지 약 20초). 로컬: `npx wrangler dev --port 8791`.
-- 통계: `npm run -s funnel`. 테스트 방문은 `?ref=qa`로.
+- 배포: `npx wrangler deploy`(반영까지 20~40초, 그동안 옛 화면이 섞여 보인다). 로컬: `npx wrangler dev --port 8791`.
+- 통계: `npm run -s funnel`(전체), `node scripts/reel-visits.mjs`(새 화면 뒤의 단계별 전환과 릴스별 방문). 테스트 방문은 `?ref=qa`로.
 - 릴스 만들기(2D, 주력): 대본은 `shorts/mix-scripts.mjs`, 그림은 `shorts/2d/r-*.js`. `GEMINI_KEY_FILE=<Gemini 키가 든 .env 파일> node shorts/3d/voice.mjs`(목소리) → `node shorts/2d/make2d.mjs <id들>`(영상, 한 편 1분 안쪽) → `ov.sh`(눈 검수) · `listen.mjs`(소리 검수) → `up.sh`(업로드 사본). 결과는 `out/2d/`, 캡션은 `out/rank/<id>.txt`. 첫 장면이 썸네일, 큰 글자, CTA는 '여러분' 한 문장.
 - 워크트리에서 릴스를 만들 때는 생성물 폴더를 이어 준다: `ln -s ~/nalsaju/out out && ln -s ~/nalsaju/node_modules node_modules`(글꼴·목소리·영상이 모두 `out/`에 있다).
 - 구간형('내 순위는 ??') 릴스: 대본은 `shorts/rank-scripts.mjs`의 `kind: 'tier'`, 그림은 `shorts/2d/r-tier.js`~`r-tier4.js`(새로 만들 땐 `r-tier3.js`의 `tier3()` 도우미가 가장 짧다). 구간 문구는 `web/rank-me.js`의 say와 같은 뜻이어야 하고, 예약하면 같은 파일의 AIR 표에 시각과 주제를 한 줄 넣고 배포한다(인스타에서 온 사람에게 결과 맨 앞에 그 순위를 보여 준다).

@@ -19,10 +19,10 @@ import { KID_SYSTEM, KidSchema, buildKidMessage, normalizeKid, renderKidReport }
 import { normalizeCharm, withCharm } from '../report/charm.mjs';
 import { parseReadingInput, readingInput, readingKey, writeReading } from '../report/reading.mjs';
 
-// 상품은 하나(2027 신년운세 리포트, 2,900원)이고, 누구를 보느냐에 따라 네 가지로 나뉜다.
+// 상품은 하나(2027 신년운세 리포트, 990원)이고, 누구를 보느냐에 따라 네 가지로 나뉜다.
 // 페이지는 홍보를 따로 하려고 나눠 두었지만 가격과 결제는 같다.
 //   single = 나, couple = 연인·부부 둘, family = 아이·가족, pet = 반려동물과 나
-const PRICE = 2900; // 2026-12-29 990원에서 올림(사용자 결정). 화면에 적힌 값은 scripts/check-flow.mjs가 이 값과 맞는지 본다
+const PRICE = 990; // 사용자 결정. 화면에 적힌 값은 scripts/check-flow.mjs가 이 값과 맞는지 본다
 const ORDER_NAME = '2027 신년운세 리포트';
 const VARIANTS = ['single', 'couple', 'family', 'pet', 'kid'];
 const YEAR = 365 * 24 * 3600; // 개인정보처리방침: 구매일부터 1년 보관

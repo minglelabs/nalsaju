@@ -13,7 +13,7 @@ import { findJargon } from '../report/plain.mjs';
 
 // claude-opus-5-5 요금 (달러 / 100만 토큰). 환율은 대략값.
 const USD_IN = 4, USD_OUT = 20, KRW = 1400;
-const PRICE = { solo: 2900, couple: 2900, family: 2900 }; // 한 상품, 같은 가격
+const PRICE = { solo: 990, couple: 990, family: 990 }; // 한 상품, 같은 가격
 
 const p = (y, m, d, hour, gender, name, extra = {}) => ({ year: y, month: m, day: d, hour, minute: 0, gender, calendar: 'solar', name, ...extra });
 const client = new Anthropic();
