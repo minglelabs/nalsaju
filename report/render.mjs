@@ -101,6 +101,8 @@ p{margin:0 0 12px}
 ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 .do h4{color:#1F8F5F}.dont h4{color:#C2410C}.two h4{margin:0 0 8px;font-size:15px}
 footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);text-align:center;line-height:1.6}
+.nx{display:block;text-decoration:none;color:inherit;background:linear-gradient(135deg,#FFF1F3,#FFF7EC);border-color:#F6D3DA}.nx b{display:block;font-size:18px;margin-bottom:2px}.nx small{color:var(--sub);font-size:14px}
+.nx-more{margin-top:12px;font-size:14px;color:var(--sub);text-align:center}.nx-more a{color:inherit;font-weight:700;padding:8px 4px}
 .share-link{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:inherit;opacity:.85}
 .share{text-align:center}.share img{display:block;width:78%;max-width:340px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,31,59,.25);aspect-ratio:4/5;background:#2a2446}
 .share button{width:100%;height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
@@ -192,6 +194,11 @@ html,body{overflow-x:clip}
   });
 })();
 </script>
+
+<section id="next"><h3>다음은 누구와 볼까요?</h3>
+  <a class="card nx" href="/couple?ref=report"><b>♥ 그 사람과 나의 2027년</b><small>생일 두 개로 둘 다 좋은 달 무료 보기 →</small></a>
+  <p class="nx-more"><a href="/family?ref=report">우리 가족</a> · <a href="/kid?ref=report">우리 아이</a> · <a href="/pet?ref=report">반려동물</a>도 무료 보기</p>
+</section>
 
 <footer>이 리포트는 명리학 이론을 바탕으로 AI가 작성한 참고용 콘텐츠입니다.<br>의료·법률·투자 판단의 근거로 쓰지 마세요.<br>만세력: 절기 시각 기준 · 한국 표준시 변천 및 서머타임 반영 · 동경 127.5도 보정<br>© ${new Date().getFullYear()} ${BRAND}</footer>
 </div></body></html>`;

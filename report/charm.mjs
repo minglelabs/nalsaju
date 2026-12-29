@@ -77,7 +77,7 @@ export function withCharm(html, report, { to = '', from = '' } = {}) {
 .moments .mo{background:#fff;border:1px solid #E6E1D8;border-radius:16px;padding:16px 18px;margin-bottom:10px}.moments b{font-size:13px;color:#C8372D}.moments p{margin:4px 0 8px;font-size:15px}.moments .tip{font-size:14px;font-weight:700;color:#B7791F}
 .ye .note,.charm .note{font-size:14px;color:#5B6478;margin-top:10px}
 </style>`;
-  const i = html.lastIndexOf('<footer');
+  const n = html.lastIndexOf('<section id="next"'), i = n >= 0 ? n : html.lastIndexOf('<footer'); // '다음은 누구와' 링크는 맨 끝에 둔다
   if (i < 0) return html;
   return html.slice(0, i) + css + parts.join('\n') + '\n' + html.slice(i);
 }
