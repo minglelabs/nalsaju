@@ -14,7 +14,7 @@ const get = async (path) => {
   return r.json();
 };
 
-const COLS = [['view', '방문'], ['seo_go', '생일입력'], ['calc', '무료결과'], ['jump', '순위로'], ['buy_seen', '가격봄'], ['buy_click', '결제클릭'], ['checkout', '결제창'], ['paid', '결제완료'], ['pay_fail', '결제실패'], ['share', '공유']];
+const COLS = [['view', '방문'], ['seo_go', '생일입력'], ['calc', '무료결과'], ['buy_seen', '가격봄'], ['buy_click', '결제클릭'], ['checkout', '결제창'], ['paid', '결제완료'], ['pay_fail', '결제실패'], ['share', '공유']];
 const NAMES = { all: '전체', single: '나', couple: '둘', family: '가족', pet: '반려동물', kid: '우리아이', seo: '띠별 검색', unknown: '모름', direct: '직접', browser: '일반 브라우저', m: '휴대폰', d: 'PC' };
 const width = (s) => [...String(s)].reduce((w, ch) => w + (/[ᄀ-ᇿ가-힯　-〿＀-￯]/.test(ch) ? 2 : 1), 0);
 const pad = (s, n, right) => { const g = ' '.repeat(Math.max(0, n - width(s))); return right ? g + s : s + g; };
@@ -40,6 +40,8 @@ console.log(`날사주 이용 통계 · ${f.since}부터 (${days}일) · 사람 
 console.log('결과율 = 무료결과/방문, 구매율 = 결제완료/무료결과');
 console.log(f.all ? '해외 접속 포함' : `한국 접속만 셈 (해외 ${f.abroad}명은 링크 미리보기 봇으로 보고 뺌, 포함하려면 -- --all)`);
 table('전체', { all: f.total }, ['all']);
+const PLACE = { top: '첫 화면', now: '영상에서 본 순위', yr: '2027년 카드', cta: '990원 안내', rk: '성격 순위', me: 'AI 풀이', saju: '사주 글자', card: '공유 카드', teaser: '리포트 미리보기', buy: '결제 카드' };
+if (f.leave && Object.keys(f.leave).length) console.log(`\n■ '나' 화면에서 어디까지 보고 나갔나 (12/29 저녁부터)\n  ${f.depth.filter((k) => f.leave[k]).map((k) => `${PLACE[k]} ${f.leave[k]}명`).join(' → ')}`);
 table('페이지별', f.byPage);
 table('유입 채널별 (ref)', f.byRef);
 table('앱 안 브라우저별', f.byApp);

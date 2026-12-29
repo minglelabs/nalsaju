@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { computeSaju } from '../engine/saju.mjs';
+import { withWords } from '../engine/words.mjs';
 import { ReportSchema } from './schema.mjs';
 import { renderReport } from './render.mjs';
 import { SYSTEM, buildUserMessage, generateViaApi, normalizeReport } from './core.mjs';
@@ -31,7 +32,7 @@ export function generateViaCli(userMessage, { system = SYSTEM, schema: zschema =
 }
 
 export async function generateReport(input, { backend = process.env.LLM_BACKEND || 'api' } = {}) {
-  const saju = computeSaju(input);
+  const saju = withWords(computeSaju(input));
   const userMessage = buildUserMessage(saju, input);
   const { report, usage } = backend === 'cli' ? generateViaCli(userMessage) : await generateViaApi(userMessage);
   normalizeReport(report);
@@ -54,7 +55,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(proces
   let data;
   if (args['dump-prompt']) {
     // 모델에 보내는 프롬프트를 그대로 파일로 저장 (프롬프트 점검·수동 생성용)
-    const saju = computeSaju(input);
+    const saju = withWords(computeSaju(input));
     fs.writeFileSync(args['dump-prompt'], JSON.stringify({ system: SYSTEM, user: buildUserMessage(saju, input), saju }, null, 1));
     console.log(`프롬프트 저장: ${args['dump-prompt']}`);
     process.exit(0);

@@ -60,9 +60,10 @@ h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 12px}
 .year p{margin:0;opacity:.88;font-size:15px}
 .yr-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yr-b{border-radius:16px;padding:14px 12px;text-align:center;background:#FFF3C9}.yr-b.c{background:#E3E9F7}
 .yr-b img{display:block;margin:0 auto 4px}.yr-b span{display:block;font-size:13px;font-weight:700;color:var(--sub)}.yr-b b{display:block;font-size:32px;line-height:1.25}.yr-b p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#3A4054;word-break:keep-all;text-wrap:balance}
-.yr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.yr-g div{border-radius:12px;padding:8px 0 5px;text-align:center;background:#F3F1EC;font-size:14px;font-weight:700;line-height:1.5}.yr-g .O{background:#FFF3C9}.yr-g .X{background:#E3E9F7}
+.yr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.yr-g div{border-radius:12px;padding:8px 0 7px;text-align:center;background:#F3F1EC;font-size:14px;font-weight:700;line-height:1.5}.yr-g .O{background:#FFF3C9}.yr-g .X{background:#E3E9F7}
 .yr-g img{display:block;margin:0 auto}.yr-g .on{outline:2.5px solid var(--accent);outline-offset:-1px}.yr-l{text-wrap:balance;word-break:keep-all;margin:12px 0 0;text-align:center;font-size:14px;font-weight:600;color:var(--sub)}
-.yr-ic{display:flex;justify-content:center;gap:10px;margin-bottom:8px}.jump{display:block;margin:-6px 0 12px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+.yr-ic{display:flex;justify-content:center;gap:10px;margin-bottom:8px}.yr-g b{display:block;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.02em}.yr-g small{display:block;font-size:12px;font-weight:600;color:var(--sub);line-height:1.4}.yr-w{text-align:center;text-wrap:balance;margin:6px 0 0}
+.now-more{display:block;margin-top:12px;text-align:center;font-size:14px;font-weight:700;color:var(--sub);text-decoration:none}
 .lock{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
 .lock li{color:var(--sub)}
 ul{margin:0;padding-left:20px}li{margin:5px 0}
@@ -187,13 +188,15 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
 </form>
 
 <div id="result" aria-live="polite">
+  <h2 id="now-title" hidden>영상에서 본 내 순위</h2>
+  <div class="card" id="now" hidden></div>
   <h2 id="yr-title"></h2>
-  <a class="jump" id="jump" href="#rk-title" hidden>영상에서 본 순위가 궁금하면 여기 ↓</a>
   <div class="card" id="yr">
     <div class="yr-top" id="yr-top"></div>
     <div class="yr-g" id="yr-g"></div>
     <p class="yr-l" id="yr-l"></p>
-    <button type="button" class="me-share" id="yr-share">내 2027년 날씨 친구한테 보내기</button>
+    <p class="fine yr-w">단어는 그 달에 들어오기 쉬운 일이에요. 영상에서 제일 먼저 보인 단어를 찾아보세요.</p>
+    <button type="button" class="me-share" id="yr-share">내 2027년 친구한테 보내기</button>
     <p class="fine">사주의 한 해는 2월 4일(입춘)에 시작해요. 그래서 2월부터 보여 드리고, 맨 끝 1월은 2028년이에요.</p>
   </div>
   <div class="card rk-cta" id="rk-cta" role="button" tabindex="0">
@@ -363,12 +366,14 @@ $('time').addEventListener('input', () => { $('notime').checked = !$('time').val
 // 인스타·스레드·공유로 온 사람: 영상에서 본 '맑은 달' 이야기로 바로 잇는다. 친구가 보낸 순위 링크로 왔으면 순위부터. 다른 페이지 링크는 폼 아래로 내린다
 const SNS = /^(ig|th|dm|rank|card|year)$/.exec(new URLSearchParams(location.search).get('ref') || '')?.[0];
 const RANK_FIRST = !!FROM || SNS === 'rank';
+// 인스타·스레드에서 온 사람: 방금 나간 영상이 물은 것의 답부터 보여 준다. 마지막 영상이 '단어가 오는 달'이면 2027년 카드가, 순위면 그 순위가 맨 앞
+const FRESH = !RANK_FIRST && /^(ig|th|dm)$/.test(REF) ? RankMe.fresh() : [], WORD_FIRST = FRESH[0] === 'words', NOW = WORD_FIRST ? [] : FRESH.filter((id) => id !== 'words'), RANKY = RANK_FIRST || NOW.length > 0;
 const wxImg = (k, z) => `<img src="/wx-${k}.png" width="${z}" height="${z}" alt="">`;
 if (SNS) {
-  document.querySelector('.eyebrow').innerHTML = RANK_FIRST ? '생일만 넣으면 바로 나와요' : `<span class="yr-ic">${wxImg('sun', 64)}${wxImg('cloud', 64)}${wxImg('rain', 64)}</span>생일만 넣으면 바로 나와요`;
-  document.querySelector('.hero h1').innerHTML = RANK_FIRST ? '나는 <em>몇 위</em>일까?' : '내 2027년,<br><em>맑은 달</em>은 몇 월일까?';
-  document.querySelector('.hero p').innerHTML = !RANK_FIRST ? '가장 맑은 달과 조심할 달을 무료로 알려 드려요<br>화 · 돈복 · 손절 순위 18가지도 함께' : FROM ? `‘${FROM.name}’ 순위부터 보여 드려요<br>내 생일도, 친구 생일도 넣어 보세요` : '돈복 · 손절 · 화 · 서운함까지 18가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
-  $('go').textContent = RANK_FIRST ? '내 순위 무료로 보기' : '내 2027년 무료로 보기';
+  document.querySelector('.eyebrow').innerHTML = RANKY ? '생일만 넣으면 바로 나와요' : `<span class="yr-ic">${wxImg('sun', 64)}${wxImg('cloud', 64)}${wxImg('rain', 64)}</span>생일만 넣으면 바로 나와요`;
+  document.querySelector('.hero h1').innerHTML = RANKY ? '나는 <em>몇 위</em>일까?' : WORD_FIRST ? '그 단어,<br><em>몇 월</em>에 올까?' : '내 2027년,<br><em>맑은 달</em>은 몇 월일까?';
+  document.querySelector('.hero p').innerHTML = NOW.length ? '영상에서 본 순위부터 보여 드려요<br>그 단어가 2027년 몇 월에 오는지도 무료' : WORD_FIRST ? '제일 먼저 보인 단어가 오는 달을 무료로 알려 드려요<br>영상에서 본 순위 19가지도 함께' : !RANK_FIRST ? '가장 맑은 달과 조심할 달을 무료로 알려 드려요<br>화 · 돈복 · 손절 순위 19가지도 함께' : FROM ? `‘${FROM.name}’ 순위부터 보여 드려요<br>내 생일도, 친구 생일도 넣어 보세요` : '돈복 · 손절 · 화 · 서운함까지 19가지<br>내 생일도, 그 사람 생일도 넣어 보세요';
+  $('go').textContent = RANKY ? '내 순위 무료로 보기' : WORD_FIRST ? '몇 월인지 무료로 보기' : '내 2027년 무료로 보기';
   $('form').after($('hero-links'));
   $('concern').placeholder = '예: 이 사람이랑 계속 가도 될까요? 2027년에 연애운은 언제 와요?';
 }
@@ -426,29 +431,31 @@ $('form').addEventListener('submit', (e) => {
   const [title, desc] = YEAR_MEANING[s.year2027.stemTenGod];
   $('r-year').textContent = title;
   $('r-year-desc').textContent = `2027년은 '불'의 해입니다. '${PLAIN[s.dayMaster.element]}'의 날에 태어난 ${name}님에게 불은 ${withEul(FIRE_MEANS[s.year2027.stemTenGod])} 뜻합니다. ${desc}`;
-  const { best, caution, dry } = renderYear(s, $('name').value.trim());
+  const { best, caution, dry, luck } = renderYear(s, $('name').value.trim());
   renderTeaser(s, name);
   renderShare(s, $('name').value.trim(), title);
   $('result').style.display = 'block';
   $('rk-title').textContent = `${$('name').value.trim() ? name + '님' : '내'} 성격 순위`;
-  RankMe.render($('rk'), s.pillars.day.hanja, [...(FROM ? [FROM.id] : []), ...(/^(ig|th|dm)$/.test(REF) ? RankMe.live() : [])]);
+  RankMe.render($('rk'), s.pillars.day.hanja, [...(FROM ? [FROM.id] : []), ...(/^(ig|th|dm)$/.test(REF) && !NOW.length ? RankMe.live() : [])]); // 맨 앞에 이미 크게 보여 줬으면 되풀이하지 않는다
   const money = RankMe.of(s.pillars.day.hanja).find((r) => r.id === 'money27').rank;
-  $('rk-cta-t').innerHTML = RANK_FIRST ? `2027년 돈복 ${money}위,<br>돈이 ${money <= 28 ? '들어오기' : '새기'} 쉬운 달은 언제일까?` : `가장 맑은 ${best}엔 뭘 시작하면 좋을까?<br>${dry ? '열두 달마다 할 일은 뭘까?' : `조심할 ${caution}엔 뭘 피해야 할까?`}`;
-  $('jump').hidden = RANK_FIRST || !/^(ig|th|dm)$/.test(REF);
+  $('rk-cta-t').innerHTML = RANK_FIRST ? `2027년 돈복 ${money}위,<br>돈이 ${money <= 28 ? '들어오기' : '새기'} 쉬운 달은 언제일까?` : `‘${luck[0]}’의 ${luck[1]}엔 뭘 하면 좋을까?<br>${dry ? '열두 달마다 할 일은 뭘까?' : `조심할 ${caution}엔 뭘 피해야 할까?`}`;
+  $('now').hidden = $('now-title').hidden = !NOW.length;
+  if (NOW.length) RankMe.renderNow($('now'), s.pillars.day.hanja, NOW);
   window.Track?.ev('calc');
   loadReading(s, lastInput.gender, $('name').value.trim());
-  $(RANK_FIRST ? 'rk-title' : 'yr-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $(RANK_FIRST ? 'rk-title' : NOW.length ? 'now-title' : 'yr-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 function renderYear(s, name) {
   const { best, caution } = ShareCard.bestAndCaution(s.months2027), of = (k) => s.months2027.find((mo) => mo.mainMonth === k), dry = of(caution).tone !== '주의', n = (t) => s.months2027.filter((mo) => mo.tone === t).length;
-  $('yr-title').textContent = `${name ? name + '님의' : '내'} 2027년 날씨 예보`;
+  const words = Saju.yearWords(s), monthOf = (w) => s.months2027[words.indexOf(w)].mainMonth, luck = ['돈복', '설렘', '고백', '승진'].map((w) => [w, monthOf(w)]).find(([, m]) => m !== caution); // 990원 안내에 쓸 좋은 단어(조심할 달이면 다음 것)
+  $('yr-title').textContent = WORD_FIRST ? `${name ? name + '님의' : '내'} 2027년, 그 단어는 몇 월?` : `${name ? name + '님의' : '내'} 2027년 날씨 예보`;
   $('yr-top').innerHTML = `<div class="yr-b">${wxImg('sun', 64)}<span>가장 맑은 달</span><b>${best}</b><p>${BEST_DO[of(best).stemTenGod]}</p></div>`
     + (dry ? `<div class="yr-b c">${wxImg('cloud', 64)}<span>비 오는 달</span><b>없음</b><p>드물게 비가 없는 해예요. 제일 흐린 ${caution}만 천천히 가세요</p></div>` : `<div class="yr-b c">${wxImg('rain', 64)}<span>조심할 달</span><b>${caution}</b><p>${CARE_DO[of(caution).stemTenGod]}</p></div>`);
-  $('yr-g').innerHTML = s.months2027.map((mo) => `<div class="${WX[mo.tone][1]}${mo.mainMonth === best || (mo.mainMonth === caution && !dry) ? ' on' : ''}">${wxImg(WX[mo.tone][0], 40)}${mo.mainMonth}</div>`).join('');
+  $('yr-g').innerHTML = s.months2027.map((mo, i) => `<div class="${WX[mo.tone][1]}${mo.mainMonth === best || (mo.mainMonth === caution && !dry) ? ' on' : ''}">${wxImg(WX[mo.tone][0], 40)}<small>${mo.mainMonth}</small><b>${words[i]}</b></div>`).join('');
   $('yr-l').textContent = [['맑은 달', '기회'], ['쉬어 가는 달', '평온'], ['조심할 달', '주의']].map(([w, t]) => `${w} ${n(t)}번`).join(' · ');
-  $('yr-share').onclick = () => { window.Track?.ev('share', 'year'); RankMe.send($('yr-share'), `내 2027년 제일 맑은 달은 ${best}이래 ☀️ 너는 몇 월이야?`, 'https://saju.minglelabs.app/?ref=year'); };
-  return { best, caution, dry };
+  $('yr-share').onclick = () => { window.Track?.ev('share', 'year'); RankMe.send($('yr-share'), `나 2027년에 돈복은 ${monthOf('돈복')}, 고백은 ${monthOf('고백')}이래 ☀️ 너는 몇 월이야?`, 'https://saju.minglelabs.app/?ref=year'); };
+  return { best, caution, dry, luck };
 }
 
 function renderTeaser(s, name) {
@@ -559,13 +566,12 @@ $('teaser').addEventListener('click', openFull);
 const rkCta = () => { window.Track?.ev('teaser', RANK_FIRST ? 'rk' : 'yr'); openFull(); };
 $('rk-cta').addEventListener('click', rkCta);
 $('rk-cta').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rkCta(); } });
-$('jump').addEventListener('click', () => window.Track?.ev('jump')); // 순위 영상을 보고 온 사람이 얼마나 되는지
-// 아래에 붙어 다니는 구매 바: 날씨와 순위를 다 본 뒤부터 보이고, 결제 카드가 보이면 숨는다
+// 아래에 붙어 다니는 구매 바: 열두 달을 다 본 뒤부터 보이고, 990원 안내나 결제 카드가 화면에 있으면 숨는다
 const syncBar = () => {
   const vis = $('result').style.display === 'block' && salesOpen;
-  const passed = vis && $('me-title').getBoundingClientRect().top < innerHeight * 0.4;
-  const card = $('buy-card').getBoundingClientRect();
-  $('buybar').classList.toggle('on', passed && card.top > innerHeight * 0.7);
+  const passed = vis && $('yr-l').getBoundingClientRect().bottom < innerHeight * 0.5, cta = $('rk-cta').getBoundingClientRect();
+  const card = $('buy-card').getBoundingClientRect(), ctaSeen = cta.bottom > 60 && cta.top < innerHeight - 90;
+  $('buybar').classList.toggle('on', passed && !ctaSeen && card.top > innerHeight * 0.7);
 };
 addEventListener('scroll', syncBar, { passive: true });
 $('buybar-btn').addEventListener('click', () => { window.Track?.ev('teaser', 'bar'); openFull(); });

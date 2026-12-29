@@ -38,15 +38,22 @@
       say: ['맛있는 거 하나면 바로 풀려요', '먼저 말 걸어 주면 금방 풀려요', '사과는 받아도 시간이 좀 걸려요', '말보다 달라진 행동을 봐야 풀려요'] },
     { id: 'worry', icon: '📱', name: '연락 안 되면 불안', stem: [3, 8, 2, 10, 6, 5, 9, 1, 7, 4], branch: [5, 9, 11, 2, 4, 10, 1, 7, 12, 8, 3, 6],
       say: ['답장이 늦으면 최악부터 떠올라요', '괜찮은 척해도 폰을 자꾸 봐요', '바쁘겠지 하고 한 시간은 버텨요', '연락 안 된 줄도 모르고 지나가요'] },
-    // 돈복만 해마다 바뀐다: 2027년(丁未) 두 글자가 태어난 날 두 글자에게 재물·합이면 높고 충·형·해면 낮다
+    // 돈복은 해마다 바뀐다: 2027년(丁未) 두 글자가 태어난 날 두 글자에게 재물·합이면 높고 충·형·해면 낮다
     { id: 'money27', icon: '💰', name: '2027년 돈복 많음', stem: [8, 7, 3, 5, 2, 1, 6, 4, 10, 9], branch: [3, 1, 9, 10, 7, 8, 12, 6, 5, 4, 2, 11],
       say: ['돈이 제 발로 걸어 들어오기 쉬운 해예요', '일한 만큼 차곡차곡 쌓이기 쉬운 해예요', '월급이 통장을 스치고 지나가기 쉬운 해예요', '안 쓰는 게 버는 거인 해예요'] },
+    // 잘 풀림도 해마다 바뀐다: 2027년 두 글자가 도와주는 글자(식신·정인·정관)이거나 합이면 높고 충·형·해면 낮다
+    { id: 'luck27', icon: '🌅', name: '2027년 잘 풀림', stem: [6, 9, 2, 4, 8, 5, 7, 1, 10, 3], branch: [1, 2, 6, 11, 5, 9, 12, 4, 7, 8, 3, 10],
+      say: ['가는 곳마다 문이 딱 맞춰 열리기 쉬운 해예요', '조금만 서두르면 초록불로 바뀌기 쉬운 해예요', '하나를 놓치면 더 나은 게 뒤따라오기 쉬운 해예요', '무리하지 말고 충전해 두면 좋은 해예요'] },
   ];
   // 릴스가 나가는 시각(한국 시간)과 그 영상이 말하는 순위. 인스타에서 온 사람에게 방금 나간 영상의 순위부터 보여 준다.
   const AIR = [['ghost', '2026-12-23T12:30'], ['cut', '2026-12-24T20:30'], ['anger', '2026-12-26T12:30'], ['money27', '2026-12-26T22:00'],
-    ['anger', '2026-12-27T22:00'], ['fine', '2026-12-28T12:30'], ['grudge', '2026-12-28T22:00'], ['give', '2026-12-30T20:30'],
-    ['burst', '2027-01-01T20:30'], ['reply', '2027-01-03T12:30'], ['anger', '2027-01-03T20:30']];
-  const live = (now = Date.now()) => [...new Set(AIR.filter(([, at]) => Date.parse(`${at}:00+09:00`) <= now).map(([id]) => id).reverse())];
+    ['anger', '2026-12-27T22:00'], ['fine', '2026-12-28T12:30'], ['grudge', '2026-12-28T22:00'], ['words', '2026-12-29T18:30'], ['alone', '2026-12-29T22:00'],
+    ['luck27', '2026-12-30T18:00'], ['give', '2026-12-30T20:30'], ['noret', '2026-12-30T22:00'], ['words', '2026-12-31T18:00'], ['worry', '2026-12-31T22:00'],
+    ['impr', '2027-01-01T10:00'], ['give', '2027-01-01T18:00'], ['burst', '2027-01-01T20:30'], ['crush', '2027-01-02T18:00'], ['reply', '2027-01-03T12:30'], ['anger', '2027-01-03T20:30']];
+  // 이미 나간 영상이 물은 것을 최근 것부터. 'words'는 '제일 먼저 보인 단어, 몇 월에 올까?' 영상(답은 2027년 카드의 단어)이라 순위가 아니다
+  const aired = (within, now) => [...new Set(AIR.map(([id, at]) => [id, now - Date.parse(`${at}:00+09:00`)]).filter(([, ago]) => ago >= 0 && ago < within).map(([id]) => id).reverse())];
+  const live = (now = Date.now()) => aired(Infinity, now).filter((id) => id !== 'words');
+  const fresh = (now = Date.now()) => aired(48 * 3600e3, now); // 이틀 안에 나간 것만
   const days = Array.from({ length: 60 }, (_, i) => STEMS[i % 10] + BRANCHES[i % 12]);
   const score = (t, d) => t.stem[STEMS.indexOf(d[0])] * 1.2 + t.branch[BRANCHES.indexOf(d[1])];
   const tables = TOPICS.map((t) => [...days].sort((a, b) => score(t, b) - score(t, a) || days.indexOf(a) - days.indexOf(b)));
@@ -69,17 +76,26 @@
     el.innerHTML = open.map(row).join('')
       + `<details class="rk-more"><summary>나머지 순위 ${rest.length}개 더 보기</summary>${rest.map(row).join('')}</details>`
       + `<button type="button" class="me-share" id="rk-share">내 순위 친구한테 보내기</button>
-      <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요. 돈복은 2027년의 두 글자와 태어난 날의 두 글자를 맞춰 본 거예요.</p>`;
+      <p class="fine">태어난 날 60가지를 줄 세운 재미용 순위예요. 띠나 달이 같아도 태어난 날이 다르면 순위가 달라요. 2027년 순위 두 가지는 2027년의 두 글자와 태어난 날의 두 글자를 맞춰 본 거예요.</p>`;
     const btn = el.querySelector('#rk-share');
     btn.onclick = () => { // 받은 친구에게 같은 순위부터 보여 준다
       window.Track?.ev('share', 'rank');
       send(btn, `나 ‘${best.name}’ 생일 60가지 중 ${best.rank}위래 ${best.icon} 너는 몇 위야?`, `https://saju.minglelabs.app/?ref=rank&t=${best.id}`);
     };
   }
+  // 영상에서 본 순위: 가장 최근 것은 크게, 그 앞 영상 두 편은 작게(어느 영상을 보고 왔는지는 알 수 없어서). 친구에게 보내면 친구도 같은 순위부터 본다.
+  function renderNow(el, dayHanja, ids) {
+    const all = of(dayHanja), L = ids.slice(0, 3).map((id) => all.find((x) => x.id === id)), r = L[0];
+    el.innerHTML = L.map((r, i) => `<div class="rk${i ? '' : ' top'}"><div class="rk-h"><span>${r.icon} ${r.name}</span><b>${r.rank}위<small>/60</small></b></div>
+      ${i ? '' : `<div class="rk-bar"><i style="width:${Math.round((61 - r.rank) / 60 * 100)}%"></i></div>`}<p>${r.say}</p></div>`).join('')
+      + `<button type="button" class="me-share">친구는 몇 위? 보내 보기</button><a class="now-more" href="#rk-title">돈복 · 화 · 손절… 순위 ${TOPICS.length}가지 다 보기 ↓</a>`;
+    const btn = el.querySelector('button');
+    btn.onclick = () => { window.Track?.ev('share', 'now'); send(btn, `나 ‘${r.name}’ 60가지 중 ${r.rank}위래 ${r.icon} 너는 몇 위야?`, `https://saju.minglelabs.app/?ref=rank&t=${r.id}`); };
+  }
   // 글과 링크를 공유창으로 보낸다. 공유창이 없으면 복사한다.
   async function send(btn, text, url) {
     try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); btn.textContent = '복사했어요. 카톡에 붙여 넣어 주세요'; } catch { btn.textContent = '이 화면을 캡처해서 보내 주세요'; }
   }
-  window.RankMe = { of, live, render, send, days, topic: (id) => TOPICS.find((t) => t.id === id) };
+  window.RankMe = { of, live, fresh, render, renderNow, send, days, topic: (id) => TOPICS.find((t) => t.id === id) };
 })();

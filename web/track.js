@@ -49,5 +49,11 @@
       io.observe(card);
     }
   };
+  // 어디까지 보고 나갔는지: 화면이 가려질 때(뒤로 가기, 앱 전환) 가장 깊이 본 자리 이름을 보낸다. 돌아와서 더 내려가면 한 번 더 간다
+  const DEPTH = [['now', 'now'], ['yr', 'yr'], ['rk-cta', 'cta'], ['rk', 'rk'], ['me', 'me'], ['r-pillars', 'saju'], ['share-card', 'card'], ['teaser', 'teaser'], ['buy-card', 'buy']];
+  let deep = -1;
+  const look = () => DEPTH.forEach(([id, ], i) => { const r = i > deep && document.getElementById(id)?.getBoundingClientRect(); if (r && r.height && r.top < innerHeight * .6) deep = i; });
+  addEventListener('scroll', look, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && VARIANT[path] === 'single') { look(); ev('leave', deep < 0 ? 'top' : DEPTH[deep][1]); }; });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
 })();

@@ -2,6 +2,7 @@
 // 정적 파일(web/)은 Cloudflare가 바로 내보내고, /api/* 와 /r/* 만 이 코드가 처리한다.
 import Anthropic from '@anthropic-ai/sdk';
 import { computeSaju } from '../engine/saju.mjs';
+import { withWords } from '../engine/words.mjs';
 import { computeCouple } from '../engine/couple.mjs';
 import { computeFamily, isUnder14, ROLES, MAX_MEMBERS } from '../engine/family.mjs';
 import { buildUserMessage, generateViaApi, normalizeReport } from '../report/core.mjs';
@@ -205,7 +206,7 @@ async function writeBody(env, order) {
     const { report, usage } = await generateViaApi(buildPetMessage(petForPrompt(c), order.input), client, { system: PET_SYSTEM, schema: PetSchema });
     return { kind: 'pet', pet: petSnapshot(c), report: normalizePet(report), usage };
   }
-  const saju = computeSaju(order.input);
+  const saju = withWords(computeSaju(order.input));
   if (env.LLM_MOCK === '1') return { saju, report: structuredClone(sample.report), usage: null }; // 로컬 개발 전용
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const { report, usage } = await generateViaApi(buildUserMessage(saju, order.input), client);
@@ -291,7 +292,7 @@ async function stats(request, env) {
 // 이용 통계: 어느 단계까지 왔는지 한 줄씩 적는다 (web/track.js가 보낸다).
 // 이름·생년월일·이메일 같은 입력값과 IP는 받지도 저장하지도 않는다. 1년 지난 줄은 지운다.
 const EV_PAGES = new Set(['single', 'couple', 'family', 'pet', 'kid', 'seo', 'unknown']);
-const EV_STEPS = ['view', 'calc', 'teaser', 'buy_seen', 'buy_click', 'checkout', 'paid', 'pay_err', 'pay_fail', 'share', 'sample', 'reading', 'seo_go', 'jump'];
+const EV_STEPS = ['view', 'calc', 'teaser', 'buy_seen', 'buy_click', 'checkout', 'paid', 'pay_err', 'pay_fail', 'share', 'sample', 'reading', 'seo_go', 'jump', 'leave'];
 const EV_APPS = new Set(['', 'ig', 'threads', 'fb', 'kakao', 'naver', 'line', 'yt']);
 const kstDay = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
 
@@ -319,6 +320,7 @@ async function track(request, env) {
 
 // 단계별 사람 수(탭 기준, 중복 없이). ref=qa는 우리 시험이라 뺀다.
 //   curl -H "Authorization: Bearer <ADMIN_KEY>" "https://saju.minglelabs.app/api/admin/funnel?days=7"
+const DEPTH = ['top', 'now', 'yr', 'cta', 'rk', 'me', 'saju', 'card', 'teaser', 'buy']; // web/track.js의 leave가 보내는 자리 이름, 위에서 아래 순서
 async function funnel(request, env) {
   const url = new URL(request.url);
   const key = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') || url.searchParams.get('key');
@@ -342,7 +344,11 @@ async function funnel(request, env) {
   const [total, byPage, byRef, byDay, byApp, byDev] = await Promise.all([
     group("'all'"), group('page'), group("CASE WHEN ref = '' THEN 'direct' ELSE ref END"), group('day'), group("CASE WHEN app = '' THEN 'browser' ELSE app END"), group('dev'),
   ]);
-  return json({ since, all, abroad: bots?.n || 0, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
+  // 무료 결과를 본 사람이 어디까지 내려가 보고 나갔는지(한 사람은 가장 깊은 자리 한 번만)
+  const { results: outs } = await env.EVENTS.prepare(`SELECT DISTINCT sid, x FROM ev WHERE ${where} AND step = 'leave'`).bind(since).all(), deep = {}, leave = {};
+  for (const { sid, x } of outs) deep[sid] = Math.max(deep[sid] ?? -1, DEPTH.indexOf(x));
+  for (const i of Object.values(deep)) if (i >= 0) leave[DEPTH[i]] = (leave[DEPTH[i]] || 0) + 1;
+  return json({ since, all, leave, depth: DEPTH, abroad: bots?.n || 0, steps: EV_STEPS, total: total.all || {}, byPage, byRef, byDay, byApp, byDev });
 }
 
 const PAGE_HEADERS = {

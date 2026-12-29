@@ -86,7 +86,7 @@ p{margin:0 0 12px}
 .month:last-child{border:0}
 .month .m{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
 .month .gz{font:600 13px "Noto Serif KR","Apple Myungjo",serif;color:var(--sub)}
-.month .pd{font-size:11px;color:var(--sub)}
+.month .pd{font-size:11px;color:var(--sub)}.month .wd{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:99px;background:#FFF3C9;font-size:12px;font-weight:700}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
 .month h4{margin:0 0 4px;font-size:16px}
 .month p{font-size:15px;margin:0 0 6px}
@@ -147,7 +147,7 @@ html,body{overflow-x:clip}
   <div class="note" style="margin:0 0 6px">절기 기준으로 나눈 열두 달입니다. 초록은 기회, 회색은 평온, 주황은 주의가 필요한 달입니다.</div>
   <div class="card" style="padding:4px 20px">
   ${saju.months2027.map((m) => { const r = byIndex[m.index] ?? {}; return `<div class="month">
-    <div><div class="m">${m.mainMonth}</div><div class="gz">${m.hanja} ${m.ko}</div><div class="pd">${m.period}</div></div>
+    <div><div class="m">${m.mainMonth}</div><div class="gz">${m.hanja} ${m.ko}</div><div class="pd">${m.period}</div>${m.word ? `<div class="wd">${esc(m.word)}</div>` : ''}</div>
     <div><h4>${esc(r.title)}<span class="badge" style="color:${TONE[m.tone][0]};background:${TONE[m.tone][1]}">${m.tone}</span></h4><p>${esc(r.text)}</p><div class="adv">→ ${esc(r.advice)}</div></div>
   </div>`; }).join('')}
   </div>
