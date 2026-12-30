@@ -33,3 +33,11 @@ REELS['pick-when'] = { beat: .42, n: 6, hold: 2.4, bgm: 'party', tail: .9, snd: 
       if (!open) { g.save(); g.translate(0, -40); g.scale(1.12, 1.12); fn(q); g.restore(); T0_(w, 0, 134, 92); } else { T0_(w, 0, -112, 76, '#6B5D7D'); T0_('?', 0, 6, 210, '#E8342C'); T0_('월', 0, 134, 82); } }); });
   title(['*하나만* 골라 보세요', '2027년 *몇 월*에 올까?'], t, { z: [128, 120], y: [282, 424] });
 } };
+
+// ---- 3. 12/30: 주제별로 단어를 줄인 '몇 월에 올까?' 3편(대본·캡션 shorts/mix-scripts.mjs n 161~163). 단어는 W12 안에서만.
+const WC = { 돈복: '#FFE58A', 승진: '#CDEFC4', 합격: '#D6E8FF', 고백: '#FFC9D6', 설렘: '#FFD6EC', 칭찬: '#FFF1B8', 여행: '#BFE6FF', 이사: '#FFD9B0', 도전: '#FFCFB8', 휴식: '#D9CCF7', 여유: '#D4F2E4', 새친구: '#E8DDFF' };
+const whenReel = (id, o) => { const R = wordsReel({ cta: CTA27, bgm: 'dreamy', z: [120, 124], ...o }), W4 = o.words.slice(0, 4).map((w) => [w, WC[w]]);
+  REELS[id] = { ...R, tail: .9, extra: endPhone, draw(t, T) { if (t >= T.T1) { const p = t - T.T1; bg(VIO, '#8A5AF5', 'dots'); phoneW(on2(t), on2(p), W4); title(['여러분은 *몇 월*일까요?', '*프로필 링크*에서 무료 확인'], t, { z: [112, 104], k: back(p / .22, 2) }); } else R.draw(t, { ...T, total: 1e9 }); } }; };
+whenReel('when-love', { words: ['고백', '설렘', '새친구'], seed: 5171, title: ['제일 먼저 보인 단어', '*2027년 연애*는 몇 월?'], bg: '#8E4FB8', dot: '#9C5FC4', t1: '#F5EEFA', t2: '#FCF9FE', trio: ['dog', 'sheep', 'parrot'] });
+whenReel('when-money', { words: ['돈복', '승진', '합격', '도전', '이사'], seed: 6283, title: ['제일 먼저 보인 단어', '*2027년 돈·일*은 몇 월?'], bg: '#C98A12', dot: '#D49A26', t1: '#FFF6E3', t2: '#FFFCF4', trio: ['squirrel', 'elephant', 'turtle'] });
+whenReel('when-me', { words: ['휴식', '여유', '칭찬', '여행'], seed: 7397, title: ['제일 먼저 보인 단어', '*2027년 나를 위한 달*은?'], bg: '#3D6FB6', dot: '#4C7EC4', t1: '#EEF4FB', t2: '#F9FBFE', trio: ['wolf', 'hedgehog', 'snake'] });
