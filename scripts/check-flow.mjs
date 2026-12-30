@@ -1,4 +1,4 @@
-// 손님이 지나는 길을 휴대폰 크기의 진짜 크롬으로 확인한다: 첫 화면 → 생일 넣기 → 결과(영상에서 본 답이 맨 앞) → 다른 순위로 → 궁금한 것 고르기 → 결제 카드.
+// 손님이 지나는 길을 휴대폰 크기의 진짜 크롬으로 확인한다: 첫 화면 → 생일 넣기 → 결과(영상에서 본 답이 맨 앞) → 다른 순위로 → 궁금한 것의 답 → 그 자리에서 올라오는 결제 카드 → 뒤로 가면 닫힘.
 // 다섯 페이지에 적힌 가격이 서버가 실제로 받는 값과 같은지도 본다.
 // 인스타에서 온 사람의 화면은 방금 나간 릴스에 따라 달라서(web/rank-me.js의 AIR) 화면 속 시계를 정해 놓고 본다.
 // 사용: node scripts/check-flow.mjs                               (로컬 wrangler dev, 8791)
@@ -23,9 +23,13 @@ const run = async (name, path, width, birth, first, at) => {
   const ck = { '결과로 내려감': (await top(first)) === 0, '옆으로 안 넘침': await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '깨진 그림 없음': await p.evaluate(() => ![...document.images].some((i) => i.offsetWidth && !i.naturalWidth)) };
   ck['단어 열두 개'] = await p.evaluate(() => new Set([...document.querySelectorAll('#yr-g b')].map((e) => e.textContent)).size === 12);
   if (first === 'now-title') { ck['영상 순위가 보임'] = await p.evaluate(() => /위/.test(document.querySelector('#now .rk-h b').textContent)); await p.tap('.now-more'); await wait(900); ck['다른 순위로 건너뜀'] = (await top('rk-title')) === 0; }
-  const go = async (sel) => { await p.evaluate(() => document.getElementById('rk-cta').scrollIntoView()); await wait(150); await p.tap(sel); await wait(1300); return (await top('buy-card')) === 0; };
-  ck['고른 질문이 결제 카드에'] = await go('#qs button:nth-child(2)') && await p.evaluate(() => document.getElementById('concern').value === '이 사람이랑 계속 가도 될까요?' && document.activeElement.id !== 'concern');
-  ck['가격 안내로 이어짐'] = await go('#rk-cta-go'); await p.screenshot({ path: `${OUT}${name}-3.png` });
+  const go = async (sel) => { await p.evaluate(() => document.getElementById('rk-cta').scrollIntoView()); await wait(150); await p.tap(sel); await wait(1300); return p.evaluate(() => { const r = document.getElementById("buy-card").getBoundingClientRect(), b = document.getElementById("buy").getBoundingClientRect(); return document.documentElement.classList.contains("sheet") && Math.abs(r.bottom - innerHeight) < 2 && r.top >= 0 && b.bottom <= innerHeight; }); };
+  const back = async () => { const y = await p.evaluate(() => scrollY); await p.goBack().catch(() => {}); await wait(300); return p.evaluate((y) => !document.documentElement.classList.contains('sheet') && Math.abs(scrollY - y) < 2 && document.getElementById('result').style.display === 'block', y); };
+  await p.evaluate(() => document.getElementById('rk-cta').scrollIntoView()); await wait(150); ck['누르기 전에 답이 있음'] = await p.evaluate(() => /모두 [234]번/.test(document.getElementById('aw').textContent));
+  await p.tap('#qs button:nth-child(2)'); await wait(200); await p.screenshot({ path: `${OUT}${name}-3.png` }); ck['누르면 그 질문의 답'] = await p.evaluate(() => /그 사람과/.test(document.getElementById('aw').textContent) && !document.documentElement.classList.contains('sheet'));
+  ck['결제 카드가 올라오고 결제 버튼까지 한 화면'] = await go('#aw button'); await p.screenshot({ path: `${OUT}${name}-4.png` });
+  ck['고른 질문이 주문에'] = await p.evaluate(() => /^이 사람이랑 계속 가도/.test(document.getElementById('concern').value) && document.activeElement.id !== 'concern'); ck['뒤로 가면 카드만 닫힘'] = await back();
+  ck['버튼으로도 열림'] = await go('#rk-cta-go'); ck['다시 닫힘'] = await back();
   await p.screenshot({ path: `${OUT}${name}-all.png`, clip: { x: 0, y: await p.evaluate((id) => scrollY + document.getElementById(id).getBoundingClientRect().top - 10, first), width, height: 1900 }, captureBeyondViewport: true });
   ck['오류 없음'] = !err.length; const no = Object.entries(ck).filter(([, v]) => !v).map(([k]) => k); bad += no.length;
   console.log(`${no.length ? '✗' : '✓'} ${path} (${width}px) ${no.length ? '실패: ' + no.join(', ') + ' ' + err.join(' | ') : Object.keys(ck).join(' · ')}`); await c.close();
@@ -38,7 +42,7 @@ const late = async (name, act, id) => {
   await p.setViewport({ width: 375, height: 667, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await p.goto(BASE + '/', { waitUntil: 'load' });
   await p.addStyleTag({ content: 'html{overflow-anchor:none!important}' }); await p.type('#birth', '19980417'); await p.tap('#go'); await wait(1300);
   await act(p); const before = await top(); await p.waitForFunction(() => !document.getElementById('me-body').hidden, { timeout: 8000 }); await wait(700); const after = await top();
-  const deep = await p.evaluate(() => ((document.getElementById('buy-card').getBoundingClientRect().top - document.getElementById('yr-title').getBoundingClientRect().top) / innerHeight).toFixed(1)), ok = Math.abs(after - before) <= 2 || (id === 'buy-card' && after === 0);
+  const deep = await p.evaluate(() => ((document.getElementById('buy-slot').getBoundingClientRect().top - document.getElementById('yr-title').getBoundingClientRect().top) / innerHeight).toFixed(1)), ok = Math.abs(after - before) <= 2 ;
   await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${OUT}${name}.png`, fullPage: true });
   bad += !ok; console.log(`${ok ? '✓' : '✗'} AI 풀이가 늦게 떠도 ${name === 'late-tap' ? '결제 카드가' : '미리보기가'} 제자리 (${before} → ${after}px) · 결과 맨 위에서 결제 카드까지 ${deep}화면`); await c.close();
 };
@@ -52,5 +56,5 @@ const prices = async () => {
     bad += !ok; console.log(`${ok ? '✓' : '✗'} ${path} 적힌 가격 ${[...new Set(got)].join(', ') || '없음'} (${got.length}곳) = 받는 가격 ${want}`); await c.close();
   }));
 };
-await Promise.all([prices(), late('late-tap', async (p) => { await p.evaluate(() => document.getElementById('rk-cta').scrollIntoView()); await wait(150); await p.tap('#rk-cta-go'); }, 'buy-card'), late('late-read', (p) => p.evaluate(() => { document.getElementById('t-title').scrollIntoView(); }), 't-title'), run('default', '/', 375, '19950211', 'yr-title'), run('ig-rank', '/?ref=ig', 320, '19980727', 'now-title', '2026-12-29T22:30'), run('ig-word', '/?ref=ig', 375, '19980417', 'yr-title', '2026-12-29T19:00'), run('ig-old', '/?ref=ig', 390, '20010909', 'yr-title', '2027-01-20T12:00'), run('year', '/?ref=year', 360, '19940225', 'yr-title'), run('rank', '/?ref=rank&t=anger', 375, '19950118', 'rk-title'), run('th', '/?ref=th', 430, '19870605', 'now-title', '2027-01-01T11:00')]);
+await Promise.all([prices(), late('late-tap', async (p) => { await p.evaluate(() => document.getElementById('rk-cta').scrollIntoView()); await wait(150); await p.tap('#rk-cta-go'); await wait(450); }, 'buy-card'), late('late-read', (p) => p.evaluate(() => { document.getElementById('t-title').scrollIntoView(); }), 't-title'), run('default', '/', 375, '19950211', 'yr-title'), run('ig-rank', '/?ref=ig', 320, '19980727', 'now-title', '2026-12-29T22:30'), run('ig-word', '/?ref=ig', 375, '19980417', 'yr-title', '2026-12-29T19:00'), run('ig-old', '/?ref=ig', 390, '20010909', 'yr-title', '2027-01-20T12:00'), run('year', '/?ref=year', 360, '19940225', 'yr-title'), run('rank', '/?ref=rank&t=anger', 375, '19950118', 'rk-title'), run('th', '/?ref=th', 430, '19870605', 'now-title', '2027-01-01T11:00')]);
 await b.close(); process.exit(bad ? 1 : 0);

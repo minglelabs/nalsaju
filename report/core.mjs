@@ -26,10 +26,16 @@ ${CHARM_RULES}
 - 죽음, 사고, 이혼, 파산 같은 일을 예언하지 않습니다. 부적이나 굿, 추가 결제를 권하지 않습니다.
 - 삼재는 samjae 값이 있을 때만, 올해로 끝난다는 점과 함께 담담하게 언급합니다.`;
 
-export function buildUserMessage(saju, { name, concern }) {
+export function buildUserMessage(saju, { name, concern }, ask) {
   return [
     `고객 이름: ${name || '고객'}`,
     concern ? `고객이 적은 올해의 고민: ${concern}` : '고객이 따로 적은 고민은 없습니다.',
+    ...(ask ? ['', '무료 화면에서 보다가 잠긴 답 (리포트 맨 앞의 answer에 씁니다. 아래 달을 바꾸지 말고, 월별 풀이와 분야별 글도 이 달들과 어긋나지 않게 씁니다)',
+      `- 주제: ${ask.good}`,
+      `- 이미 보여 준 달: ${ask.shown.month} (${ask.shown.how})`,
+      `- 잠겨 있던 좋은 달: ${ask.rest.join(', ')} → answer.months에 이 순서대로 모두`,
+      `- 잠겨 있던 조심할 달(${ask.care}): ${ask.avoid} → answer.avoid`,
+      '- 고민이 이 주제와 다르면 answer.text는 고민에 먼저 답하고, months와 avoid는 위 주제로 씁니다. answer에는 사주 용어를 쓰지 않습니다.'] : []),
     '',
     '사주 계산 결과:',
     JSON.stringify(saju, null, 1),
@@ -75,7 +81,12 @@ export async function canWrite(client) {
 }
 
 // 구조화 출력은 배열 길이·숫자 범위를 강제하지 못하므로 여기서 확인·보정한다
-export function normalizeReport(report) {
+export function normalizeReport(report, ask) {
+  if (ask) { // 돈을 받기 전에 잠가 두었던 달이 빠지면 안 된다. 달 이름은 계산값으로 맞춘다
+    const list = report.answer?.months ?? [], by = ask.rest.map((month, i) => list.find((m) => m.month?.includes(month)) ?? (list.length === ask.rest.length ? list[i] : null));
+    if (by.some((m) => !m) || !report.answer.avoid?.dont) throw new Error('고른 질문의 답이 빠졌습니다');
+    report.answer.months = by.map((m, i) => ({ ...m, month: ask.rest[i] }));
+  }
   const idx = report.months.map((m) => m.index).sort((x, y) => x - y).join(',');
   if (idx !== '1,2,3,4,5,6,7,8,9,10,11,12') throw new Error(`월별 운세 index가 1~12가 아닙니다 (${idx})`);
   report.months.sort((x, y) => x.index - y.index);

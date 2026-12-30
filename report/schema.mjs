@@ -33,3 +33,20 @@ export const ReportSchema = z.object({
   closing: z.string().describe('마무리 응원 2~3문장'),
   ...CHARM_FIELDS,
 });
+
+// 무료 화면에서 답을 보다가 잠긴 질문이 있는 주문. 달은 engine/ask.mjs가 정하고, 글만 여기서 쓴다
+export const AskedSchema = ReportSchema.extend({
+  answer: z.object({
+    title: z.string().describe('고객 질문에 대한 한 줄 답. 22자 이내, 마침표 없이'),
+    text: z.string().describe('고객이 적은 고민에 대한 직접 답 3~4문장'),
+    months: z.array(z.object({
+      month: z.string().describe('무료 화면에서 잠겨 있던 좋은 달. 주어진 그대로'),
+      how: z.string().describe('그 달에 그 일이 어떻게 오기 쉬운지 2문장. 구체적인 일상 장면'),
+      act: z.string().describe('그 달에 하면 좋은 행동 한 가지. 한 문장'),
+    })).describe('주어진 잠긴 달과 같은 개수, 같은 순서'),
+    avoid: z.object({
+      why: z.string().describe('조심할 달에 어떤 일이 생기기 쉬운지 1~2문장. 겁주지 않게'),
+      dont: z.string().describe('그 달에 미루거나 피하면 좋은 일 한 가지. 한 문장'),
+    }),
+  }).describe('리포트 맨 앞에 나오는, 고객이 고른 질문의 답'),
+});

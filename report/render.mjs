@@ -31,7 +31,17 @@ function shareData({ saju, report, name }) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-export function renderReport({ saju, report, meta }) {
+// 고른 질문의 답: 무료 화면에서 잠겨 있던 달을 맨 앞에 연다
+const answerSection = (ask, a) => (!ask || !a ? '' : `<section class="ans"><h3>제일 궁금해하신 것부터</h3>
+  <div class="card"><h4>${esc(a.title)}</h4><p>${esc(a.text)}</p>
+  <small>${esc(ask.good)} · 모두 ${ask.rest.length + 1}번</small>
+  <div class="an"><b>${esc(ask.shown.month)}</b><p>${esc(ask.shown.how)}</p></div>
+  ${a.months.map((m) => `<div class="an"><b>${esc(m.month)}</b><p>${esc(m.how)}<span class="adv">→ ${esc(m.act)}</span></p></div>`).join('')}
+  <small>${esc(ask.care)}</small>
+  <div class="an c"><b>${esc(ask.avoid)}</b><p>${esc(a.avoid.why)}<span class="adv">→ ${esc(a.avoid.dont)}</span></p></div></div>
+</section>`);
+
+export function renderReport({ saju, report, meta, ask }) {
   const name = meta?.name || saju.input.name || '고객';
   const { solar } = saju.input;
   const birth = `${solar.year}.${String(solar.month).padStart(2, '0')}.${String(solar.day).padStart(2, '0')}` +
@@ -106,6 +116,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
 .share-link{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:inherit;opacity:.85}
 .share{text-align:center}.share img{display:block;width:78%;max-width:340px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,31,59,.25);aspect-ratio:4/5;background:#2a2446}
 .share button{width:100%;height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.ans h4{margin:0 0 6px;font-size:19px}.ans small{display:block;margin:16px 0 0;font-size:13px;font-weight:700;color:var(--sub)}.an{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.an:last-child{border:0;padding-bottom:0}.an>b{font-size:20px;line-height:1.4;color:#1F8F5F}.an.c>b{color:#C2410C}.an p{margin:0;font-size:15px}.an .adv{display:block;margin-top:4px}
 html,body{overflow-x:clip}
 </style></head><body><div class="wrap">
 <header>
@@ -120,6 +131,8 @@ html,body{overflow-x:clip}
   <div class="chips">${report.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
   <a class="share-link" href="#share">내 2027 카드로 공유하기 ↓</a>
 </div>
+
+${answerSection(ask, report.answer)}
 
 <section><h3>나의 사주 원국</h3>
   <div class="card">

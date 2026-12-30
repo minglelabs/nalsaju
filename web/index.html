@@ -82,8 +82,6 @@ ul{margin:0;padding-left:20px}li{margin:5px 0}
 .t-cta{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 55%);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent)}
 .t-cta b{font-size:17px}.t-price{background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:99px}
 .teaser:active .t-cta b{text-decoration:underline}
-.flash{animation:fl 1.2s ease}
-@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(200,55,45,0)}30%{box-shadow:0 0 0 4px rgba(200,55,45,.35)}}
 .share{text-align:center}
 .share img{display:block;width:78%;max-width:340px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,31,59,.25);aspect-ratio:4/5;background:#2a2446}
 .share-btn{background:var(--ink)!important}
@@ -148,6 +146,13 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
 .rk-cta span{display:block;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.04em}
 .rk-cta b{display:block;font-size:19px;line-height:1.4;margin:4px 0}.rk-cta p{margin:0;font-size:14px;color:var(--sub)}
 .qs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.qs button{border:1.5px solid #EBC4BD;border-radius:99px;padding:9px 11px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}.qs button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.aw{margin-top:14px;padding:16px 14px 4px;border-radius:14px;background:#fff;border:1px solid #F1CFC9}.rk-cta .aw-h{font-size:17px;font-weight:800;line-height:1.45;color:var(--ink);word-break:keep-all;text-wrap:balance}.aw-h em{font-style:normal;color:var(--accent);font-size:21px}
+.aw-r{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.aw-h+.aw-r{margin-top:12px}.rk-cta .aw-r b{flex:none;min-width:58px;margin:0;font-size:21px;font-weight:800;color:#1F8F5F}.rk-cta .aw-r p{font-size:15px;line-height:1.5;color:var(--ink);word-break:keep-all}.aw-r small{display:block;font-size:12px;color:var(--sub)}
+button.aw-r{cursor:pointer;-webkit-tap-highlight-color:transparent}.rk-cta button.aw-r b{padding:3px 0;border-radius:9px;background:#FFF3C9;color:#8A5A00;text-align:center;font-size:16px}.rk-cta button.aw-r.c b{background:#FDEDE3;color:#C2410C}
+.sh-x,.sh-bg{display:none}.sheet{overflow:hidden}
+.sheet #buy-card{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:560px;max-height:92vh;margin:0 auto;padding-bottom:calc(16px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;border-width:0;animation:up .26s ease-out}@supports(height:1dvh){.sheet #buy-card{max-height:92dvh}}
+.sheet .sh-bg{display:block;position:fixed;inset:0;z-index:30;background:rgba(27,31,59,.55);animation:fd .26s}.sheet .sh-x{display:block;float:right;width:44px;height:44px;margin:-12px -12px 0 8px;border:0;background:none;color:var(--sub);font-size:18px;cursor:pointer}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fd{from{opacity:0}}#buy-slot{margin-top:22px}#buy-more summary{padding:4px 0}@media (prefers-reduced-motion:reduce){.sheet #buy-card,.sheet .sh-bg{animation:none}}
 .rk-cta .go{display:block;width:100%;height:50px;margin-top:14px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .buy-t{display:block;font-size:19px;line-height:1.4}.buy-l{margin-top:14px;font-size:15px;line-height:1.6}.buy-l li{color:var(--sub)}
 .again{display:block;margin:14px auto 0;max-width:340px;text-align:center;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;text-decoration:none}
@@ -200,11 +205,11 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
     <p class="fine">사주의 한 해는 2월 4일(입춘)에 시작해요. 그래서 2월부터 보여 드리고, 맨 끝 1월은 2028년이에요.</p>
   </div>
   <div class="card rk-cta" id="rk-cta">
-    <span>내 사주로 새로 쓰는 2027 리포트</span>
-    <b id="rk-cta-t">2027년, 돈이 들어오기 쉬운 달과<br>새기 쉬운 달은 언제일까?</b>
-    <p>제일 궁금한 걸 고르면 맨 먼저 답해 드려요</p>
+    <span>내 사주가 바로 답해 드려요</span>
+    <b>제일 궁금한 걸 눌러 보세요</b>
     <div class="qs" id="qs"></div>
-    <button type="button" class="go" id="rk-cta-go">990원으로 열두 달 전부 보기 →</button>
+    <div class="aw" id="aw" aria-live="polite"></div>
+    <button type="button" class="go" id="rk-cta-go">🔒 잠긴 답 열기 · 990원</button>
   </div>
   <h2 id="me-title"></h2>
   <div class="card me" id="me">
@@ -230,19 +235,23 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
     <div class="ex-q"><b>고민에 먼저 답을 드립니다</b><p>"봄에 마음이 급해져도 바로 사표를 내기보다, 상반기에는 경력과 자료를 정리하며 준비하시길 권합니다. 결정은 기운이 가장 좋은 8월과 그 뒤 10~11월이 알맞습니다. 옮긴다면 다음 자리가 정해진 뒤에 움직이세요."</p></div>
     <a class="ex-all" href="/r/nsSH30X5Q3UQwlfDflbw83X24d" target="_blank" rel="noopener">지안님 리포트 전체 보기 →</a>
   </div>
-  <div class="card" id="buy-card" style="margin-top:22px">
-    <b class="buy-t">내 사주로 새로 쓰는 2027 리포트</b>
-    <label for="concern">제일 궁금한 것 <span style="font-weight:400">(맨 먼저 답해 드려요. 고쳐 써도 돼요)</span></label>
-    <textarea id="concern" maxlength="200" rows="2" placeholder="예: 이직해도 될까요? 올해 연애운이 궁금해요"></textarea>
+  <div id="buy-slot">
+  <div class="card" id="buy-card">
+    <button type="button" class="sh-x" id="sh-x" aria-label="닫기">✕</button>
+    <b class="buy-t" id="buy-t">내 사주로 새로 쓰는 2027 리포트</b>
     <ul class="buy-l">
+      <li id="buy-ask" hidden></li>
       <li><b>열두 달 각각</b> 일어나기 쉬운 일과 그 달에 할 행동 한 가지</li>
-      <li>재물 · 일 · 사랑 · 건강, 좋은 달과 조심할 달</li>
-      <li>2027년에 마주칠 장면 세 가지와 그때 할 일</li>
-      <li>꼭 할 것 세 가지 · 피할 것 세 가지</li>
+      <li>재물 · 일 · 사랑 · 건강, 2027년에 마주칠 장면 세 가지</li>
       <li><b>덤:</b> 2027 행운 카드 이미지, 연말에 열어 볼 편지</li>
     </ul>
-    <label for="email">리포트 주소 받을 이메일 <span style="font-weight:400">(선택)</span></label>
-    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="안 적어도 결제 뒤 바로 열립니다">
+    <details class="more" id="buy-more">
+      <summary>고민 직접 쓰기 · 이메일로도 받기 (선택)</summary>
+      <label for="concern">제일 궁금한 것 <span style="font-weight:400">(고쳐 써도 돼요)</span></label>
+      <textarea id="concern" maxlength="200" rows="2" placeholder="예: 이직해도 될까요? 올해 연애운이 궁금해요"></textarea>
+      <label for="email">리포트 주소 받을 이메일</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="안 적어도 결제 뒤 바로 열립니다">
+    </details>
     <div class="agree">
       <label class="check all"><input type="checkbox" id="agree-all"><span><b>모두 동의합니다</b></span></label>
       <label class="check"><input type="checkbox" id="agree-terms"><span>[필수] 만 19세 이상이며, <a href="terms.html" target="_blank">이용약관</a>과 <a href="refund.html" target="_blank">환불정책</a>을 확인했습니다. 리포트는 디지털 콘텐츠라 <b>연 뒤에는 단순 변심으로 환불되지 않습니다.</b></span></label>
@@ -252,6 +261,8 @@ footer p{margin:8px 0}footer .legal a{font-weight:600}
     <p class="fine">부가세 포함 · 결제 후 1~2분 안에 리포트가 완성되고, 주소는 1년 동안 그대로입니다</p>
     <p class="err" id="buy-err" role="alert"></p>
   </div>
+  </div>
+  <div class="sh-bg" id="sh-bg"></div>
   <h2 id="rk-title"></h2>
   <div class="card" id="rk"></div>
   <h2 id="share-h">내 2027 카드</h2>
@@ -424,14 +435,13 @@ $('form').addEventListener('submit', (e) => {
   const [title, desc] = YEAR_MEANING[s.year2027.stemTenGod];
   $('r-year').textContent = title;
   $('r-year-desc').textContent = `2027년은 '불'의 해입니다. '${PLAIN[s.dayMaster.element]}'의 날에 태어난 ${name}님에게 불은 ${withEul(FIRE_MEANS[s.year2027.stemTenGod])} 뜻합니다. ${desc}`;
-  const { best, caution, dry, luck } = renderYear(s, $('name').value.trim());
+  renderYear(s, $('name').value.trim());
   renderTeaser(s, name);
   renderShare(s, $('name').value.trim(), title);
   $('result').style.display = 'block';
   $('rk-title').textContent = `${$('name').value.trim() ? name + '님' : '내'} 성격 순위`;
   RankMe.render($('rk'), s.pillars.day.hanja, [...(FROM ? [FROM.id] : []), ...(/^(ig|th|dm)$/.test(REF) && !NOW.length ? RankMe.live() : [])]); // 맨 앞에 이미 크게 보여 줬으면 되풀이하지 않는다
-  const money = RankMe.of(s.pillars.day.hanja).find((r) => r.id === 'money27').rank;
-  $('rk-cta-t').innerHTML = RANK_FIRST ? `2027년 돈복 ${money}위,<br>돈이 ${money <= 28 ? '들어오기' : '새기'} 쉬운 달은 언제일까?` : `‘${luck[0]}’의 ${luck[1]}엔 뭘 하면 좋을까?<br>${dry ? '열두 달마다 할 일은 뭘까?' : `조심할 ${caution}엔 뭘 피해야 할까?`}`;
+  solved = s; answer(topic || TOPIC_OF[FROM?.id || NOW[0]] || 'money');
   $('now').hidden = $('now-title').hidden = !NOW.length;
   if (NOW.length) RankMe.renderNow($('now'), s.pillars.day.hanja, NOW);
   window.Track?.ev('calc');
@@ -441,14 +451,13 @@ $('form').addEventListener('submit', (e) => {
 
 function renderYear(s, name) {
   const { best, caution } = ShareCard.bestAndCaution(s.months2027), of = (k) => s.months2027.find((mo) => mo.mainMonth === k), dry = of(caution).tone !== '주의', n = (t) => s.months2027.filter((mo) => mo.tone === t).length;
-  const words = Saju.yearWords(s), monthOf = (w) => s.months2027[words.indexOf(w)].mainMonth, luck = ['돈복', '설렘', '고백', '승진'].map((w) => [w, monthOf(w)]).find(([, m]) => m !== caution); // 가격 안내에 쓸 좋은 단어(조심할 달이면 다음 것)
+  const words = Saju.yearWords(s), monthOf = (w) => s.months2027[words.indexOf(w)].mainMonth;
   $('yr-title').textContent = WORD_FIRST ? `${name ? name + '님의' : '내'} 2027년, 그 단어는 몇 월?` : `${name ? name + '님의' : '내'} 2027년 날씨 예보`;
   $('yr-top').innerHTML = `<div class="yr-b">${wxImg('sun', 64)}<span>가장 맑은 달</span><b>${best}</b><p>${BEST_DO[of(best).stemTenGod]}</p></div>`
     + (dry ? `<div class="yr-b c">${wxImg('cloud', 64)}<span>비 오는 달</span><b>없음</b><p>드물게 비가 없는 해예요. 제일 흐린 ${caution}만 천천히 가세요</p></div>` : `<div class="yr-b c">${wxImg('rain', 64)}<span>조심할 달</span><b>${caution}</b><p>${CARE_DO[of(caution).stemTenGod]}</p></div>`);
   $('yr-g').innerHTML = s.months2027.map((mo, i) => `<div class="${WX[mo.tone][1]}${mo.mainMonth === best || (mo.mainMonth === caution && !dry) ? ' on' : ''}">${wxImg(WX[mo.tone][0], 40)}<small>${mo.mainMonth}</small><b>${words[i]}</b></div>`).join('');
   $('yr-l').textContent = [['맑은 달', '기회'], ['쉬어 가는 달', '평온'], ['조심할 달', '주의']].map(([w, t]) => `${w} ${n(t)}번`).join(' · ');
   $('yr-share').onclick = () => { window.Track?.ev('share', 'year'); RankMe.send($('yr-share'), `나 2027년에 돈복은 ${monthOf('돈복')}, 고백은 ${monthOf('고백')}이래 ☀️ 너는 몇 월이야?`, 'https://saju.minglelabs.app/?ref=year'); };
-  return { best, caution, dry, luck };
 }
 
 function renderTeaser(s, name) {
@@ -535,26 +544,45 @@ $('share-btn').addEventListener('click', async () => {
   if (r.startsWith('saved')) $('share-msg').textContent = r === 'saved+copied' ? '카드 이미지를 저장했고, 링크를 복사했어요. 원하는 곳에 붙여 넣으세요.' : '카드 이미지를 저장했어요.';
 });
 
-let toBuyAt = 0; // 결제 카드로 내려가는 중인지
-function toBuy(write) {
-  toBuyAt = Date.now();
-  $('buy-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  $('buy-card').classList.remove('flash'); void $('buy-card').offsetWidth; $('buy-card').classList.add('flash');
-  if (write) setTimeout(() => $('concern').focus({ preventScroll: true }), 600); // 직접 쓰겠다고 했을 때만 자판을 띄운다
+// 결제 카드는 손님이 찾아 내려가지 않는다. 잠긴 답이나 구매 버튼을 누르면 그 자리에서 아래에서 올라온다. 끝까지 내려간 사람에게는 원래 자리에 그대로 있다
+const sheetOn = () => document.documentElement.classList.contains('sheet');
+function openFull(write) {
+  const box = $('concern'), typed = box.value.trim(), own = Object.values(Saju.ASKS).some((a) => a.text === typed);
+  if (write === true) { if (own) box.value = ''; } else if (!typed || own) box.value = Saju.ASKS[topic]?.text || ''; // 손님이 직접 쓴 글은 덮어쓰지 않는다
+  if (write === true) $('buy-more').open = true;
+  if (!sheetOn()) {
+    $('buy-slot').style.height = $('buy-slot').offsetHeight + 'px';
+    document.documentElement.classList.add('sheet'); $('buy-card').scrollTop = 0;
+    history.scrollRestoration = 'manual'; history.pushState({ sheet: 1 }, ''); // 뒤로 가기를 누르면 사이트를 나가지 않고 결제 카드만 닫힌다
+    syncBar();
+  }
+  if (write === true) setTimeout(() => box.focus(), 300); // 직접 쓰겠다고 했을 때만 자판을 띄운다
 }
-function openFull() { salesOpen && $('agree-terms').checked && $('agree-privacy').checked ? $('buy').click() : toBuy(); }
-// 제일 궁금한 것 고르기: 고른 질문이 결제 카드의 첫 칸에 그대로 들어간다. 손님이 직접 쓴 글은 덮어쓰지 않는다
-const ASK = [['love', '💘 새 인연', '2027년에 새로운 인연이 들어올까요?'], ['ex', '🫥 그 사람', '이 사람이랑 계속 가도 될까요?'], ['money', '💰 돈', '2027년에 돈은 언제 모으고 언제 조심해야 할까요?'], ['job', '💼 이직 · 취업', '이직이나 취업, 언제 움직이면 좋을까요?'], ['exam', '📚 시험', '준비하는 시험이 있어요. 언제 힘을 내면 좋을까요?'], ['own', '✏️ 직접 쓰기', '']];
-$('qs').append(...ASK.map(([id, label, text]) => {
+function hideSheet() { document.documentElement.classList.remove('sheet'); $('buy-slot').style.height = ''; syncBar(); }
+const closeSheet = () => { if (sheetOn()) history.state?.sheet ? history.back() : hideSheet(); };
+addEventListener('popstate', hideSheet);
+$('sh-x').addEventListener('click', closeSheet); $('sh-bg').addEventListener('click', closeSheet);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+// 제일 궁금한 것: 누르기 전에도 답 하나가 펼쳐져 있고, 누르면 그 질문의 답으로 바뀐다. 첫 답은 보고 온 영상과 가까운 것으로
+const TOPIC_OF = { crush: 'love', cut: 'ex', worry: 'ex', noret: 'ex', reply: 'ex', burst: 'ex', grudge: 'ex' };
+let solved = null, topic = '';
+const yr = (m) => (m === '1월' ? '<small>2028년</small>' : '') + m; // 사주의 한 해는 2월에 시작해 이듬해 1월에 끝난다
+function answer(id) {
+  topic = id;
+  for (const o of $('qs').children) o.classList.toggle('on', o.dataset.q === id);
+  const a = Saju.askAnswer(solved, id), n = a.rest.length;
+  $('aw').innerHTML = `<p class="aw-h">2027년에 ${a.good}은<br><em>모두 ${n + 1}번</em> 있어요</p>`
+    + `<div class="aw-r"><b>${yr(a.shown.month)}</b><p><small>‘${a.shown.word}’의 달</small>${a.shown.how}</p></div>`
+    + `<button type="button" class="aw-r"><b>🔒 ?월</b><p>${n > 1 ? `나머지 ${['', '', '두', '세'][n]} 달` : '나머지 한 달'}과 그 달에 하면 좋은 일</p></button>`
+    + `<button type="button" class="aw-r c"><b>🔒 ?월</b><p>${a.care}과 피할 일</p></button>`;
+  for (const b of $('aw').querySelectorAll('button')) b.onclick = () => { window.Track?.ev('teaser', 'lock'); openFull(); };
+  $('buy-t').textContent = '잠긴 답부터 열어 드려요';
+  $('buy-ask').innerHTML = `<b>${a.good}</b> 나머지 ${['', '한', '두', '세'][n]} 달과 할 일, 조심할 달과 피할 일`; $('buy-ask').hidden = false;
+}
+$('qs').append(...[...Object.entries(Saju.ASKS).map(([id, a]) => [id, a.label]), ['own', '✏️ 직접 쓰기']].map(([id, label]) => {
   const b = document.createElement('button');
-  b.type = 'button'; b.textContent = label;
-  b.onclick = () => {
-    window.Track?.ev('teaser', 'q_' + id);
-    for (const o of $('qs').children) o.classList.toggle('on', o === b);
-    const box = $('concern'), typed = box.value.trim();
-    if (!typed || ASK.some(([, , t]) => t && t === typed)) box.value = text;
-    toBuy(id === 'own');
-  };
+  b.type = 'button'; b.textContent = label; b.dataset.q = id;
+  b.onclick = () => { window.Track?.ev('teaser', 'q_' + id); id === 'own' ? openFull(true) : answer(id); };
   return b;
 }));
 // 위쪽 글(AI 풀이)이 늦게 떠서 길어져도 보던 자리가 밀리지 않게 한다. 아이폰은 스스로 잡아 주지 않는다
@@ -563,8 +591,7 @@ function keepPlace(next, change) {
   root.style.overflowAnchor = 'none';
   change();
   const d = next.getBoundingClientRect().top - y;
-  if (Date.now() - toBuyAt < 1500) $('buy-card').scrollIntoView({ block: 'start' });
-  else if (d && y < innerHeight * .6) scrollBy(0, d);
+  if (d && y < innerHeight * .6) scrollBy(0, d);
   requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
 }
 // 결제가 아직 열리지 않았으면 입력칸을 숨기고 '곧 오픈'으로 바꾼다
@@ -579,15 +606,15 @@ fetch('/api/config').then((r) => r.json()).then((c) => {
   $('t-cta-text').textContent = '전체 리포트 곧 오픈';
   $('rk-cta').hidden = true;
 }).catch(() => {});
-$('teaser').addEventListener('click', openFull);
+$('teaser').addEventListener('click', () => openFull());
 // 열두 달(또는 순위) 바로 아래: 결과를 본 직후에 리포트로 넘어가는 길
-$('rk-cta-go').addEventListener('click', () => { window.Track?.ev('teaser', RANK_FIRST ? 'rk' : 'yr'); openFull(); });
+$('rk-cta-go').addEventListener('click', () => { window.Track?.ev('teaser', 'ans'); openFull(); });
 // 아래에 붙어 다니는 구매 바: 열두 달을 다 본 뒤부터 보이고, 가격 안내나 결제 카드가 화면에 있으면 숨는다
 const syncBar = () => {
   const vis = $('result').style.display === 'block' && salesOpen;
   const passed = vis && $('yr-l').getBoundingClientRect().bottom < innerHeight * 0.5, cta = $('rk-cta').getBoundingClientRect();
   const card = $('buy-card').getBoundingClientRect(), ctaSeen = cta.bottom > 60 && cta.top < innerHeight - 90;
-  $('buybar').classList.toggle('on', passed && !ctaSeen && (card.top > innerHeight * 0.7 || card.bottom < 60));
+  $('buybar').classList.toggle('on', !sheetOn() && passed && !ctaSeen && (card.top > innerHeight * 0.7 || card.bottom < 60));
 };
 addEventListener('scroll', syncBar, { passive: true });
 $('buybar-btn').addEventListener('click', () => { window.Track?.ev('teaser', 'bar'); openFull(); });
@@ -603,12 +630,12 @@ $('teaser').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key 
 $('buy').addEventListener('click', async () => {
   $('buy-err').textContent = '';
   const email = $('email').value.trim();
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('buy-err').textContent = '이메일을 확인해 주세요. 안 적어도 됩니다.'; $('email').focus(); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('buy-err').textContent = '이메일을 확인해 주세요. 안 적어도 됩니다.'; $('buy-more').open = true; $('email').focus(); return; }
   const missing = ['agree-terms', 'agree-privacy'].find((id) => !$(id).checked);
   if (missing) { $('buy-err').textContent = '필수 항목에 동의해 주세요.'; $('agree-all').focus(); return; }
   $('buy').disabled = true;
   try {
-    const r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...lastInput, email, concern: $('concern').value.trim(), agreeTerms: true, agreePrivacy: true, ref: REF }) });
+    const r = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...lastInput, email, concern: $('concern').value.trim(), ask: topic, agreeTerms: true, agreePrivacy: true, ref: REF }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error?.message);
     location.href = '/checkout?orderId=' + encodeURIComponent(d.orderId);

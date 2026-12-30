@@ -2,11 +2,12 @@
 // 정적 파일(web/)은 Cloudflare가 바로 내보내고, /api/* 와 /r/* 만 이 코드가 처리한다.
 import Anthropic from '@anthropic-ai/sdk';
 import { computeSaju } from '../engine/saju.mjs';
+import { ASKS, askAnswer } from '../engine/ask.mjs';
 import { withWords } from '../engine/words.mjs';
 import { computeCouple } from '../engine/couple.mjs';
 import { computeFamily, isUnder14, ROLES, MAX_MEMBERS } from '../engine/family.mjs';
 import { SYSTEM, buildUserMessage, canWrite, generateViaApi, normalizeReport } from '../report/core.mjs';
-import { ReportSchema } from '../report/schema.mjs';
+import { ReportSchema, AskedSchema } from '../report/schema.mjs';
 import { z } from 'zod';
 import { renderReport } from '../report/render.mjs';
 import { COUPLE_SYSTEM, CoupleSchema, buildCoupleMessage, coupleForPrompt, coupleSnapshot, normalizeCouple, renderCoupleReport } from '../report/couple.mjs';
@@ -96,7 +97,7 @@ function parseOrderInput(body) {
     : product === 'family' ? { members: parseMembers(b.members), concern }
     : product === 'kid' ? { members: parseKid(b.members), concern }
     : product === 'pet' ? { owner: parsePerson(b.owner, '보호자의 '), pet: parsePet(b.pet), concern }
-    : { ...parsePerson(b), concern };
+    : { ...parsePerson(b), concern, ...(Object.hasOwn(ASKS, String(b.ask)) ? { ask: b.ask } : {}) }; // ask: 무료 화면에서 답을 보다가 잠긴 질문
   const email = String(b.email || '').trim().slice(0, 254);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('이메일을 확인해 주세요.'); // 이메일은 선택
   if (!(b.agreeTerms === true && b.agreePrivacy === true)) throw new Error('필수 항목에 동의해 주세요.');
@@ -211,10 +212,14 @@ async function writeBody(env, order, write) {
     return { kind: 'pet', pet: petSnapshot(c), report: normalizePet(report), usage };
   }
   const saju = withWords(computeSaju(order.input));
-  if (env.LLM_MOCK === '1') return { saju, report: structuredClone(sample.report), usage: null }; // 로컬 개발 전용
-  const { report, usage } = await write(buildUserMessage(saju, order.input), { system: SYSTEM, schema: ReportSchema });
-  return { saju, report: normalizeReport(report), usage };
+  const ask = askAnswer(saju, order.input.ask);
+  if (env.LLM_MOCK === '1') return { saju, ask, report: { ...structuredClone(sample.report), ...(ask ? { answer: mockAnswer(ask) } : {}) }, usage: null }; // 로컬 개발 전용
+  const { report, usage } = await write(buildUserMessage(saju, order.input, ask), { system: SYSTEM, schema: ask ? AskedSchema : ReportSchema });
+  return { saju, ask, report: normalizeReport(report, ask), usage };
 }
+
+// 로컬 개발용: 고른 질문의 답 견본
+const mockAnswer = (ask) => ({ title: '예시 한 줄 답', text: '예시 답입니다.', months: ask.rest.map((month) => ({ month, how: '예시로 넣은 그 달의 풀이입니다.', act: '예시로 넣은 할 일입니다.' })), avoid: { why: '예시로 넣은 조심할 까닭입니다.', dont: '예시로 넣은 피할 일입니다.' } });
 
 // 로컬 개발용: 우리아이 견본
 function mockKid(f) {

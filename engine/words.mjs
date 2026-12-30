@@ -22,13 +22,18 @@ export const YEAR_WORDS = Object.keys(FIT);
 /** 리포트에 넘길 때: 달마다 word를 붙여 무료 화면과 유료 리포트가 같은 단어를 말하게 한다 */
 export const withWords = (saju) => { const w = yearWords(saju); saju.months2027.forEach((m, i) => { m.word = w[i]; }); return saju; };
 
+/** 단어 하나가 그 달에 얼마나 어울리는지 (engine/ask.mjs도 쓴다) */
+export function wordFit(w, m) {
+  const [f, h, c, good, bad] = FIT[w], s = TG.indexOf(m.stemTenGod), b = TG.indexOf(m.branchTenGod);
+  const hap = m.relations.some((r) => r.good && r.with[0] === '일'), chung = m.relations.some((r) => !r.good && r.type.includes('충'));
+  return f[s] + 1.1 * f[b] + (hap ? h : 0) + (chung ? c : 0) + (m.tone === '기회' ? good : m.tone === '주의' ? bad : 0);
+}
+
 /** @returns {string[]} months2027 순서대로 단어 열두 개 */
 export function yearWords(saju) {
   const M = saju.months2027, n = 12;
   const fit = M.map((m) => { // 달 × 단어 점수
-    const s = TG.indexOf(m.stemTenGod), b = TG.indexOf(m.branchTenGod);
-    const hap = m.relations.some((r) => r.good && r.with[0] === '일'), chung = m.relations.some((r) => !r.good && r.type.includes('충'));
-    return YEAR_WORDS.map((w) => { const [f, h, c, good, bad] = FIT[w]; return f[s] + 1.1 * f[b] + (hap ? h : 0) + (chung ? c : 0) + (m.tone === '기회' ? good : m.tone === '주의' ? bad : 0); });
+    return YEAR_WORDS.map((w) => wordFit(w, m));
   });
   // 겹치지 않게 나누기: 앞 달부터 채우면서 '이미 쓴 단어 묶음'마다 가장 좋은 점수를 남긴다
   let best = new Map([[0, [0, []]]]);
