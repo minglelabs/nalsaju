@@ -6,7 +6,7 @@
     "verify": "node engine/verify.mjs",
     "report": "node report/generate.mjs",
     "short": "node shorts/make.mjs",
-    "build:web": "esbuild engine/web.mjs --bundle --format=iife --global-name=Saju --minify --outfile=web/saju.js",
+    "build:web": "esbuild engine/web.mjs --bundle --format=iife --global-name=Saju --minify --outfile=web/saju.js && sed -i '' \"s#saju.js?v=[0-9a-f]*#saju.js?v=$(shasum web/saju.js | cut -c1-8)#\" web/index.html",
     "check:launch": "node scripts/check-launch.mjs",
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
